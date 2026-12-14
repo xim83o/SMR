@@ -254,7 +254,7 @@ function home(){
  return `<div class="card"><h1>${t("choose")}</h1><div class="mut">${rk} · ${t("lvl")} ${S.lvl}</div>
  <div class="stats"><div class="st"><b>${S.score}</b><span>${t("score")}</span></div><div class="st"><b>${S.tot}</b><span>${t("done")}</span></div><div class="st"><b>${acc}</b><span>${t("acc")}</span></div><div class="st"><b>${S.best}</b><span>${t("best")}</span></div></div>
  <div class="grid"><button class="subj" data-a="play"><div class="em">🔧</div><b>${t("mme")}</b><div class="mut" style="font-size:13px">${t("mmeD")}</div><div style="margin-top:8px"><span class="btn" style="padding:6px 12px">${t("play")}</span></div></button>
- ${[["🌐","net"],["💽","os"],["🛡️","sec"]].map(([e,k])=>`<div class="subj lock"><div class="em">${e}</div><b>${t(k)}</b><div class="mut" style="font-size:13px">${t("soon")}</div></div>`).join("")}</div>
+ ${[["🌐","net"],["💽","os"]].map(([e,k])=>`<div class="subj lock"><div class="em">${e}</div><b>${t(k)}</b><div class="mut" style="font-size:13px">${t("soon")}</div></div>`).join("")}</div>
  <button class="reset" data-a="reset">${t("reset")}</button></div>`;
 }
 const hud=()=>`<div class="hud"><button class="chip" data-a="home">${t("home")}</button><span class="pill">${t("lvl")} ${S.lvl} · ${t("rank")[S.lvl-1]}</span><div class="bar"><i style="width:${Math.max(0,S.bar)/3*100}%"></i></div><span class="pill">⭐ ${S.score}</span><span class="pill">🔥 ${S.streak}</span></div>`;
