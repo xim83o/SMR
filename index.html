@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMR Lab · Montaje y Mantenimiento</title>
+<meta name="claude:search" content="Simulador educativo de taller informático para 1.º de SMR (Montaje y Mantenimiento de Equipos). Montas un PC arrastrando piezas a la placa base, ordenas procedimientos y diagnosticas averías con casos aleatorios cuya dificultad sube según aciertas. Incluye guía de clase opcional y es bilingüe español e inglés.">
+<style>
+:root{--bg:#0b1220;--card:#121c2f;--card2:#17233a;--line:#25344f;--tx:#e6edf7;--mut:#8da0bd;--acc:#2dd4bf;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16294a,var(--bg));color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+#app{max-width:1000px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;letter-spacing:.3px}.brand small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
+.hb{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+.btn{background:var(--acc);color:#042;border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h1{margin:4px 0 6px;font-size:26px}h2{margin:6px 0 10px;font-size:19px}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.subj{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.subj.lock{opacity:.45;cursor:default}.subj .em{font-size:30px}
+.subj:not(.lock):hover{border-color:var(--acc)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.st{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:92px}
+.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mut)}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.bar{flex:1;min-width:90px;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.tag{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.art{background:var(--card2);border-radius:12px;padding:6px;width:150px;height:112px;margin:8px 0}
+.art svg{width:100%;height:100%}
+.guide{background:#10303a;border:1px solid #1d5a66;border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}
+.opt:not(:disabled):hover{border-color:var(--acc)}
+.opt.good{border-color:var(--ok);background:#12301f}.opt.bad{border-color:var(--bad);background:#341517}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:#12301f;border:1px solid var(--ok)}.fb.ko{background:#341517;border:1px solid var(--bad)}.fb.info{background:#33290f;border:1px solid var(--warn)}
+.asm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.asm{grid-template-columns:1fr}}
+.board{background:#0a1a14;border:1px solid var(--line);border-radius:14px;padding:6px}
+.board svg{width:100%;display:block}
+.slot rect{fill:#0b0f14;stroke:#6b7a90;stroke-width:1.2;cursor:pointer}
+.slot text{fill:#cfe3ff;font-size:8px;pointer-events:none}
+.slot.hint rect{stroke:var(--acc);stroke-width:2.2;fill:#06322d}
+.slot.full rect{fill:#1d4ed8;stroke:#93c5fd}
+.slot:hover rect{stroke:#fff}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.piece{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px;font-size:12px;text-align:center}
+.piece svg{width:100%;height:50px}.piece.sel{border-color:var(--acc);box-shadow:0 0 0 2px #2dd4bf55}
+.bin{margin-top:10px;border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--mut);width:100%;background:transparent}
+.bin.hint{border-color:var(--acc);color:var(--acc)}
+ol.steps{margin:8px 0;padding:0;list-style:none;display:grid;gap:6px}
+.stp{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-align:left;width:100%}
+.stp.ans{border-color:#3b82f6}
+.hl{margin:10px 0 4px;color:var(--mut);font-size:13px}
+.toast{background:#0f3d2e;border:1px solid var(--ok);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-weight:600}
+.reset{margin-top:6px;font-size:12px;color:var(--mut);background:none;border:0;text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ---------- estado ---------- */
+const KEY="smr_lab_v1";
+let S={lang:"es",guide:true,lvl:1,bar:0,score:0,streak:0,best:0,ok:0,tot:0,seen:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let scr="home",G={};
+const $app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L=o=>Array.isArray(o)?o[S.lang==="es"?0:1]:o;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- textos de interfaz ---------- */
+const UI={
+es:{guide:"Guía",sub:"Simulador de taller · 1.º SMR",soon:"Próximamente",mme:"Montaje y Mantenimiento",mmeD:"Montaje, componentes, averías, periféricos y seguridad.",net:"Redes",os:"Sistemas Operativos",sec:"Seguridad Informática",play:"Jugar",choose:"Elige asignatura",lvl:"Nivel",score:"Puntos",streak:"Racha",acc:"Precisión",best:"Mejor racha",done:"Casos",home:"← Inicio",next:"Siguiente caso →",check:"Comprobar",ok:"✅ ¡Correcto!",ko:"❌ Incorrecto. ",up:"⬆️ ¡Subes de nivel!",down:"⬇️ Bajas de nivel: refuerza lo básico.",reset:"Borrar progreso",rsure:"¿Borrar todo el progreso?",gtitle:"📘 Guía de clase",errs:"Errores",pieces:"Piezas por instalar",bin:"🗑️ Devolver al proveedor (incompatible)",order1:"Ordena los pasos tocándolos en el orden correcto.",order2:"Tu orden",order3:"Pasos disponibles",asm:"Montaje en la placa base",asmq:"Monta la placa: toca una pieza y luego su ranura (o arrástrala). Si una pieza es incompatible con la placa, devuélvela.",platform:"Plataforma de la placa",occ:"Ocupada.",rank:["Aprendiz","Técnico junior","Técnico","Técnico senior","Maestro del taller"],cat:{comp:"Componentes",build:"Montaje",fix:"Averías",perif:"Periféricos",safe:"Seguridad"},mastered:"Nivel máximo: sigue practicando."},
+en:{guide:"Guide",sub:"Workshop simulator · 1st-year SMR",soon:"Coming soon",mme:"Assembly & Maintenance",mmeD:"Assembly, components, faults, peripherals and safety.",net:"Networks",os:"Operating Systems",sec:"IT Security",play:"Play",choose:"Choose a subject",lvl:"Level",score:"Score",streak:"Streak",acc:"Accuracy",best:"Best streak",done:"Cases",home:"← Home",next:"Next case →",check:"Check",ok:"✅ Correct!",ko:"❌ Wrong. ",up:"⬆️ Level up!",down:"⬇️ Level down: review the basics.",reset:"Reset progress",rsure:"Reset all progress?",gtitle:"📘 Class guide",errs:"Mistakes",pieces:"Parts to install",bin:"🗑️ Return to supplier (incompatible)",order1:"Tap the steps in the correct order.",order2:"Your order",order3:"Available steps",asm:"Motherboard assembly",asmq:"Build the board: tap a part, then its slot (or drag it). If a part is incompatible with the board, return it.",platform:"Board platform",occ:"Slot already used.",rank:["Apprentice","Junior tech","Technician","Senior tech","Workshop master"],cat:{comp:"Components",build:"Assembly",fix:"Faults",perif:"Peripherals",safe:"Safety"},mastered:"Max level: keep practising."}
+};
+const t=k=>UI[S.lang][k];
+
+/* ---------- iconos SVG (viewBox 80x60) ---------- */
+const pins=(x,y,w,h,n)=>{let s="";for(let i=0;i<n;i++){const k=i*(w/(n-1));s+=`<rect x="${x+k-1}" y="${y}" width="2" height="3"/><rect x="${x+k-1}" y="${y+h-3}" width="2" height="3"/><rect x="${x}" y="${y+k*h/w-1}" width="3" height="2"/><rect x="${x+w-3}" y="${y+k*h/w-1}" width="3" height="2"/>`}return s};
+function conn(c,r){let s='<rect x="'+(40-c*3.2)+'" y="'+(30-r*4.4)+'" width="'+c*6.4+'" height="'+r*8.8+'" rx="2" fill="#e5e7eb"/>';for(let i=0;i<c;i++)for(let j=0;j<r;j++)s+=`<rect x="${40-c*3.2+i*6.4+1.6}" y="${30-r*4.4+j*8.8+2}" width="3.2" height="4.8" fill="#374151"/>`;return s}
+function ico(k,o={}){
+ const nx=o.ddr===4?46:34;
+ const m={
+  cpu:`<rect x="18" y="8" width="44" height="44" rx="4" fill="#9aa3ad"/><rect x="24" y="14" width="32" height="32" rx="2" fill="#cfd5db"/><rect x="30" y="20" width="20" height="20" fill="#6b7480"/><g fill="#e0b84a">${pins(20,10,40,40,9)}</g>`,
+  ram:`<rect x="4" y="14" width="72" height="30" rx="2" fill="#1f7a4d"/>${[10,24,46,60].map(x=>`<rect x="${x}" y="19" width="11" height="16" fill="#1a1a1a"/>`).join("")}<rect x="4" y="44" width="72" height="6" fill="#e0b84a"/><rect x="${nx}" y="44" width="3" height="6" fill="#0b0e12"/>`,
+  sodimm:`<rect x="16" y="16" width="48" height="28" rx="2" fill="#1f7a4d"/>${[22,36].map(x=>`<rect x="${x}" y="21" width="11" height="14" fill="#1a1a1a"/>`).join("")}<rect x="16" y="44" width="48" height="6" fill="#e0b84a"/><rect x="38" y="44" width="3" height="6" fill="#0b0e12"/>`,
+  gpu:`<rect x="3" y="10" width="72" height="32" rx="3" fill="#2b2f36"/><circle cx="24" cy="26" r="11" fill="#14171c" stroke="#666"/><circle cx="54" cy="26" r="11" fill="#14171c" stroke="#666"/><circle cx="24" cy="26" r="3" fill="#888"/><circle cx="54" cy="26" r="3" fill="#888"/><rect x="1" y="8" width="4" height="40" fill="#b8bec6"/><rect x="12" y="42" width="44" height="6" fill="#e0b84a"/>`,
+  m2:`<rect x="6" y="22" width="68" height="16" rx="2" fill="#1f7a4d"/><rect x="12" y="25" width="16" height="10" fill="#1a1a1a"/><rect x="32" y="25" width="12" height="10" fill="#1a1a1a"/><rect x="66" y="22" width="8" height="16" fill="#e0b84a"/>`,
+  ssd:`<rect x="12" y="10" width="56" height="40" rx="4" fill="#aeb6bf"/><rect x="18" y="16" width="44" height="14" fill="#3b82f6"/><rect x="58" y="42" width="10" height="8" fill="#e0b84a"/>`,
+  hdd:`<rect x="12" y="8" width="56" height="44" rx="4" fill="#9aa3ad"/><circle cx="36" cy="30" r="14" fill="#2b2f36"/><circle cx="36" cy="30" r="4" fill="#9aa3ad"/><path d="M54 14L42 28" stroke="#333" stroke-width="3"/>`,
+  psu:`<rect x="8" y="10" width="64" height="40" rx="3" fill="#3a3f47"/><circle cx="32" cy="30" r="14" fill="#1b1e23" stroke="#666"/><circle cx="32" cy="30" r="3" fill="#777"/><rect x="52" y="16" width="14" height="6" fill="#222"/><rect x="52" y="26" width="14" height="4" fill="#facc15"/>`,
+  atx24:conn(12,2),cpu8:conn(4,2),
+  fan:`<rect x="12" y="6" width="56" height="48" rx="6" fill="#2b2f36"/><circle cx="40" cy="30" r="19" fill="#14171c"/><g fill="#6b7480"><path d="M40 30l-3-17q6-2 10 2z"/><path d="M40 30l17 3q2 6-2 10z"/><path d="M40 30l3 17q-6 2-10-2z"/><path d="M40 30l-17-3q-2-6 2-10z"/></g><circle cx="40" cy="30" r="4" fill="#9aa3ad"/>`,
+  paste:`<rect x="14" y="24" width="40" height="12" rx="2" fill="#dfe6ee"/><rect x="54" y="28" width="18" height="4" fill="#999"/><rect x="4" y="19" width="10" height="22" fill="#6b7480"/><rect x="18" y="27" width="20" height="6" fill="#94a3b8"/>`,
+  esd:`<circle cx="36" cy="30" r="15" fill="none" stroke="#3b82f6" stroke-width="7"/><path d="M50 30h20" stroke="#999" stroke-width="3"/><rect x="66" y="24" width="10" height="12" fill="#c0c7cf"/>`,
+  printer:`<rect x="14" y="22" width="52" height="24" rx="3" fill="#d1d5db"/><rect x="22" y="8" width="36" height="16" fill="#fff"/><rect x="24" y="40" width="32" height="12" fill="#f8fafc" stroke="#999"/>`,
+  monitor:`<rect x="8" y="6" width="64" height="38" rx="3" fill="#1f2937" stroke="#9aa3ad" stroke-width="2"/><rect x="34" y="44" width="12" height="8" fill="#9aa3ad"/><rect x="24" y="52" width="32" height="3" fill="#9aa3ad"/>`,
+  bat:`<circle cx="40" cy="30" r="20" fill="#c0c7cf" stroke="#889" stroke-width="2"/><text x="40" y="34" font-size="9" text-anchor="middle" fill="#333" font-weight="700">CR2032</text>`,
+  beep:`<path d="M16 24h10l14-11v34L26 36H16z" fill="#e0b84a"/><path d="M48 22q8 8 0 16M55 15q14 15 0 30" stroke="#e0b84a" fill="none" stroke-width="3"/>`,
+  heat:`<rect x="35" y="6" width="10" height="34" rx="5" fill="#ef4444"/><circle cx="40" cy="44" r="10" fill="#ef4444"/><rect x="38" y="14" width="4" height="30" fill="#fecaca"/>`,
+  board:`<rect x="10" y="4" width="60" height="52" rx="3" fill="#1f7a4d"/><rect x="26" y="14" width="18" height="18" fill="#9aa3ad"/><rect x="52" y="10" width="4" height="26" fill="#111"/><rect x="58" y="10" width="4" height="26" fill="#111"/><rect x="16" y="42" width="40" height="5" fill="#111"/>`,
+  zap:`<path d="M44 4L20 34h16l-6 22 28-34H42z" fill="#facc15"/>`,
+  bin:`<path d="M24 14h32l-3 40H27z" fill="#6b7480"/><rect x="20" y="8" width="40" height="6" fill="#9aa3ad"/><path d="M32 22v26M40 22v26M48 22v26" stroke="#2b2f36" stroke-width="2"/>`,
+  bits:`<text x="40" y="24" font-size="13" text-anchor="middle" fill="#2dd4bf" font-family="monospace">1011 0110</text><text x="40" y="44" font-size="13" text-anchor="middle" fill="#8da0bd" font-family="monospace">0xB6</text>`
+ };
+ return `<svg viewBox="0 0 80 60" aria-hidden="true">${m[k]||m.board}</svg>`;
+}
+
+/* ---------- banco de casos ---------- */
+const M=(d,cat,art,q,o,a,w,g)=>({t:"mc",d,cat,art,q,o,a,w,g});
+const CASES=[
+/* NIVEL 1 */
+M(1,"comp","ram",["¿Qué componente es este?","What component is this?"],[["Memoria RAM","RAM module"],["Disco duro","Hard drive"],["Fuente de alimentación","Power supply"],["Tarjeta gráfica","Graphics card"]],0,["Es un módulo de RAM: memoria volátil y rápida donde se guardan datos y programas en uso.","It is a RAM module: fast, volatile memory holding data and programs in use."],["La RAM es memoria de acceso aleatorio, volátil y rápida. Si se corta la corriente, se pierden los datos.","RAM is random-access, volatile, fast memory. If power is cut, the data is lost."]),
+M(1,"comp","cpu",["Muchas personas llaman «CPU» a la torre entera. ¿Qué es realmente la CPU?","Many people call the whole tower «the CPU». What is the CPU really?"],[["Solo el microprocesador","Only the microprocessor"],["La caja con todo dentro","The case with everything inside"],["La placa base","The motherboard"],["El monitor","The monitor"]],0,["La CPU es solo el microprocesador; llamar CPU a la caja es un uso incorrecto.","The CPU is only the microprocessor; calling the case «CPU» is incorrect."],["La CPU (UCP) es el chip que controla y ejecuta las operaciones: unidad de control, ALU y registros.","The CPU is the chip that controls and runs operations: control unit, ALU and registers."]),
+M(1,"safe","zap",["Regla de oro del taller: ¿cuándo se abre o se manipula un equipo?","Workshop golden rule: when do you open or handle a computer?"],[["Desconectado de la red eléctrica","Unplugged from the mains"],["Enchufado pero apagado con el botón","Plugged in but switched off with the button"],["Enchufado, con cuidado","Plugged in, carefully"],["Da igual si llevas guantes","Doesn't matter if you wear gloves"]],0,["Nada se manipula enchufado: se desconecta antes de abrir nada.","Nothing is handled while plugged in: unplug it before opening."],["Regla 1 del taller: nada se manipula enchufado. Apagar con el botón no basta; hay que desconectar el cable.","Workshop rule 1: nothing is handled plugged in. The power button is not enough; unplug the cable."]),
+M(1,"safe","esd",["¿Qué se hace antes de tocar un componente electrónico para evitar daños por electricidad estática (ESD)?","What do you do before touching a component to avoid static damage (ESD)?"],[["Descargarse (pulsera antiestática o tocar el chasis metálico)","Discharge yourself (anti-static strap or touch the metal chassis)"],["Frotarse con un jersey de lana","Rub against a wool jumper"],["Nada, la ESD no es un problema","Nothing, ESD is not a problem"],["Mojarse las manos","Wet your hands"]],0,["La ESD daña componentes sin que lo notes: hay que descargarse antes de tocarlos.","ESD can damage components without you noticing: discharge before touching them."],["Tú notas una descarga desde unos 3.000 V, pero un componente moderno puede dañarse con 10–100 V. El riesgo es para la pieza, no para ti.","You feel a discharge from about 3,000 V, but a modern part can be damaged by 10–100 V. The risk is to the part, not to you."]),
+M(1,"comp","psu",["¿Qué función tiene la fuente de alimentación?","What does the power supply do?"],[["Convertir la corriente de la red en las tensiones que necesita el equipo","Convert mains power into the voltages the computer needs"],["Almacenar los archivos","Store files"],["Enfriar la CPU","Cool the CPU"],["Conectar a internet","Connect to the internet"]],0,["La fuente transforma la corriente alterna de la red en tensiones continuas (3,3 / 5 / 12 V).","The PSU turns mains AC into DC voltages (3.3 / 5 / 12 V)."],["Suministra energía a todos los componentes. Caja, placa y fuente deben tener el mismo factor de forma.","It powers every component. Case, board and PSU must share the same form factor."]),
+M(1,"comp","ssd",["¿Qué diferencia principal hay entre un SSD y un HDD?","What is the main difference between an SSD and an HDD?"],[["El SSD no tiene partes móviles y es mucho más rápido","The SSD has no moving parts and is much faster"],["El SSD tiene platos giratorios","The SSD has spinning platters"],["El HDD es más rápido","The HDD is faster"],["No hay diferencia","There is no difference"]],0,["El SSD usa memoria flash sin partes móviles; el HDD usa platos y cabezales mecánicos.","An SSD uses flash memory with no moving parts; an HDD uses platters and mechanical heads."],["Ambos son memoria secundaria: permanente pero más lenta que la RAM. El SSD es más rápido y resistente a golpes.","Both are secondary memory: permanent but slower than RAM. SSDs are faster and shock-resistant."]),
+M(1,"fix","zap",["El PC no enciende y ningún LED se ilumina. ¿Qué compruebas primero?","The PC won't turn on and no LED lights up. What do you check first?"],[["Cable de alimentación, regleta y el interruptor de la fuente","Power cable, power strip and the PSU switch"],["Reinstalar el sistema operativo","Reinstall the operating system"],["Cambiar la CPU","Replace the CPU"],["Actualizar la BIOS","Update the BIOS"]],0,["Sin ningún LED lo más probable es que no llegue corriente: se empieza por lo más simple.","With no LED at all, power is probably not arriving: start with the simplest cause."],["Diagnóstico ordenado: de lo más simple a lo más complejo. Primero alimentación y cables.","Orderly diagnosis: simplest to most complex. Power and cables first."]),
+M(1,"perif","monitor",["El PC arranca (ventiladores girando) pero el monitor no muestra imagen. Tienes gráfica dedicada. ¿Qué compruebas primero?","The PC boots (fans spinning) but the monitor shows nothing. You have a dedicated graphics card. What do you check first?"],[["Que el cable de vídeo esté en la gráfica y en la entrada correcta del monitor","That the video cable is in the graphics card and the monitor's correct input"],["Formatear el disco","Format the disk"],["Cambiar la fuente","Replace the PSU"],["Cambiar la RAM","Replace the RAM"]],0,["Es un fallo muy típico: el cable conectado a la placa en vez de a la gráfica, o entrada equivocada.","A very common mistake: cable plugged into the board instead of the graphics card, or wrong input."],["Todo periférico tiene dispositivo, controladora y driver. Primero se descarta lo físico: cable y entrada.","Every peripheral has a device, a controller and a driver. Rule out the physical first: cable and input."]),
+/* NIVEL 2 */
+M(2,"comp","gpu",["¿En qué ranura se instala una tarjeta gráfica dedicada?","Which slot takes a dedicated graphics card?"],[["PCI Express x16","PCI Express x16"],["Ranura DIMM","DIMM slot"],["Puerto SATA","SATA port"],["Conector ATX","ATX connector"]],0,["La gráfica va en PCIe x16 (hasta 16 líneas de datos y 75 W por sí sola).","The graphics card goes in PCIe x16 (up to 16 data lanes and 75 W on its own)."],["Hoy sobreviven dos buses: PCI Express y M.2. La gráfica necesita el ancho de banda de x16.","Only two buses survive today: PCI Express and M.2. The GPU needs x16 bandwidth."]),
+M(2,"comp","ram",["Tu placa usa DDR4. ¿Puedes instalar un módulo DDR5?","Your board uses DDR4. Can you install a DDR5 module?"],[["No: la muesca está en otra posición y es incompatible","No: the notch is in a different place and it's incompatible"],["Sí, funciona igual","Yes, it works the same"],["Sí, forzándolo","Yes, by forcing it"],["Solo si es del mismo color","Only if it's the same colour"]],0,["La muesca indica si el módulo encaja: cada generación tiene su zócalo.","The notch tells you whether the module fits: each generation has its own slot."],["No hay zócalo universal. DDR4 tiene 288 contactos a 1,2 V; cada generación cambia contactos, voltaje y muesca.","There is no universal slot. DDR4 has 288 pins at 1.2 V; each generation changes pins, voltage and notch."]),
+M(2,"build","board",["Placa, caja y fuente deben coincidir en…","Board, case and PSU must match in…"],[["El factor de forma (por ejemplo ATX)","Form factor (for example ATX)"],["El color","Colour"],["La marca","Brand"],["El número de ventiladores","Number of fans"]],0,["El factor de forma define tamaño, anclajes, conectores y fuente: ATX mide 305 × 244 mm.","Form factor sets size, mounting points, connectors and PSU: ATX is 305 × 244 mm."],["Formatos: XT, AT, Baby-AT, ATX, micro-ATX, mini-ITX. Una placa grande no cabe en una caja pequeña.","Formats: XT, AT, Baby-AT, ATX, micro-ATX, mini-ITX. A big board won't fit a small case."]),
+M(2,"build","cpu",["¿Qué debe coincidir entre la CPU y la placa base?","What must match between the CPU and the motherboard?"],[["El zócalo (socket) y el chipset compatible","The socket and a compatible chipset"],["El color","The colour"],["El tamaño de la caja","Case size"],["Nada","Nothing"]],0,["La CPU se une a la placa por su zócalo (PGA, ZIF, Slot o LGA) y debe ser el correcto.","The CPU attaches through its socket (PGA, ZIF, Slot or LGA) and it must be the right one."],["En un LGA los pines están en el zócalo; en un PGA/ZIF están en el micro. ZIF lleva palanca para no forzar.","In LGA the pins are on the socket; in PGA/ZIF they are on the CPU. ZIF has a lever so you don't force it."]),
+M(2,"fix","beep",["Al encender, el PC emite pitidos y no arranca. ¿Qué ocurre?","On power-up the PC beeps and won't boot. What is happening?"],[["El POST de la BIOS/UEFI detecta un fallo de hardware (RAM, gráfica…)","The BIOS/UEFI POST has detected a hardware fault (RAM, graphics…)"],["Un virus","A virus"],["Falta de espacio en disco","Out of disk space"],["El ratón está desconectado","The mouse is unplugged"]],0,["Si el POST no encuentra CPU, memoria o gráfica, pita: el código de pitidos orienta.","If POST can't find CPU, memory or graphics it beeps: the beep code points to the fault."],["Orden de arranque: corriente → POST → BIOS/UEFI → bootstrap → sistema operativo.","Boot order: power → POST → BIOS/UEFI → bootstrap → operating system."]),
+M(2,"fix","heat",["El PC se apaga solo a los pocos minutos y la CPU marca 95 °C. Causa más probable:","The PC shuts down after a few minutes and the CPU reads 95 °C. Most likely cause:"],[["Refrigeración deficiente: disipador mal puesto, pasta seca o polvo","Poor cooling: badly seated heatsink, dried paste or dust"],["Teclado defectuoso","Faulty keyboard"],["Falta de RAM","Not enough RAM"],["Cable de red suelto","Loose network cable"]],0,["El micro se protege apagando el equipo cuando se sobrecalienta.","The CPU protects itself by shutting the machine down when it overheats."],["Temperatura óptima de un micro: 50 °C. Un calor excesivo hace el dispositivo inestable y puede dañarlo.","A CPU's optimum temperature is about 50 °C. Excess heat makes it unstable and can damage it."]),
+M(2,"comp","bat",["La fecha y la hora del PC se reinician cada vez que lo desenchufas. ¿Qué falla?","The PC's date and time reset whenever you unplug it. What's failing?"],[["La pila de botón (CR2032) está agotada","The coin cell (CR2032) is dead"],["La gráfica","The graphics card"],["El ventilador","The fan"],["El monitor","The monitor"]],0,["La pila alimenta el CMOS (una pequeña RAM) y mantiene los ajustes y el reloj con el equipo apagado.","The cell powers the CMOS (a small RAM) and keeps settings and clock while off."],["Es de litio (CR2032 o CR2025) y dura de 2 a 6 años. Con la pila agotada, la BIOS pierde sus ajustes.","It is lithium (CR2032 or CR2025) and lasts 2–6 years. When it dies the BIOS loses its settings."]),
+M(2,"safe","psu",["¿Por qué no se abre nunca la fuente de alimentación, aunque esté desenchufada?","Why is a PSU never opened, even when unplugged?"],[["Sus condensadores guardan carga peligrosa incluso apagada","Its capacitors hold a dangerous charge even when off"],["Porque se rompe la garantía y nada más","Only because it voids the warranty"],["Porque pesa mucho","Because it's heavy"],["Porque no tiene nada dentro","Because it has nothing inside"]],0,["Los condensadores pueden mantener carga durante minutos: la fuente no se abre.","Capacitors can hold charge for minutes: the PSU is not opened."],["Regla 2 del taller: la fuente de alimentación no se abre nunca. Se sustituye entera.","Workshop rule 2: the power supply is never opened. It is replaced whole."]),
+M(2,"perif","printer",["Una impresora láser deja rayas verticales. Causa típica:","A laser printer leaves vertical streaks. Typical cause:"],[["Tóner o tambor sucio o desgastado","Dirty or worn toner or drum"],["Cable USB","USB cable"],["Falta de RAM del PC","PC out of RAM"],["Monitor mal calibrado","Badly calibrated monitor"]],0,["Las rayas fijas en el papel suelen venir del tóner/tambor.","Fixed streaks on paper usually come from the toner/drum."],["Un periférico tiene dispositivo, controladora y driver. Si el driver falta, el hardware está ahí y no funciona.","A peripheral has a device, a controller and a driver. If the driver is missing the hardware is there but doesn't work."]),
+/* NIVEL 3 */
+M(3,"comp","ram",["Instalas DDR4 en una placa DDR4. Un módulo de 288 contactos, ¿a qué tensión trabaja?","DDR4 in a DDR4 board: a 288-pin module works at which voltage?"],[["1,2 V","1.2 V"],["2,6 V","2.6 V"],["5 V","5 V"],["12 V","12 V"]],0,["DDR4: 288 contactos y 1,2 V.","DDR4: 288 pins and 1.2 V."],["DDR 184 contactos (2,6 V) · DDR2 240 (1,8 V) · DDR3 240 (1,5 V) · DDR4 288 (1,2 V).","DDR 184 pins (2.6 V) · DDR2 240 (1.8 V) · DDR3 240 (1.5 V) · DDR4 288 (1.2 V)."]),
+M(3,"build","ram",["Quieres doble canal. ¿Qué módulos pones?","You want dual channel. Which modules do you fit?"],[["Dos iguales (capacidad, velocidad y tipo) en zócalos del mismo color","Two identical (capacity, speed, type) in same-colour slots"],["Dos distintos en cualquier ranura","Two different ones in any slots"],["Uno solo en doble canal","A single one"],["Cuatro de marcas distintas","Four from different brands"]],0,["Doble canal exige módulos iguales en los zócalos del mismo color.","Dual channel needs identical modules in the same-colour slots."],["Un canal: 64 bits por transferencia. Doble canal: 128 bits. Se nota sobre todo con gráfica integrada, que usa la RAM del sistema.","One channel: 64 bits per transfer. Dual: 128 bits. Most noticeable with integrated graphics, which uses system RAM."]),
+M(3,"build","cpu8",["¿Dónde se conecta el conector de alimentación de 8 pines (4+4, EPS12V) de la fuente?","Where does the PSU's 8-pin (4+4, EPS12V) power connector go?"],[["Al conector de alimentación de la CPU de la placa","To the board's CPU power connector"],["A la tarjeta gráfica siempre","Always to the graphics card"],["Al disco SATA","To the SATA drive"],["A la ranura M.2","To the M.2 slot"]],0,["El EPS12V (8 pines, 12 V) alimenta la CPU de alto rendimiento.","The EPS12V (8-pin, 12 V) powers high-performance CPUs."],["Placa: ATX 20+4. CPU: ATX12V 4 pines o EPS12V 8 pines. Gráfica: PCIe 6 u 8 pines (6+2).","Board: ATX 20+4. CPU: ATX12V 4-pin or EPS12V 8-pin. Graphics: PCIe 6 or 8-pin (6+2)."]),
+M(3,"fix","ram",["Pruebas dos módulos de RAM por separado: con el A no hay imagen, con el B arranca. ¿Conclusión?","You test two RAM modules separately: A gives no display, B boots. Conclusion?"],[["El módulo A está probablemente defectuoso o mal asentado: se prueba en otra ranura","Module A is probably faulty or badly seated: try it in another slot"],["La placa base está rota","The motherboard is broken"],["La fuente no vale","The PSU is bad"],["Hay que formatear","You need to format"]],0,["Al aislar variables, el único cambio es el módulo: el sospechoso es A.","Isolating variables, the only change is the module: A is the suspect."],["Método: reducir al mínimo el hardware, cambiar una cosa cada vez y anotar el resultado.","Method: reduce to minimal hardware, change one thing at a time and note the result."]),
+M(3,"fix","hdd",["El HDD hace clics repetidos y el sistema se bloquea. Acción prioritaria:","The HDD makes repeated clicks and the system freezes. Priority action:"],[["Copia de seguridad inmediata y sustituir el disco","Back up immediately and replace the drive"],["Formatearlo","Format it"],["Más pasta térmica","More thermal paste"],["Cambiar la RAM","Replace the RAM"]],0,["Los clics indican fallo mecánico: primero se salvan los datos.","Clicking indicates mechanical failure: save the data first."],["El HDD tiene partes móviles; es memoria secundaria permanente, pero con desgaste mecánico.","An HDD has moving parts; it is permanent secondary storage but suffers mechanical wear."]),
+M(3,"comp","m2",["¿Qué es una ranura M.2 y para qué se usa principalmente?","What is an M.2 slot and what is it mainly used for?"],[["Ranura de hasta 4 líneas PCIe para SSD de alto rendimiento (≤15 W)","A slot with up to 4 PCIe lanes for high-performance SSDs (≤15 W)"],["Un conector de ventilador","A fan header"],["Puerto de monitor","A monitor port"],["Un zócalo de CPU","A CPU socket"]],0,["M.2: hasta 4 líneas de datos y no más de 15 W; PCIe: hasta 16 líneas y 75 W.","M.2: up to 4 lanes and no more than 15 W; PCIe: up to 16 lanes and 75 W."],["Hoy sobreviven dos: PCI Express (gráfica y tarjetas) y M.2 (SSD).","Two survive today: PCI Express (graphics, cards) and M.2 (SSDs)."]),
+M(3,"safe","bin",["Una batería de litio de un portátil está hinchada. ¿Qué haces?","A laptop's lithium battery is swollen. What do you do?"],[["No la tocas de más: la apartas y avisas","Don't handle it further: set it aside and report it"],["La perforas para soltar el gas","Puncture it to release the gas"],["La aplastas","Crush it"],["La dejas al sol","Leave it in the sun"]],0,["Una batería hinchada es un riesgo real de incendio.","A swollen battery is a real fire risk."],["Nunca se perfora, aplasta ni expone al calor. Los RAEE no se tiran a la basura: contienen sustancias contaminantes.","Never pierce, crush or heat it. WEEE is not thrown in the bin: it contains pollutants."]),
+M(3,"build","paste",["¿Para qué sirve la pasta térmica entre CPU y disipador?","What is thermal paste between CPU and heatsink for?"],[["Mejorar la transferencia de calor rellenando las microimperfecciones","To improve heat transfer by filling micro-imperfections"],["Pegar el disipador","To glue the heatsink"],["Aislar eléctricamente","To insulate electrically"],["Aumentar el voltaje","To raise the voltage"]],0,["Sin pasta quedan huecos de aire que aíslan el calor.","Without paste, air gaps insulate the heat."],["Un disipador absorbe el calor del micro y lo pasa al aire; sus curvaturas aumentan la superficie.","A heatsink absorbs the CPU's heat and passes it to the air; its folds increase surface area."]),
+M(3,"comp","bits",["En informática se codifica todo con ceros y unos. ¿Cuántos bits tiene un byte?","Computers encode everything as zeros and ones. How many bits are in a byte?"],[["8","8"],["4","4"],["16","16"],["1","1"]],0,["1 B = 8 bits. b minúscula = bit; B mayúscula = byte.","1 B = 8 bits. Lowercase b = bit; uppercase B = byte."],["Un 0 son 0 voltios y un 1 son 5 voltios. Entre bit y byte hay un factor de 8.","0 is 0 volts and 1 is 5 volts. There is a factor of 8 between bit and byte."]),
+/* NIVEL 4 */
+M(4,"build","ram",["RAM en doble canal con 4 ranuras de dos colores. ¿Dónde colocas dos módulos iguales?","Dual-channel RAM on a 4-slot board with two colours. Where do you put two identical modules?"],[["En las ranuras del mismo color (normalmente alternas, según el manual)","In the same-colour slots (usually alternate, per the manual)"],["En las dos primeras contiguas siempre","Always the first two adjacent"],["En las dos últimas","The last two"],["Da igual","It doesn't matter"]],0,["El color agrupa los zócalos de un mismo canal.","The colour groups the slots of one channel."],["Comprueba siempre el manual de la placa para el orden de ranuras.","Always check the board manual for slot order."]),
+M(4,"fix","fan",["El POST se detiene con «CPU fan error». ¿Qué revisas?","POST stops with «CPU fan error». What do you check?"],[["Que el ventilador del disipador esté conectado a CPU_FAN y gire","That the cooler's fan is connected to CPU_FAN and spinning"],["La resolución del monitor","Monitor resolution"],["El teclado","The keyboard"],["La pila CMOS","The CMOS cell"]],0,["La placa vigila el ventilador de la CPU y se detiene si no detecta giro.","The board monitors the CPU fan and halts if it detects no rotation."],["Refrigeración activa = disipador + ventilador (CPU). Pasiva = solo disipador (chipset).","Active cooling = heatsink + fan (CPU). Passive = heatsink only (chipset)."]),
+M(4,"fix","paste",["Tras cambiar el disipador la CPU marca 85 °C en reposo. Fallo típico:","After replacing the heatsink the CPU idles at 85 °C. Typical fault:"],[["Película protectora sin quitar o montaje flojo","Protective film left on or loose mounting"],["La RAM","The RAM"],["La BIOS","The BIOS"],["El cable HDMI","The HDMI cable"]],0,["Sin contacto directo no hay transferencia de calor.","No direct contact means no heat transfer."],["La temperatura óptima es de unos 50 °C; si nunca se debe sobrepasar 70 °C en overclock, 85 °C en reposo es un fallo claro.","Optimum is about 50 °C; if 70 °C must never be exceeded when overclocking, 85 °C idle is clearly a fault."]),
+M(4,"build","fan",["En una caja con dos ventiladores, ¿dónde va el extractor y por qué?","In a case with two fans, where does the extractor go and why?"],[["Arriba/atrás: el aire caliente sube","Top/rear: hot air rises"],["Abajo delante","Bottom front"],["Pegado a la fuente sin salida","Against the PSU with no exit"],["Da igual","It doesn't matter"]],0,["El aire caliente sube, así que lo ideal es un extractor arriba.","Hot air rises, so the ideal is an extractor at the top."],["Con dos ventiladores, uno introduce aire y otro lo saca, creando un flujo entrante-saliente.","With two fans, one pulls air in and one pushes it out, creating a flow."]),
+M(4,"comp","cpu",["Una CPU funciona a 133 MHz de FSB con multiplicador ×6. ¿A qué frecuencia trabaja?","A CPU uses a 133 MHz FSB with a ×6 multiplier. What frequency does it run at?"],[["798 MHz","798 MHz"],["133 MHz","133 MHz"],["139 MHz","139 MHz"],["6 GHz","6 GHz"]],0,["Frecuencia = FSB × multiplicador = 133 × 6 = 798 MHz.","Frequency = FSB × multiplier = 133 × 6 = 798 MHz."],["La placa va a una velocidad y el micro a otra: el multiplicador las relaciona.","The board runs at one speed and the CPU at another: the multiplier links them."]),
+M(4,"build","board",["Tu placa es ATX y tu caja es mini-ITX. ¿Cabe?","Your board is ATX and your case is mini-ITX. Will it fit?"],[["No: ATX es mayor de lo que admite una caja mini-ITX","No: ATX is larger than a mini-ITX case supports"],["Sí","Yes"],["Sí si quitas la fuente","Yes if you remove the PSU"],["Solo en horizontal","Only horizontally"]],0,["La caja debe ser del mismo factor de forma (o mayor) que la placa.","The case must have the same form factor as the board (or larger)."],["ATX: 305 × 244 mm. Mini-ITX es mucho más pequeño.","ATX: 305 × 244 mm. Mini-ITX is much smaller."]),
+M(4,"safe","fan",["¿Cómo se limpia el polvo del interior de un PC?","How do you clean dust from inside a PC?"],[["Con el equipo apagado y desconectado, aire comprimido sujetando los ventiladores","Powered off and unplugged, compressed air while holding the fans still"],["Con una aspiradora doméstica pegada a los chips","With a household vacuum pressed on the chips"],["Con un trapo mojado y el equipo encendido","With a wet cloth while powered on"],["Con agua","With water"]],0,["El polvo acumulado es un riesgo higiénico y causa sobrecalentamiento.","Accumulated dust is a hygiene risk and causes overheating."],["Desconecta antes de abrir, descarga la ESD y evita que los ventiladores giren de más.","Unplug before opening, discharge ESD and stop the fans from over-spinning."]),
+M(4,"fix","board",["En la BIOS la RAM aparece a menos velocidad de la anunciada. ¿Qué miras?","In the BIOS the RAM runs slower than advertised. What do you check?"],[["El perfil de velocidad (XMP/EXPO) y los módulos en doble canal","The speed profile (XMP/EXPO) and dual-channel modules"],["El monitor","The monitor"],["La impresora","The printer"],["La pasta térmica","Thermal paste"]],0,["La RAM arranca a la velocidad estándar hasta que se activa su perfil.","RAM starts at standard speed until its profile is enabled."],["La BIOS/UEFI guarda los ajustes en la CMOS; con ella puedes cambiar frecuencia y voltaje.","The BIOS/UEFI stores settings in CMOS; there you can change frequency and voltage."]),
+M(4,"comp","psu",["Necesitas una fuente: gráfica 250 W, CPU 105 W y el resto 100 W. ¿Cuál eliges?","You need a PSU: GPU 250 W, CPU 105 W and rest 100 W. Which do you choose?"],[["≈ 650 W (con margen)","≈ 650 W (with headroom)"],["300 W","300 W"],["455 W justos","Exactly 455 W"],["200 W","200 W"]],0,["Suman 455 W; se deja margen para picos y envejecimiento.","They add up to 455 W; leave headroom for peaks and ageing."],["Una fuente justa trabaja al límite y puede reiniciar el equipo bajo carga.","A PSU at its limit may reboot the machine under load."]),
+/* NIVEL 5 */
+M(5,"fix","gpu",["Instalas una gráfica nueva: el equipo no da imagen y su ventilador no gira. ¿Qué falta?","You fit a new graphics card: no display and its fan doesn't spin. What's missing?"],[["El cable de alimentación PCIe de 6/8 pines a la gráfica","The 6/8-pin PCIe power cable to the card"],["Pasta térmica","Thermal paste"],["Drivers de impresora","Printer drivers"],["Cambiar el teclado","A new keyboard"]],0,["La ranura PCIe da hasta 75 W; las gráficas potentes necesitan conectores extra.","The PCIe slot gives up to 75 W; powerful cards need extra connectors."],["PCIe 6 pines: 75 W · PCIe 8 pines (6+2): más potencia. Sin ellos la gráfica no arranca.","PCIe 6-pin: 75 W · PCIe 8-pin (6+2): more power. Without them the card won't start."]),
+M(5,"fix","bat",["Tras tocar la BIOS el equipo no da imagen ni entra en ella. ¿Cómo lo recuperas?","After changing BIOS settings the PC shows nothing and won't enter setup. How do you recover?"],[["Borrar la CMOS (jumper o quitar la pila CR2032) con el equipo desenchufado","Clear the CMOS (jumper or remove the CR2032) with the PC unplugged"],["Cambiar la fuente","Replace the PSU"],["Formatear el disco","Format the disk"],["Cambiar el monitor","Replace the monitor"]],0,["Los ajustes viven en la CMOS: al borrarla se vuelve a los valores de fábrica.","Settings live in CMOS: clearing it restores factory defaults."],["Placas antiguas se configuran con jumpers o DIP; las modernas, por BIOS. Un jumper borra la CMOS.","Old boards use jumpers or DIP switches; modern ones use the BIOS. A jumper clears the CMOS."]),
+M(5,"fix","board",["El PC se reinicia al azar. Colocaste separadores de más bajo la placa y uno no coincide con un agujero. Sospecha:","The PC reboots randomly. You fitted an extra standoff under the board that doesn't match a hole. Suspect:"],[["Cortocircuito de la placa con la caja","Board shorting against the case"],["La pila CMOS","The CMOS cell"],["El monitor","The monitor"],["Windows","Windows"]],0,["Un separador donde no hay agujero puede tocar el circuito y provocar un cortocircuito.","A standoff with no matching hole can touch the circuitry and short it."],["Solo van separadores donde la placa tiene agujero; el factor de forma define los anclajes.","Standoffs go only where the board has a hole; the form factor defines the mounting points."]),
+M(5,"comp","m2",["Un SSD NVMe PCIe 4.0 en una ranura M.2 PCIe 3.0, ¿qué ocurre?","A PCIe 4.0 NVMe SSD in a PCIe 3.0 M.2 slot: what happens?"],[["Funciona a la velocidad máxima de PCIe 3.0","It works at PCIe 3.0's maximum speed"],["No funciona","It doesn't work"],["Va más rápido","It's faster"],["Se daña","It gets damaged"]],0,["PCIe es retrocompatible: el enlace negocia la velocidad del más lento.","PCIe is backwards compatible: the link negotiates the slower speed."],["Ancho de banda = ancho de bus × velocidad. La generación PCIe fija la velocidad por línea.","Bandwidth = bus width × speed. The PCIe generation sets the per-lane speed."]),
+M(5,"fix","ram",["Fallos aleatorios: memtest da errores con dos módulos juntos, pero cada uno por separado pasa. Causa probable:","Random crashes: memtest errors with two modules together, each fine alone. Likely cause:"],[["Módulos de kits distintos o perfil XMP inestable: se usa velocidad estándar y un kit emparejado","Mismatched kits or unstable XMP: use standard speed and a matched kit"],["El disco","The disk"],["El teclado","The keyboard"],["La pasta térmica","Thermal paste"]],0,["Si cada módulo funciona solo, el problema es la combinación o la configuración.","If each works alone, the problem is the combination or settings."],["Doble canal: módulos iguales en capacidad, velocidad y tipo.","Dual channel: modules identical in capacity, speed and type."]),
+M(5,"comp","cpu",["En «Core i5-6600K», ¿qué indica la K?","In «Core i5-6600K», what does the K mean?"],[["Procesador desbloqueado: permite overclocking","Unlocked processor: allows overclocking"],["Es de portátil","It's a laptop CPU"],["Tiene gráfica integrada","It has integrated graphics"],["Es la 6.ª generación","It's 6th generation"]],0,["i5 = familia, 6 = generación, 600 = rendimiento, K = desbloqueado.","i5 = family, 6 = generation, 600 = performance, K = unlocked."],["Forzar un micro (overclocking) nunca debe superar los 70 °C.","Overclocking must never take a CPU above 70 °C."])
+];
+CASES.forEach((c,i)=>c.id=i);
+const ORD=[
+{t:"order",d:1,cat:"build",art:"ram",title:["Instalar un módulo de RAM","Install a RAM module"],steps:[["Apagar y desconectar el equipo y descargar la ESD","Power off, unplug and discharge ESD","Nada se manipula enchufado y la ESD daña componentes.","Nothing is handled plugged in and ESD damages parts."],["Abrir los clips de la ranura DIMM","Open the DIMM slot clips","La ranura debe estar abierta antes de insertar.","The slot must be open before inserting."],["Alinear la muesca del módulo con la de la ranura","Align the module notch with the slot","La muesca evita montarlo al revés o en una generación incompatible.","The notch prevents fitting it backwards or from an incompatible generation."],["Presionar por ambos extremos hasta oír el clic de los clips","Press both ends until the clips click","Debe quedar bien asentado.","It must be fully seated."],["Encender y comprobar que la BIOS detecta la memoria","Power on and check the BIOS detects the memory","La verificación es siempre el último paso.","Verification is always the last step."]],g:["Seguridad primero, luego lo físico y al final la comprobación.","Safety first, then the physical work, and verify last."]},
+{t:"order",d:2,cat:"fix",art:"board",title:["Diagnóstico ordenado de un PC que no arranca","Orderly diagnosis of a PC that won't boot"],steps:[["Comprobar alimentación y cables","Check power and cables","Es lo más simple y lo más frecuente.","It's the simplest and most frequent cause."],["Observar LEDs y pitidos del POST","Observe LEDs and POST beeps","Orientan sobre qué componente falla.","They point to the faulty component."],["Reducir el hardware al mínimo (CPU, una RAM, sin extras)","Reduce to minimal hardware (CPU, one RAM, no extras)","Se aíslan las variables antes de cambiar nada.","Variables are isolated before changing anything."],["Añadir componentes de uno en uno","Add components one at a time","Así se identifica cuál causa el fallo.","This identifies which one causes the fault."],["Documentar la solución","Document the fix","Sirve para futuros casos.","It helps future cases."]],g:["De lo más simple a lo más complejo; un cambio cada vez.","Simplest to most complex; one change at a time."]},
+{t:"order",d:3,cat:"build",art:"paste",title:["Montar el disipador con pasta térmica","Fit the heatsink with thermal paste"],steps:[["Limpiar restos de la CPU con alcohol isopropílico","Clean the CPU with isopropyl alcohol","Una superficie limpia transfiere mejor el calor.","A clean surface transfers heat better."],["Aplicar una pequeña cantidad de pasta (como un guisante) en el centro","Apply a small pea-sized amount of paste in the centre","Demasiada pasta aísla; al presionar se extiende.","Too much insulates; pressing spreads it."],["Colocar el disipador alineado y presionar","Place the aligned heatsink and press","Se coloca una sola vez para no extender mal la pasta.","Place it once so the paste doesn't spread badly."],["Apretar los anclajes de forma uniforme (en cruz)","Tighten the mounts evenly (crosswise)","Evita presión desigual.","Prevents uneven pressure."],["Conectar el ventilador a CPU_FAN","Connect the fan to CPU_FAN","Sin él la placa avisa y la CPU se calienta.","Without it the board warns and the CPU overheats."]],g:["Limpia, aplica, monta, aprieta y conecta.","Clean, apply, mount, tighten and connect."]},
+{t:"order",d:4,cat:"build",art:"board",title:["Montar un PC completo","Build a complete PC"],steps:[["Preparar zona de trabajo y protección ESD","Prepare the work area and ESD protection","La seguridad va antes que cualquier pieza.","Safety comes before any part."],["Instalar CPU, RAM y SSD M.2 en la placa fuera de la caja","Install CPU, RAM and M.2 SSD on the board outside the case","Es más cómodo y seguro con la placa a la vista.","It's easier and safer with the board in view."],["Montar el disipador con pasta térmica","Fit the cooler with thermal paste","Con la CPU puesta y antes de estorbar en la caja.","With the CPU in place and before it gets in the way inside the case."],["Fijar la placa a la caja con separadores y tornillos","Secure the board in the case with standoffs and screws","Los separadores evitan cortocircuitos.","Standoffs prevent short circuits."],["Instalar la fuente en la caja","Install the PSU in the case","Necesita estar en su sitio antes de cablear.","It must be in place before cabling."],["Instalar la gráfica en la ranura PCIe x16","Install the graphics card in the PCIe x16 slot","Va tras la placa y antes de cerrar.","It goes after the board is mounted and before closing."],["Conectar ATX 24, CPU 8 pines, PCIe y panel frontal","Connect ATX 24, CPU 8-pin, PCIe and front panel","Con todo montado se cablea y se ordena.","Once everything is mounted you cable and tidy."],["Primer arranque: comprobar POST y BIOS","First boot: check POST and BIOS","Siempre se prueba al final.","Always test last."]],g:["Fuera de la caja primero, luego dentro, luego cables y prueba.","Outside the case first, then inside, then cables and test."]}
+];
+
+/* ---------- montaje en placa ---------- */
+const SLOTS={
+ cpu:{r:[150,70,86,86],n:["Socket CPU","CPU socket"]},
+ fan:{r:[150,50,50,14],n:["CPU_FAN","CPU_FAN"]},
+ cpu8:{r:[30,16,76,16],n:["CPU 8 pines","CPU 8-pin"]},
+ ram1:{r:[268,40,14,170],n:["RAM 1","RAM 1"]},ram2:{r:[290,40,14,170],n:["RAM 2","RAM 2"]},
+ ram3:{r:[312,40,14,170],n:["RAM 3","RAM 3"]},ram4:{r:[334,40,14,170],n:["RAM 4","RAM 4"]},
+ m2:{r:[40,190,90,14],n:["M.2","M.2"]},
+ pcie:{r:[30,252,236,18],n:["PCIe x16","PCIe x16"]},
+ pcie1:{r:[30,300,110,14],n:["PCIe x1","PCIe x1"]},
+ sata:{r:[240,350,110,22],n:["SATA","SATA"]},
+ atx24:{r:[362,230,22,110],n:["ATX 24","ATX 24"]}
+};
+function mkAsm(lv){
+ const am5=Math.random()<.5;
+ const P=am5?{n:"AM5",cpu:"Ryzen 5 7600",ram:5,oc:"Core i5-12400 (LGA1700)",or:4}:{n:"LGA1700",cpu:"Core i5-12400",ram:4,oc:"Ryzen 5 7600 (AM5)",or:5};
+ const ramN=[`DDR${P.ram} 16 GB`,`DDR${P.ram} 16 GB`], ramR=[`DDR${P.or} 16 GB`,`DDR${P.or} 16 GB`];
+ const ok=(k,n,s,slots,d,x={})=>Object.assign({id:k,k,n,s,ok:slots,d,rej:false},x);
+ const base=[
+  ok("cpu",[P.cpu,P.cpu],"CPU",["cpu"],["La CPU se instala en su zócalo (socket), con el triángulo alineado.","The CPU goes in its socket, triangle aligned."]),
+  ok("ram",ramN,"RAM",["ram2","ram4"],["La RAM va en las ranuras DIMM; en doble canal, en las alternas (2 y 4).","RAM goes in the DIMM slots; for dual channel, in alternate ones (2 and 4)."],{ddr:P.ram,bad:{ram1:["En doble canal se usan ranuras alternas (2 y 4): consulta el manual.","Dual channel uses alternate slots (2 and 4): check the manual."],ram3:["En doble canal se usan ranuras alternas (2 y 4): consulta el manual.","Dual channel uses alternate slots (2 and 4): check the manual."]}}),
+  ok("atx24",["Conector ATX 24 pines","ATX 24-pin connector"],"ATX24",["atx24"],["El ATX 20+4 alimenta la placa base.","The ATX 20+4 powers the motherboard."],{ic:"atx24"}),
+  ok("gpu",["Tarjeta gráfica","Graphics card"],"GPU",["pcie"],["La gráfica va en la ranura PCIe x16 (la más larga).","The graphics card goes in the PCIe x16 slot (the longest)."],{bad:{pcie1:["Una ranura x1 es demasiado corta y lenta para una gráfica: va en la x16.","An x1 slot is too short and slow for a GPU: it goes in the x16."]}}),
+  ok("m2",["SSD M.2 NVMe","M.2 NVMe SSD"],"M.2",["m2"],["El SSD M.2 va en la ranura M.2 de la placa.","The M.2 SSD goes in the board's M.2 slot."]),
+  null,
+  ok("cpu8",["Conector CPU 8 pines (EPS12V)","CPU 8-pin (EPS12V)"],"EPS",["cpu8"],["El EPS12V alimenta la CPU: va al conector junto al socket.","EPS12V powers the CPU: it goes to the connector next to the socket."],{ic:"cpu8"}),
+  ok("ram2",ramN,"RAM",["ram2","ram4"],["El segundo módulo completa el doble canal en la ranura alterna libre.","The second module completes dual channel in the free alternate slot."],{ic:"ram",ddr:P.ram}),
+  null,
+  ok("sata",["SSD SATA 2,5\"","2.5\" SATA SSD"],"SATA",["sata"],["El disco SATA se conecta a un puerto SATA de la placa.","The SATA drive connects to a board SATA port."],{ic:"ssd"}),
+  ok("fan",["Cable ventilador CPU","CPU fan cable"],"FAN",["fan"],["El ventilador del disipador va al conector CPU_FAN.","The cooler fan goes to the CPU_FAN header."],{ic:"fan"})
+ ];
+ const rej=(k,n,ic,why,x={})=>Object.assign({id:k,k,n,s:"✗",ok:[],rej:true,ic,d:why},x);
+ const rams=[0,1].map(()=>0);
+ const R1=rej("rejram",ramR,"ram",[`DDR${P.or} no encaja en una placa DDR${P.ram}: la muesca y los contactos son distintos.`,`DDR${P.or} doesn't fit a DDR${P.ram} board: notch and pins differ.`],{ddr:P.or});
+ const R2=rej("rejcpu",[P.oc,P.oc],"cpu",[`Esa CPU usa otro zócalo; la placa es ${P.n}.`,`That CPU uses a different socket; the board is ${P.n}.`]);
+ const R3=rej("rejsod",["Módulo SO-DIMM (portátil)","SO-DIMM module (laptop)"],"sodimm",["Los SO-DIMM son más cortos y de portátil: no encajan en una ranura DIMM de sobremesa.","SO-DIMMs are shorter laptop modules: they don't fit a desktop DIMM slot."]);
+ const R4=rej("rejide",["Disco IDE/PATA","IDE/PATA drive"],"hdd",["La placa no tiene conector IDE; hoy se usa SATA.","The board has no IDE connector; SATA is used today."]);
+ const [cpu,ram,atx,gpu,m2,,eps,ram2,,sata,fan]=base;
+ let list;
+ if(lv===1)list=[cpu,ram,atx];
+ else if(lv===2)list=[cpu,ram,atx,gpu];
+ else if(lv===3)list=[cpu,ram,atx,gpu,m2,R1];
+ else if(lv===4)list=[cpu,ram,ram2,atx,eps,gpu,m2,R1,R2];
+ else list=[cpu,ram,ram2,atx,eps,gpu,m2,sata,fan,R1,R2,R3,R4];
+ return {t:"asm",d:lv,plat:P,pieces:shuf(list.map(p=>Object.assign({},p))),placed:{},errors:0,sel:null,msg:null,done:false};
+}
+
+/* ---------- lógica de partida ---------- */
+function pick(){
+ if(!G.lastAsm&&Math.random()<.28){G.lastAsm=true;return mkAsm(S.lvl)}
+ G.lastAsm=false;
+ const pool=CASES.concat(ORD.map((o,i)=>Object.assign(o,{id:100+i})));
+ let p=pool.filter(c=>c.d===S.lvl&&!S.seen.includes(c.id));
+ if(!p.length){S.seen=S.seen.filter(i=>(pool.find(c=>c.id===i)||{}).d!==S.lvl);p=pool.filter(c=>c.d===S.lvl)}
+ return p[Math.random()*p.length|0];
+}
+function nextCase(){
+ const c=pick();G.c=c;G.done=false;G.fb=null;G.note=null;
+ if(c.t==="mc")G.order=shuf([0,1,2,3]);
+ if(c.t==="order"){G.pool=shuf(c.steps.map((_,i)=>i));G.ans=[];G.errors=0}
+ scr="game";render();
+}
+function finish(ok){
+ G.done=true;G.res=ok;S.tot++;
+ if(G.c.id!==undefined)S.seen.push(G.c.id);
+ if(ok){S.ok++;S.streak++;S.best=Math.max(S.best,S.streak);S.score+=10*S.lvl+Math.min(S.streak,5)*2;S.bar++;
+  if(S.bar>=3){if(S.lvl<5){S.lvl++;S.bar=0;G.note=t("up")}else{S.bar=3;G.note=t("mastered")}}}
+ else{S.streak=0;S.bar--;if(S.bar<0){if(S.lvl>1){S.lvl--;S.bar=1;G.note=t("down")}else S.bar=0}}
+ save();
+}
+
+/* ---------- vistas ---------- */
+const head=()=>`<header><div class="brand">🖥️ SMR Lab<small>${t("sub")}</small></div><div class="hb"><button class="chip ${S.guide?"on":""}" data-a="guide">📘 ${t("guide")}: ${S.guide?"ON":"OFF"}</button><button class="chip" data-a="lang">${S.lang==="es"?"ES · EN":"EN · ES"}</button></div></header>`;
+function home(){
+ const acc=S.tot?Math.round(100*S.ok/S.tot)+"%":"–";
+ const rk=t("rank")[S.lvl-1];
+ return `<div class="card"><h1>${t("choose")}</h1><div class="mut">${rk} · ${t("lvl")} ${S.lvl}</div>
+ <div class="stats"><div class="st"><b>${S.score}</b><span>${t("score")}</span></div><div class="st"><b>${S.tot}</b><span>${t("done")}</span></div><div class="st"><b>${acc}</b><span>${t("acc")}</span></div><div class="st"><b>${S.best}</b><span>${t("best")}</span></div></div>
+ <div class="grid"><button class="subj" data-a="play"><div class="em">🔧</div><b>${t("mme")}</b><div class="mut" style="font-size:13px">${t("mmeD")}</div><div style="margin-top:8px"><span class="btn" style="padding:6px 12px">${t("play")}</span></div></button>
+ ${[["🌐","net"],["💽","os"],["🛡️","sec"]].map(([e,k])=>`<div class="subj lock"><div class="em">${e}</div><b>${t(k)}</b><div class="mut" style="font-size:13px">${t("soon")}</div></div>`).join("")}</div>
+ <button class="reset" data-a="reset">${t("reset")}</button></div>`;
+}
+const hud=()=>`<div class="hud"><button class="chip" data-a="home">${t("home")}</button><span class="pill">${t("lvl")} ${S.lvl} · ${t("rank")[S.lvl-1]}</span><div class="bar"><i style="width:${Math.max(0,S.bar)/3*100}%"></i></div><span class="pill">⭐ ${S.score}</span><span class="pill">🔥 ${S.streak}</span></div>`;
+const guideBox=g=>S.guide&&g?`<div class="guide"><b>${t("gtitle")}</b><br>${esc(L(g))}</div>`:"";
+const tagLine=c=>`<div class="tag">${t("cat")[c.cat]} · ${t("lvl")} ${c.d}</div>`;
+const fbBox=()=>G.fb?`<div class="fb ${G.fb.k}">${G.fb.h}</div>`:"";
+const nextBtn=()=>G.done?`${G.note?`<div class="toast" style="margin-top:10px">${G.note}</div>`:""}<div style="margin-top:12px"><button class="btn" data-a="next">${t("next")}</button></div>`:"";
+
+function viewMC(c){
+ const opts=G.order.map((oi,pos)=>{
+  let cl="opt";if(G.done){if(oi===c.a)cl+=" good";else if(G.chosen===oi)cl+=" bad"}
+  return `<button class="${cl}" data-a="opt" data-i="${oi}" ${G.done?"disabled":""}>${esc(L(c.o[oi]))}</button>`}).join("");
+ return `<div class="card">${tagLine(c)}${c.art?`<div class="art">${ico(c.art)}</div>`:""}<h2>${esc(L(c.q))}</h2>${guideBox(c.g)}<div class="opts">${opts}</div>${fbBox()}${nextBtn()}</div>`;
+}
+function viewOrder(c){
+ const stp=(i,cls,a)=>`<li><button class="stp ${cls}" data-a="${a}" data-i="${i}" ${G.done?"disabled":""}>${esc(L(c.steps[i]))}</button></li>`;
+ return `<div class="card">${tagLine(c)}<div class="art">${ico(c.art)}</div><h2>${esc(L(c.title))}</h2><div class="mut">${t("order1")}</div>${guideBox(c.g)}
+ <div class="hl">${t("order2")}</div><ol class="steps">${G.ans.map((i,n)=>stp(i,"ans","ordrm").replace(">"+esc(L(c.steps[i])),`>${n+1}. ${esc(L(c.steps[i]))}`)).join("")||'<li class="mut">…</li>'}</ol>
+ <div class="hl">${t("order3")}</div><ol class="steps">${G.pool.map(i=>stp(i,"","ordpick")).join("")}</ol>
+ ${G.done?"":`<button class="btn" data-a="ordchk" ${G.pool.length?"disabled":""}>${t("check")}</button>`}${fbBox()}${nextBtn()}</div>`;
+}
+function boardSVG(c){
+ const sel=c.sel?c.pieces.find(p=>p.id===c.sel):null;
+ const lab=S.guide;
+ let s=`<svg viewBox="0 0 400 400"><defs><pattern id="tr" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h5M7 6h5M6 0v5" stroke="#2a8a5a" stroke-width=".6" fill="none"/></pattern></defs><rect x="6" y="4" width="388" height="392" rx="8" fill="#1a6b45"/><rect x="6" y="4" width="388" height="392" rx="8" fill="url(#tr)"/>
+ <rect x="268" y="262" width="60" height="60" rx="4" fill="#475569"/><text x="298" y="296" font-size="9" fill="#cbd5e1" text-anchor="middle">CHIPSET</text>
+ <circle cx="40" cy="378" r="7" fill="#c0c7cf"/><circle cx="360" cy="30" r="7" fill="#c0c7cf"/><circle cx="40" cy="170" r="7" fill="#c0c7cf"/>
+ <text x="20" y="392" font-size="9" fill="#a7f3d0">${c.plat.n} · DDR${c.plat.ram}</text>`;
+ for(const k in SLOTS){
+  const [x,y,w,h]=SLOTS[k].r,pl=c.placed[k];
+  const hint=sel&&!sel.rej&&sel.ok.includes(k)&&!pl&&S.guide;
+  const showLab=lab||pl;
+  s+=`<g class="slot ${pl?"full":""} ${hint?"hint":""}" data-a="slot" data-s="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`;
+  if(showLab){const vert=h>w*1.6,tx=x+w/2,ty=y+h/2;s+=vert?`<text transform="translate(${tx+3} ${ty}) rotate(-90)" text-anchor="middle">${esc(pl?pl.s:L(SLOTS[k].n))}</text>`:`<text x="${tx}" y="${ty+3}" text-anchor="middle">${esc(pl?pl.s:L(SLOTS[k].n))}</text>`}
+  s+="</g>";
+ }
+ return s+"</svg>";
+}
+function viewAsm(c){
+ const sel=c.sel?c.pieces.find(p=>p.id===c.sel):null;
+ const left=c.pieces.filter(p=>!p.done);
+ const tray=left.map(p=>`<button class="piece ${c.sel===p.id?"sel":""}" draggable="true" data-a="piece" data-id="${p.id}">${ico(p.ic||p.k==="cpu"?(p.ic||"cpu"):p.k,{ddr:p.ddr})}<div>${esc(L(p.n))}</div></button>`).join("");
+ return `<div class="card"><div class="tag">${t("cat").build} · ${t("lvl")} ${c.d}</div><h2>${t("asm")}</h2><div class="mut">${t("asmq")}</div>${guideBox([`Plataforma ${c.plat.n} con RAM DDR${c.plat.ram}. Comprueba socket y muesca antes de instalar: lo incompatible se devuelve. Dual channel: ranuras alternas.`,`Platform ${c.plat.n} with DDR${c.plat.ram} RAM. Check socket and notch before installing: incompatible parts go back. Dual channel: alternate slots.`])}
+ <div class="asm" style="margin-top:10px"><div class="board">${boardSVG(c)}</div><div><div class="hl">${t("pieces")}: ${left.length} · ${t("errs")}: ${c.errors}</div><div class="tray">${tray}</div>
+ <button class="bin ${sel&&sel.rej&&S.guide?"hint":""}" data-a="bin">${t("bin")}</button></div></div>${c.msg?`<div class="fb ${c.msg.k}">${c.msg.h}</div>`:""}${nextBtn()}</div>`;
+}
+function game(){
+ const c=G.c;
+ const v=c.t==="mc"?viewMC(c):c.t==="order"?viewOrder(c):viewAsm(c);
+ return hud()+v;
+}
+function render(){document.documentElement.lang=S.lang;$app.innerHTML=head()+(scr==="game"?game():home())}
+
+/* ---------- acciones ---------- */
+function asmFinish(c){
+ if(c.pieces.every(p=>p.done)){const ok=c.errors<=1;finish(ok);c.msg={k:ok?"ok":"ko",h:(ok?t("ok"):t("ko"))+` ${t("errs")}: ${c.errors}`}}
+}
+function asmSlot(sid){
+ const c=G.c;if(c.done||G.done)return;const p=c.pieces.find(x=>x.id===c.sel);if(!p)return;
+ if(c.placed[sid]){c.msg={k:"info",h:t("occ")};return}
+ if(p.rej){c.errors++;c.msg={k:"ko",h:"❌ "+esc(L(p.d))};return}
+ if(p.ok.includes(sid)){c.placed[sid]=p;p.done=true;c.sel=null;c.msg={k:"ok",h:"✅ "+esc(L(p.d))};asmFinish(c)}
+ else{c.errors++;c.msg={k:"ko",h:"❌ "+esc(L((p.bad&&p.bad[sid])||p.d))}}
+}
+function asmBin(){
+ const c=G.c;if(G.done)return;const p=c.pieces.find(x=>x.id===c.sel);if(!p)return;
+ if(p.rej){p.done=true;c.sel=null;c.msg={k:"ok",h:"✅ "+esc(L(p.d))};asmFinish(c)}
+ else{c.errors++;c.msg={k:"ko",h:"❌ "+(S.lang==="es"?"Esa pieza es compatible: hay que instalarla.":"That part is compatible: it must be installed.")}}
+}
+function act(a,el){
+ switch(a){
+ case"guide":S.guide=!S.guide;save();break;
+ case"lang":S.lang=S.lang==="es"?"en":"es";save();break;
+ case"play":case"next":nextCase();return;
+ case"home":scr="home";break;
+ case"reset":if(confirm(t("rsure"))){const l=S.lang,g=S.guide;S={lang:l,guide:g,lvl:1,bar:0,score:0,streak:0,best:0,ok:0,tot:0,seen:[]};save()}break;
+ case"opt":{if(G.done)break;const c=G.c,i=+el.dataset.i;G.chosen=i;const ok=i===c.a;
+  finish(ok);G.fb={k:ok?"ok":"ko",h:ok?esc(t("ok"))+(S.guide?" "+esc(L(c.w)):""):esc(t("ko"))+esc(L(c.w))};break}
+ case"ordpick":if(!G.done){const i=+el.dataset.i;G.pool=G.pool.filter(x=>x!==i);G.ans.push(i)}break;
+ case"ordrm":if(!G.done){const i=+el.dataset.i;G.ans=G.ans.filter(x=>x!==i);G.pool.push(i)}break;
+ case"ordchk":{const c=G.c,bad=G.ans.findIndex((v,i)=>v!==i);
+  if(bad<0){const ok=G.errors<=1;finish(ok);G.fb={k:ok?"ok":"ko",h:esc(t("ok"))+` ${t("errs")}: ${G.errors}`}}
+  else{G.errors++;G.fb={k:"ko",h:esc(t("ko"))+(S.lang==="es"?`Posición ${bad+1}: aquí va «${L(c.steps[bad])}». `:`Position ${bad+1}: this is where «${L(c.steps[bad])}» goes. `)+esc(L([c.steps[bad][2],c.steps[bad][3]]))};
+   G.pool=G.ans.concat(G.pool);G.ans=[]}break}
+ case"piece":{const c=G.c;if(G.done)break;c.sel=c.sel===el.dataset.id?null:el.dataset.id;c.msg=null;break}
+ case"slot":asmSlot(el.dataset.s);break;
+ case"bin":asmBin();break;
+ }
+ render();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)act(b.dataset.a,b)});
+document.addEventListener("dragstart",e=>{const b=e.target.closest("[data-a=piece]");if(b&&G.c){G.c.sel=b.dataset.id;e.dataTransfer.setData("text","x")}});
+document.addEventListener("dragover",e=>{if(e.target.closest("[data-a=slot],[data-a=bin]"))e.preventDefault()});
+document.addEventListener("drop",e=>{const b=e.target.closest("[data-a=slot],[data-a=bin]");if(b){e.preventDefault();act(b.dataset.a,b)}});
+render();
+</script>
+</body>
+</html>
