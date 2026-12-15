@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMR Lab · Montaje y Mantenimiento</title>
+<meta name="claude:search" content="Simulador de tienda y taller de reparación de ordenadores para 1.º de SMR. Atiendes a clientes en el mostrador, escuchas su problema, abres el PC quitando tornillos y tapa, desconectas cables por su pestaña, diagnosticas averías, das presupuesto, reparas y entregas ganando dinero y reputación. Bilingüe español e inglés.">
+<style>
+:root{--bg:#0b1220;--card:#121c2f;--card2:#17233a;--line:#25344f;--tx:#e6edf7;--mut:#8da0bd;--acc:#2dd4bf;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16294a,var(--bg));color:var(--tx);font:15.5px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+#app{max-width:1180px;margin:0 auto;padding:10px 12px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px}.brand small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
+.hb{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+.btn{background:var(--acc);color:#042;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:7px 10px;font-size:13px}
+.btn:disabled,.chip:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h1{margin:4px 0 6px;font-size:25px}h2{margin:4px 0 8px;font-size:18px}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.subj{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.subj.lock{opacity:.45;cursor:default}.subj .em{font-size:30px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.st{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:96px}
+.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mut)}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.scene{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1b1410}
+.scene svg{display:block;width:100%;height:auto}
+.dlg{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px}
+.bub{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px}
+.bub.c{background:#22314d;border-top-left-radius:4px;align-self:flex-start}
+.bub.p{background:#0f3d36;border-top-right-radius:4px;align-self:flex-end}
+.bub b{display:block;font-size:12px;color:var(--acc)}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.notes{background:#fef9c3;color:#3b3200;border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 4px 12px #0006}
+.notes b{display:block;margin-bottom:4px}.notes ul{margin:0;padding-left:18px}
+.shopgrid{display:grid;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+@media(max-width:820px){.work,.shopgrid{grid-template-columns:1fr}}
+.pc{background:#0a0d12;border:1px solid var(--line);border-radius:14px;padding:6px}
+.pc svg{width:100%;display:block}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.hs{cursor:pointer}.hs:hover>.hl,.hs.sel>.hl{stroke:#2dd4bf;stroke-width:3;fill:#2dd4bf1f}
+.hl{fill:transparent;stroke:transparent;pointer-events:all}
+.mon{background:#04070b;border:3px solid #1c2433;border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:110px;color:#6b7a90}
+.mon.lit{color:#a7f3d0}.mon .mt{color:var(--acc);font-weight:700;margin-bottom:4px}.mon .leds{margin-top:6px;color:#cbd5e1;font-family:system-ui}
+.tb,.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#0b0f14;display:block;margin-bottom:4px}
+small.cr{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}
+.lg{font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line)}.lg.ko{color:#fca5a5}.lg.ok{color:#86efac}
+.guide{background:#10303a;border:1px solid #1d5a66;border-left:4px solid var(--acc);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.modal .card{max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.qrow{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--line)}
+.qrow img,.qrow .ph{width:54px;height:40px;object-fit:cover;border-radius:6px;background:#0b0f14}
+.qrow span{flex:1}.qrow input{width:20px;height:20px}
+.res{border-width:2px}.res.ok{border-color:var(--ok)}.res.ko{border-color:var(--bad)}
+.linkb{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="img/photos.js"></script>
+<script>
+"use strict";
+/* ============ estado global ============ */
+const KEY="smr_shop_v3";
+const S0={lang:"es",guide:true,money:150,rep:20,fixed:0,failed:0,seen:[],stock:{},v:4};
+let S=Object.assign({},S0);
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(!S.stock)S.stock={};if(S.v!==4){S.money+=150;S.v=4}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let scr="home",G=null,modal=null;
+const $app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const X=(a,b)=>S.lang==="es"?a:b;
+const L=o=>Array.isArray(o)?o[S.lang==="es"?0:1]:o;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* fotos reales: img/photos.js define window.PHOTOS = {clave:{f,a,l,src}} */
+const PH=window.PHOTOS||{};
+const photo=k=>PH[k]?`<img class="photo" src="${PH[k].f}" alt=""><small class="cr">📷 ${esc(PH[k].a)} · ${esc(PH[k].l)}</small>`:"";
+
+/* ============ catálogo ============ */
+const LABOR=30;
+const CAT={
+ ram8:{n:["Sustitución de módulo RAM DDR4 8 GB","DDR4 8 GB RAM module replacement"],p:45,kind:"ram",ph:"ram"},
+ psu650:{n:["Sustitución de fuente ATX 650 W","650 W ATX PSU replacement"],p:95,kind:"psu",ph:"psu"},
+ ssd500:{n:["Sustitución de SSD SATA 500 GB","500 GB SATA SSD replacement"],p:59,kind:"ssd",ph:"ssd"},
+ paste:{n:["Cambio de pasta térmica","Thermal paste renewal"],p:10,kind:null,ph:"paste"},
+ clean:{n:["Limpieza interna a fondo","Deep internal cleaning"],p:15,kind:null,ph:"dust"}
+};
+/* tienda online de proveedores (precio de compra) */
+const PROD={
+ d4_8:{n:["Kingston DDR4 8 GB 3200 MHz","Kingston DDR4 8 GB 3200 MHz"],d:["DIMM 288 contactos · 1,2 V","288-pin DIMM · 1.2 V"],p:27,kind:"ram",o:{ddr:4,gb:8},ph:"ram"},
+ d4_16:{n:["Corsair Vengeance DDR4 16 GB 3200 MHz","Corsair Vengeance DDR4 16 GB 3200 MHz"],d:["DIMM 288 contactos · 1,2 V","288-pin DIMM · 1.2 V"],p:48,kind:"ram",o:{ddr:4,gb:16},ph:"ram"},
+ d5_8:{n:["Crucial DDR5 8 GB 4800 MHz","Crucial DDR5 8 GB 4800 MHz"],d:["DIMM 288 contactos · 1,1 V","288-pin DIMM · 1.1 V"],p:31,kind:"ram",o:{ddr:5,gb:8},ph:"ram"},
+ p450:{n:["Tacens Radix 450 W","Tacens Radix 450 W"],d:["ATX · sin certificación 80 Plus","ATX · no 80 Plus rating"],p:35,kind:"psu",o:{watts:450},ph:"psu"},
+ p650:{n:["Corsair CV650 650 W","Corsair CV650 650 W"],d:["ATX · 80 Plus Bronze","ATX · 80 Plus Bronze"],p:62,kind:"psu",o:{watts:650},ph:"psu"},
+ p850:{n:["Seasonic Focus GX 850 W","Seasonic Focus GX 850 W"],d:["ATX · 80 Plus Gold · modular","ATX · 80 Plus Gold · modular"],p:112,kind:"psu",o:{watts:850},ph:"psu"},
+ ssdS:{n:["Samsung 870 EVO 500 GB","Samsung 870 EVO 500 GB"],d:["SSD 2,5\" SATA III","2.5\" SATA III SSD"],p:45,kind:"ssd",o:{form:"sata"},ph:"ssd"},
+ ssdN:{n:["WD Blue SN580 500 GB","WD Blue SN580 500 GB"],d:["SSD M.2 2280 NVMe PCIe 4.0","M.2 2280 NVMe PCIe 4.0 SSD"],p:42,kind:"ssd",o:{form:"m2"},ph:"ssd"},
+ paste:{n:["Arctic MX-4 pasta térmica 4 g","Arctic MX-4 thermal paste 4 g"],d:["≈ 5 aplicaciones","≈ 5 applications"],p:7,kind:"paste",uses:5,ph:"paste"}
+};
+const SHIP={normal:{p:5,n:["Envío estándar (24 h)","Standard shipping (24 h)"]},urgent:{p:14,n:["Envío urgente (mensajero en 1 h)","Express (courier in 1 h)"]}};
+let _id=0;
+const item=(kind,o={})=>Object.assign({id:"i"+(++_id),kind,bad:false,gb:8,ddr:4,form:"sata",watts:650,draw:0,needsPower:false,isNew:false},o);
+const INAME=i=>{if(i.prod)return L(PROD[i.prod].n)+X(" (nuevo)"," (new)");const n=X(" (nuevo)"," (new)");return i.kind==="ram"?X(`RAM DDR4 ${i.gb} GB`,`DDR4 RAM ${i.gb} GB`)+(i.isNew?n:""):i.kind==="psu"?X(`Fuente ${i.watts} W`,`${i.watts} W PSU`)+(i.isNew?n:""):i.kind==="gpu"?X("Tarjeta gráfica","Graphics card"):X("SSD SATA","SATA SSD")+(i.isNew?n:"")};
+
+/* ============ casos ============ */
+const CASES=[
+{id:"c24",d:1,who:{n:"Antonio",skin:"#e8b48f",hair:"#d1d5db",shirt:"#64748b"},need:[],
+ intro:[["Buenas… mire, a ver si me puede ayudar. Me he mudado hace nada y el ordenador no hay manera.","Hello… let's see if you can help me. I've just moved house and the computer won't work at all."],["Le doy al botón y nada, ni una lucecita. Mi nieto dice que será «la placa esa»… yo de esto no entiendo.","I press the button and nothing, not even a little light. My grandson says it'll be «that board thing»… I don't understand these things."]],
+ qs:[{q:["¿Ha probado en otro enchufe?","Have you tried another socket?"],a:["Sí, sí, en dos enchufes distintos. Y la lámpara en esos enchufes funciona.","Yes, in two different sockets. And the lamp works in them."],n:["Probado en otros enchufes: la toma de corriente está bien.","Tried other sockets: mains outlet is fine."]},
+  {q:["¿Cómo trajo el ordenador en la mudanza?","How did you move the computer?"],a:["En el maletero del coche, tumbado. Iba un poco suelto, la verdad, y hubo algún que otro bache.","In the car boot, lying down. It was a bit loose, to be honest, and there were a few bumps."],n:["Transportado tumbado, con golpes.","Carried lying down, with knocks."]},
+  {q:["¿Hace algún ruido u olor a quemado?","Any noise or burning smell?"],a:["Nada de nada. Ni ruido ni olor. Como si estuviera muerto.","Nothing at all. No noise, no smell. As if it were dead."],n:["Sin ruido ni olor a quemado.","No noise or burning smell."]},
+  {q:["¿Cuántos años tiene el equipo?","How old is the computer?"],a:["Pues tendrá unos tres años. Me lo montó una tienda del barrio.","About three years. A local shop built it for me."],n:null}],
+ bye:["Pues se lo dejo. Llámeme cuando sepa algo, ¿eh? Que sin el ordenador no veo a los nietos por videollamada.","I'll leave it with you. Call me when you know something — without it I can't video-call my grandchildren."],
+ exp:[["El conector grande de 24 pines que alimenta la placa base se había soltado con los golpes del viaje. Lo he vuelto a conectar hasta que encaja con su clic.","The big 24-pin connector powering the motherboard came loose with the knocks of the trip. I reconnected it until it clicked."],["La fuente de alimentación estaba quemada y la he cambiado.","The power supply was burnt out and I replaced it."],["Era un fallo del sistema operativo.","It was an operating-system fault."]],
+ hint:["Sin ninguna señal de vida: piensa en la alimentación. Abre el equipo e inspecciona los conectores que salen de la fuente. El probador de fuentes te dirá si la fuente está bien.","No sign of life at all: think power. Open it and inspect the PSU connectors. The PSU tester tells you if the PSU is fine."],
+ setup:s=>{s.conn.c24="loose"}},
+{id:"vid",d:1,who:{n:"Laura",skin:"#f1c7a5",hair:"#6b3f1d",shirt:"#db2777"},need:[],
+ intro:[["¡Hola! Vengo un poco desesperada. Me he comprado un monitor nuevo, grandote, para trabajar desde casa.","Hi! I'm a bit desperate. I bought a new monitor, a big one, to work from home."],["Enciendo el ordenador, oigo los ventiladores y todo… pero la pantalla dice «sin señal». ¡Y el monitor es nuevecito!","I turn on the computer, I hear the fans and everything… but the screen says «no signal». And the monitor is brand new!"]],
+ qs:[{q:["¿Conectó usted el monitor nuevo?","Did you connect the new monitor yourself?"],a:["Sí. Quité el cable viejo y metí el HDMI nuevo por detrás, en el primer agujero que vi que encajaba.","Yes. I removed the old cable and plugged the new HDMI at the back, in the first hole it fitted."],n:["Conectó el HDMI «en el primer hueco que encajaba».","She plugged HDMI into «the first hole that fitted»."]},
+  {q:["¿Con el monitor viejo funcionaba?","Did it work with the old monitor?"],a:["Perfecto hasta ayer. Lo cambié porque era pequeño.","Perfectly until yesterday. I swapped it because it was small."],n:["Con el monitor anterior funcionaba.","It worked with the previous monitor."]},
+  {q:["¿El ordenador tiene tarjeta gráfica?","Does the computer have a graphics card?"],a:["Ehh… creo que sí, me pusieron una para editar vídeo. ¿Eso importa?","Erm… I think so, they fitted one for video editing. Does that matter?"],n:["Tiene una tarjeta gráfica dedicada.","It has a dedicated graphics card."]},
+  {q:["¿Ha probado con otro cable?","Have you tried another cable?"],a:["No, solo tengo el que venía con el monitor.","No, I only have the one that came with the monitor."],n:null}],
+ bye:["Le dejo la torre y el cable. ¡Ojalá sea una tontería!","I'll leave the tower and the cable. I hope it's something silly!"],
+ exp:[["El monitor estaba conectado a la salida de vídeo de la placa base. Como el equipo tiene tarjeta gráfica, esa salida se desactiva. Lo he conectado a la salida de la gráfica.","The monitor was plugged into the motherboard's video output. With a graphics card fitted, that output is disabled. I plugged it into the graphics card."],["El monitor nuevo venía defectuoso.","The new monitor was faulty."],["Había que reinstalar los controladores.","The drivers had to be reinstalled."]],
+ hint:["Ventiladores normales pero «sin señal»: no hace falta abrir. Mira la parte trasera: ¿dónde está enchufado el cable del monitor?","Normal fans but «no signal»: no need to open it. Look at the back: where is the monitor cable plugged in?"],
+ setup:s=>{s.slot.gpu=item("gpu",{needsPower:true,draw:150});s.conn.pcie="on";s.video="board"}},
+{id:"ram",d:2,who:{n:"Raúl",skin:"#d9a57a",hair:"#111827",shirt:"#16a34a"},need:["ram8"],
+ intro:[["Ey, ¿qué tal? Tengo el PC fatal. Unas veces pita al encender y no arranca, y otras arranca y a los diez minutos, pantallazo azul.","Hey, how's it going? My PC is a mess. Sometimes it beeps on power-up and won't start, and other times it boots and ten minutes later, blue screen."],["Ya lo he formateado dos veces y nada. Me lo montó mi tío.","I've already formatted it twice, nothing. My uncle built it."]],
+ qs:[{q:["¿Qué pone en el pantallazo azul?","What does the blue screen say?"],a:["Algo de MEMORY_MANAGEMENT, creo. Le hice foto pero no la encuentro.","Something like MEMORY_MANAGEMENT, I think. I took a photo but can't find it."],n:["Pantallazo azul MEMORY_MANAGEMENT.","MEMORY_MANAGEMENT blue screen."]},
+  {q:["¿Ha cambiado algo últimamente?","Has anything changed lately?"],a:["Mi tío le puso más memoria hace un mes, de un ordenador viejo suyo.","My uncle added more memory a month ago, from an old computer of his."],n:["Hace un mes se añadió un módulo de RAM usado.","A used RAM module was added a month ago."]},
+  {q:["¿Cómo son los pitidos?","What are the beeps like?"],a:["Varios seguidos, piii, piii, piii. Y se reinicia solo.","Several in a row, beep, beep, beep. And it restarts itself."],n:["Pitidos repetidos y reinicios.","Repeated beeps and restarts."]},
+  {q:["¿Para qué lo usa?","What do you use it for?"],a:["Para jugar y para clase. Necesito 16 GB sí o sí, los juegos se comen la RAM.","Gaming and school. I definitely need 16 GB, games eat RAM."],n:["Quiere seguir teniendo 16 GB.","He wants to keep 16 GB."]}],
+ bye:["Vale, se lo dejo. Páseme presupuesto antes de cambiar nada, que voy justo de dinero.","OK, I'll leave it. Send me a quote before changing anything, money's tight."],
+ exp:[["Uno de los dos módulos de memoria estaba defectuoso. Lo localicé probando cada módulo por separado y lo he sustituido por uno nuevo.","One of the two memory modules was faulty. I found it by testing each module separately and replaced it with a new one."],["El disco duro estaba fallando.","The hard drive was failing."],["Tenía un virus.","It had a virus."]],
+ hint:["Pitidos + MEMORY_MANAGEMENT apuntan a la RAM. Prueba los módulos de uno en uno: desenchufado, con pulsera, abriendo los clips. Enciende tras cada cambio.","Beeps + MEMORY_MANAGEMENT point to RAM. Test the modules one at a time: unplugged, strap on, opening the clips. Power on after each change."],
+ setup:s=>{s.slot.r4.bad=true}},
+{id:"gpu",d:2,who:{n:"Sofía",skin:"#c68e6a",hair:"#3f2a1d",shirt:"#7c3aed"},need:[],
+ intro:[["Hola, buenas tardes. Le traigo el ordenador de mi hijo, que se ha empeñado en ponerle una tarjeta gráfica nueva él solito.","Good afternoon. I've brought my son's computer: he insisted on fitting a new graphics card himself."],["Desde entonces no se ve nada en la pantalla. Él dice que la tarjeta viene rota y quiere devolverla, pero a mí me da que lo ha montado mal.","Since then nothing shows on screen. He says the card is broken and wants to return it, but I think he fitted it wrong."]],
+ qs:[{q:["¿Se encienden los ventiladores?","Do the fans spin?"],a:["Sí, se oye todo como siempre. Bueno, mi hijo dice que el ventilador de la tarjeta no gira.","Yes, it sounds as usual. Well, my son says the card's fan doesn't spin."],n:["El ventilador de la gráfica no gira.","The graphics-card fan doesn't spin."]},
+  {q:["¿Le sobró alguna pieza o cable?","Was any part or cable left over?"],a:["Ahora que lo dice… dijo que sobraba un cable de la fuente, uno con muchas patillas.","Now that you mention it… he said a PSU cable with lots of pins was left over."],n:["Sobró un cable de la fuente.","A PSU cable was left over."]},
+  {q:["¿Qué potencia tiene la fuente?","What wattage is the PSU?"],a:["Mi hijo dice que 650 «y pico», que de sobra.","My son says 650 «and something», plenty."],n:["Fuente de 650 W.","650 W PSU."]},
+  {q:["¿Dónde conectaron el monitor?","Where is the monitor plugged in?"],a:["En la tarjeta nueva, eso sí lo miré yo.","Into the new card, I checked that myself."],n:["El monitor está en la gráfica.","The monitor is on the graphics card."]}],
+ bye:["Se lo dejo. Y si es culpa de mi hijo, dígamelo, que se va a enterar.","I'll leave it. And if it's my son's fault, tell me — he'll hear about it."],
+ exp:[["La gráfica necesita un cable de alimentación propio (PCIe de 8 pines) porque la ranura solo da 75 W. Estaba sin conectar; lo he conectado.","The graphics card needs its own power cable (8-pin PCIe) because the slot only gives 75 W. It wasn't connected; I connected it."],["La tarjeta venía rota y hay que devolverla.","The card was broken and must be returned."],["La placa base no es compatible.","The motherboard isn't compatible."]],
+ hint:["La ranura PCIe da como mucho 75 W. Mira el borde superior de la gráfica: ¿tiene conectado su cable de alimentación?","The PCIe slot gives at most 75 W. Check the top edge of the card: is its power cable connected?"],
+ setup:s=>{s.slot.gpu=item("gpu",{needsPower:true,draw:180});s.conn.pcie="off";s.video="gpu"}},
+{id:"heat",d:3,who:{n:"Manolo",skin:"#e0a983",hair:"#9ca3af",shirt:"#0369a1"},need:["clean","paste"],
+ intro:[["Buenos días. Le traigo el ordenador de la gestoría, que lleva unas semanas que no hay quien trabaje.","Good morning. I've brought the office computer: for weeks it's been impossible to work."],["Funciona un rato y, de repente, se apaga. Sin avisar. Ya he perdido dos veces lo que estaba escribiendo.","It works for a while and suddenly switches off. No warning. I've lost what I was typing twice."]],
+ qs:[{q:["¿Cuánto tarda en apagarse?","How long until it switches off?"],a:["Por la mañana aguanta más; a mediodía, con el calor, a lo mejor diez minutos.","In the morning it lasts longer; at midday, in the heat, maybe ten minutes."],n:["Se apaga antes cuando hace calor.","It switches off sooner when it's hot."]},
+  {q:["¿Hace ruido?","Is it noisy?"],a:["Muchísimo, como un secador de pelo. Antes no hacía tanto.","Very, like a hair dryer. It didn't used to."],n:["Ventiladores muy ruidosos.","Very loud fans."]},
+  {q:["¿Cuándo se limpió por dentro?","When was it cleaned inside?"],a:["¿Limpiar por dentro? Nunca. Tiene cinco años y está en el suelo, al lado de la impresora.","Cleaned inside? Never. It's five years old and sits on the floor next to the printer."],n:["5 años sin limpiar, en el suelo.","5 years uncleaned, on the floor."]},
+  {q:["¿Ha instalado algún programa nuevo?","Have you installed any new software?"],a:["Lo de siempre, el programa de facturas. Nada nuevo.","The usual, the invoicing program. Nothing new."],n:null}],
+ bye:["Se lo dejo. Lo necesito para el lunes como muy tarde, que cerramos trimestre.","I'll leave it. I need it by Monday at the latest, it's quarter end."],
+ exp:[["Estaba lleno de polvo y la pasta térmica del procesador estaba seca: se sobrecalentaba y se apagaba para protegerse. Lo he limpiado y he renovado la pasta.","It was full of dust and the CPU thermal paste had dried: it overheated and shut down to protect itself. I cleaned it and renewed the paste."],["La fuente estaba mal.","The PSU was faulty."],["Era el programa de facturas.","It was the invoicing program."]],
+ hint:["Se apaga con calor y hace ruido: mira la temperatura en la BIOS. Limpia el polvo sujetando las aspas y revisa la pasta térmica (desconecta el ventilador, afloja en cruz y levanta el disipador).","Shuts down in heat and is loud: check the temperature in the BIOS. Blow out dust holding the blades and check the thermal paste (unplug the fan, loosen crosswise, lift the heatsink)."],
+ setup:s=>{s.cooler.dust=3;s.cooler.paste="dry"}},
+{id:"psu",d:3,who:{n:"Iván",skin:"#f0c09a",hair:"#b45309",shirt:"#111827"},need:["psu650"],
+ intro:[["¿Qué pasa? Me compré una gráfica nueva, de las potentes, y la instalé yo. Funciona, ¿eh?","Hey. I bought a new graphics card, a powerful one, and fitted it myself. It works, OK?"],["Pero en cuanto abro un juego exigente, a los pocos minutos: ¡pum!, se reinicia. En el escritorio va perfecto.","But as soon as I open a demanding game, a few minutes later: boom, it restarts. On the desktop it's perfect."]],
+ qs:[{q:["¿Qué fuente tiene?","Which PSU do you have?"],a:["La que traía la torre. Creo que en la pegatina pone 450 W.","The one that came with the case. I think the sticker says 450 W."],n:["Fuente de 450 W.","450 W PSU."]},
+  {q:["¿Se calienta mucho la gráfica?","Does the card get very hot?"],a:["Unos 70 grados jugando, normal según los foros.","About 70 degrees gaming, normal according to forums."],n:["Temperaturas de la gráfica normales.","Normal graphics temperatures."]},
+  {q:["¿Pasa solo jugando?","Does it only happen when gaming?"],a:["Solo con juegos gordos o al renderizar. Navegando, nunca.","Only with heavy games or rendering. Browsing, never."],n:["Solo se reinicia con carga alta.","Only restarts under heavy load."]},
+  {q:["¿Conectó todos los cables de la gráfica?","Did you connect all the card's cables?"],a:["Sí, el de 8 pines a la gráfica, lo vi en un tutorial.","Yes, the 8-pin to the card, I saw it in a tutorial."],n:["La gráfica tiene su cable PCIe conectado.","The card has its PCIe cable connected."]}],
+ bye:["Se lo dejo. Si hay que cambiar algo, dígame precio antes.","I'll leave it. If something needs replacing, tell me the price first."],
+ exp:[["La fuente de 450 W no daba potencia suficiente para la gráfica nueva cuando trabajaba a tope, y el equipo se reiniciaba. La he sustituido por una de 650 W.","The 450 W PSU couldn't supply enough power for the new card at full load, so the PC restarted. I replaced it with a 650 W unit."],["La gráfica estaba defectuosa.","The graphics card was faulty."],["Había que actualizar Windows.","Windows needed updating."]],
+ hint:["Solo falla bajo carga: haz una prueba de estrés y mira la etiqueta de la fuente. Cambiar una fuente implica soltar todos sus cables y sus 4 tornillos traseros.","It only fails under load: run a stress test and read the PSU label. Replacing a PSU means unplugging all its cables and its 4 rear screws."],
+ setup:s=>{s.slot.gpu=item("gpu",{needsPower:true,draw:260});s.conn.pcie="on";s.video="gpu";s.slot.psu=item("psu",{watts:450})}}
+];
+
+/* ============ modelo del PC ============ */
+function newPC(c){
+ const s={plugged:true,strap:false,drained:false,on:false,ts:[true,true],panel:true,psuScrews:true,gpuScrew:true,gpuLatch:"closed",ssdScrews:true,
+  slot:{r1:null,r2:item("ram"),r3:null,r4:item("ram"),gpu:null,ssd:item("ssd"),psu:item("psu")},
+  clip:{r1:"closed",r2:"closed",r3:"closed",r4:"closed"},
+  cooler:{mounted:true,tight:true,dust:0,paste:"ok"},
+  conn:{c24:"on",eps:"on",pcie:"none",sataD:"on",sataP:"on",fan:"on"},
+  video:"board",pullWarn:{},damage:0,bench:[],taken:{},quote:null,qtries:0,viol:[],log:[],sel:null,view:"back",last:null};
+ c.setup(s);s.hadGpu=!!s.slot.gpu;return s;
+}
+const CONN={
+ c24:{n:["Conector ATX 24 pines","24-pin ATX connector"],latch:true,psu:true,ph:"atx24"},
+ eps:{n:["Conector CPU 8 pines (EPS)","CPU 8-pin (EPS)"],latch:true,psu:true,ph:"eps"},
+ pcie:{n:["Alimentación PCIe 8 pines (gráfica)","8-pin PCIe power (graphics)"],latch:true,psu:true,ph:"pcie"},
+ sataD:{n:["Cable SATA de datos","SATA data cable"],latch:true,psu:false,ph:"sata"},
+ sataP:{n:["Alimentación SATA","SATA power"],latch:false,psu:true,ph:"satap"},
+ fan:{n:["Conector CPU_FAN","CPU_FAN connector"],latch:false,psu:false,ph:"fanc"}
+};
+const temp=s=>Math.round(42+s.cooler.dust*15+({ok:0,fresh:0,dry:30,none:48}[s.cooler.paste])+(s.conn.fan!=="on"?30:0)+(!s.cooler.tight?18:0));
+const ramList=s=>["r1","r2","r3","r4"].map(k=>s.slot[k]&&s.clip[k]==="closed"?s.slot[k]:null).filter(Boolean);
+function boot(s){
+ const r={led:false,fan:false,beep:null,lines:[],reach:"none",crash:false};const P=s.slot.psu,l=r.lines;
+ if(!s.plugged||!P||P.dead||s.conn.c24!=="on"){l.push(X("Pulsas el botón… nada. Ni un LED ni un ventilador.","You press the button… nothing. Not one LED or fan."));return r}
+ if(!s.cooler.mounted){r.nocooler=true;l.push(X("¡Lo apagas al instante! Encender sin disipador quema la CPU en segundos.","You switch it off at once! Powering on without a heatsink burns the CPU in seconds."));return r}
+ r.led=true;r.fan=true;
+ if(s.conn.eps!=="on"){l.push(X("Giran los ventiladores, pero no arranca: ni imagen ni pitidos.","Fans spin but it doesn't start: no image, no beeps."));return r}
+ const rs=ramList(s);
+ if(!rs.length){r.beep=X("pitidos largos repetidos","repeated long beeps");l.push(X("Sin imagen.","No image."));return r}
+ const g=s.slot.gpu;
+ if(rs.some(i=>i.bad)){r.beep=X("piii, piii, piii… y se reinicia","beep, beep, beep… and it restarts");l.push(X("Unas veces sin imagen; otras llega a Windows y da pantallazo azul: MEMORY_MANAGEMENT.","Sometimes no image; sometimes it reaches Windows then blue-screens: MEMORY_MANAGEMENT."));r.crash=true;return r}
+ if(g&&g.needsPower&&s.conn.pcie!=="on"){l.push(X("Sin imagen. El ventilador de la gráfica no gira y un LED rojo de la gráfica está encendido.","No image. The card's fan doesn't spin and a red LED on the card is lit."));return r}
+ if((g&&s.video==="board")||(!g&&s.video==="gpu")){l.push(X("Monitor: «SIN SEÑAL». El equipo suena normal.","Monitor: «NO SIGNAL». The machine sounds normal."));return r}
+ r.reach="post";l.push("POST… OK",`CPU: Intel Core i5-10400 · RAM: ${rs.reduce((a,i)=>a+i.gb,0)} GB`);
+ if(s.conn.fan!=="on")l.push("CPU Fan Error! Press F1 to continue.");
+ if(!s.slot.ssd||s.conn.sataD!=="on"||s.conn.sataP!=="on"){l.push(X("No bootable device — inserta un disco de arranque.","No bootable device — insert boot disk."));return r}
+ r.reach="os";const T=temp(s);r.temp=T;
+ if(T>=90){l.push(X(`Windows arranca… y a los pocos minutos se apaga de golpe (CPU ${T} °C).`,`Windows boots… and a few minutes later it cuts out (CPU ${T} °C).`));r.crash=true;return r}
+ l.push(X("Windows arranca con normalidad.","Windows boots normally."));return r;
+}
+const weak=s=>s.slot.gpu&&s.slot.psu&&s.slot.psu.watts<(s.slot.gpu.draw+250);
+function issues(s){
+ const I=[],r=boot(Object.assign({},s,{plugged:true}));
+ if(r.reach!=="os"||r.crash)I.push(X("el equipo sigue sin arrancar bien","the machine still doesn't boot properly"));
+ if(r.reach==="os"&&!r.crash&&weak(s))I.push(X("se sigue reiniciando al jugar","it still restarts when gaming"));
+ if(r.reach==="os"&&s.conn.fan!=="on")I.push(X("el ventilador de la CPU no está conectado","the CPU fan isn't connected"));
+ if(Object.values(s.conn).includes("loose"))I.push(X("hay un conector mal encajado","a connector isn't fully seated"));
+ if(s.slot.gpu&&!s.gpuScrew)I.push(X("la gráfica quedó sin atornillar","the graphics card was left unscrewed"));
+ if(!s.psuScrews||!s.ssdScrews||!s.cooler.tight)I.push(X("quedaron tornillos sin poner","some screws were left out"));
+ return I;
+}
+
+/* ============ acciones ============ */
+const log=(k,es,en)=>G.s.log.push({k,t:[es,en]});
+function viol(k,w,es,en,once){const s=G.s;if(once&&s.viol.some(v=>v[0]===k))return;s.viol.push([k,w]);log("ko","⚠️ "+es,"⚠️ "+en)}
+function phys(inside){const s=G.s;
+ if(s.plugged||s.on)viol("plug",5,"Manipulas el equipo enchufado: riesgo eléctrico. Desenchúfalo primero.","You handle it plugged in: electrical risk. Unplug it first.");
+ if(inside&&!s.strap)viol("esd",3,"Sin pulsera antiestática: la ESD puede dañar componentes aunque no la notes.","No anti-static strap: ESD can damage parts without you feeling it.");
+ if(inside&&!s.drained&&!s.plugged)viol("drain",2,"Consejo: tras desenchufar, pulsa el botón de encendido para descargar los condensadores.","Tip: after unplugging, press the power button to drain the capacitors.",true);
+}
+const blk=(es,en)=>{log("info","🚫 "+es,"🚫 "+en);return false};
+const q=(s,k)=>s.quote&&s.quote.items.includes(k);
+const qk=(s,kind)=>s.quote&&s.quote.items.some(k=>CAT[k].kind===kind);
+function A(x,p,id){
+ const s=G.s;
+ switch(x){
+ /* --- exterior --- */
+ case"cord":s.plugged=!s.plugged;if(!s.plugged){s.on=false;G.screen=null}log("info",s.plugged?"Enchufas el cable de corriente.":"Desenchufas el cable de corriente.",s.plugged?"You plug in the power cord.":"You unplug the power cord.");break;
+ case"drain":if(s.plugged)return blk("Primero desenchufa el cable de corriente.","Unplug the power cord first.");s.drained=true;log("ok","Mantienes pulsado el botón de encendido unos segundos: condensadores descargados.","You hold the power button a few seconds: capacitors drained.");break;
+ case"strap":s.strap=!s.strap;log("info",s.strap?"Te pones la pulsera antiestática y la pinzas al chasis.":"Te quitas la pulsera.",s.strap?"You put on the anti-static strap and clip it to the chassis.":"You take off the strap.");break;
+ case"ts":{const i=+id;if(!s.ts[i]&&!s.panel)return blk("Coloca primero la tapa.","Fit the side panel first.");s.ts[i]=!s.ts[i];log("info",s.ts[i]?"Aprietas el tornillo de la tapa.":"Desenroscas el tornillo de la tapa.",s.ts[i]?"You tighten the panel screw.":"You undo the panel screw.");break}
+ case"panel":if(s.panel){if(s.ts[0]||s.ts[1])return blk("La tapa no se mueve: quedan tornillos traseros puestos (vista trasera).","The panel won't move: rear screws still in (rear view).");phys(false);s.panel=false;s.view="int";s.sel=null;log("info","Deslizas la tapa lateral hacia atrás y la retiras.","You slide the side panel back and lift it off.")}else{s.panel=true;log("info","Colocas la tapa lateral y la deslizas hasta que encaja.","You fit the side panel and slide it home.")}break;
+ case"video":if(p==="gpu"&&!s.slot.gpu)return blk("No hay tarjeta gráfica instalada.","No graphics card installed.");s.video=p;log("ok",`Conectas el HDMI del monitor a la ${p==="gpu"?"tarjeta gráfica":"placa base"}.`,`You plug the monitor HDMI into the ${p==="gpu"?"graphics card":"motherboard"}.`);break;
+ case"gpuScrew":if(!s.slot.gpu)return blk("No hay gráfica.","No graphics card.");phys(false);s.gpuScrew=!s.gpuScrew;log("info",s.gpuScrew?"Atornillas el soporte de la gráfica al chasis.":"Quitas el tornillo del soporte de la gráfica.",s.gpuScrew?"You screw the card bracket to the chassis.":"You remove the card bracket screw.");break;
+ case"psuScrews":if(!s.slot.psu&&!s.psuScrews)return blk("No hay fuente que atornillar.","No PSU to screw in.");phys(false);s.psuScrews=!s.psuScrews;log("info",s.psuScrews?"Pones los 4 tornillos traseros de la fuente.":"Quitas los 4 tornillos traseros de la fuente.",s.psuScrews?"You fit the PSU's 4 rear screws.":"You remove the PSU's 4 rear screws.");break;
+ /* --- conectores --- */
+ case"unplugOK":case"unplugBAD":{phys(true);const c=CONN[p];
+  if(x==="unplugBAD"){s.pullWarn[p]=(s.pullWarn[p]||0)+1;
+   if(s.pullWarn[p]>=2){s.damage+=12;viol("pull",4,`Has tirado de los cables otra vez y has dañado el ${L(c.n)}: repararlo te costará 12 €.`,`You pulled the wires again and damaged the ${L(c.n)}: 12 € to repair.`)}
+   else{viol("pull",3,c.latch?"No sale y has forzado los cables: hay que presionar la pestaña.":"Nunca tires de los cables: se sueltan los pines. Tira del conector.",c.latch?"It won't come out and you strained the wires: press the latch.":"Never pull the wires: pins come loose. Pull the connector.");break}}
+  s.conn[p]="off";log("ok",c.latch?`Presionas la pestaña y sueltas: ${L(c.n)} desconectado.`:`Tiras del conector (no de los cables): ${L(c.n)} desconectado.`,c.latch?`You press the latch and release: ${L(c.n)} disconnected.`:`You pull the connector (not the wires): ${L(c.n)} disconnected.`);break}
+ case"plugin":{phys(true);const c=CONN[p];
+  if(c.psu&&!s.slot.psu)return blk("No hay fuente instalada.","No PSU installed.");
+  if(p==="pcie"&&!s.slot.gpu)return blk("No hay gráfica.","No graphics card.");
+  if((p==="sataD"||p==="sataP")&&!s.slot.ssd)return blk("No hay disco instalado.","No drive installed.");
+  if(p==="fan"&&!s.cooler.mounted)return blk("Monta antes el disipador.","Mount the heatsink first.");
+  s.conn[p]="on";log("ok",`Alineas y presionas hasta oír el clic: ${L(c.n)} conectado.`,`You align and press until it clicks: ${L(c.n)} connected.`);break}
+ case"seat":phys(true);s.conn[p]="on";log("ok",`Presionas el ${L(CONN[p].n)} a fondo: ¡clic! Ahora la pestaña engancha.`,`You push the ${L(CONN[p].n)} home: click! The latch now engages.`);break;
+ /* --- RAM --- */
+ case"clips":phys(true);s.clip[p]=s.clip[p]==="open"?"closed":"open";log("info",s.clip[p]==="open"?"Abres los clips de la ranura.":"Cierras los clips.",s.clip[p]==="open"?"You open the slot clips.":"You close the clips.");break;
+ case"ramOut":phys(true);if(s.clip[p]!=="open")return blk("El módulo no sale: abre antes los clips de los extremos.","The module won't come out: open the end clips first.");s.bench.push(s.slot[p]);s.slot[p]=null;log("info","Extraes el módulo y lo dejas en la mesa antiestática.","You remove the module and place it on the anti-static mat.");break;
+ case"ramIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.ddr!==4)return blk("No entra: la muesca de un módulo DDR5 está en otra posición que la de una ranura DDR4. Pieza incompatible.","It won't fit: a DDR5 module's notch sits in a different place from a DDR4 slot. Incompatible part.");if(it.isNew&&!qk(s,"ram"))return blk("El cliente no ha aprobado un cambio de RAM en el presupuesto.","The customer hasn't approved a RAM replacement in the quote.");phys(true);if(s.clip[p]!=="open")return blk("Abre primero los clips de la ranura.","Open the slot clips first.");s.slot[p]=s.bench.splice(i,1)[0];s.clip[p]="closed";log("ok","Alineas la muesca y presionas por ambos extremos: ¡clic! Los clips se cierran solos.","You align the notch and press both ends: click! The clips close.");break}
+ /* --- gráfica --- */
+ case"gpuLatch":phys(true);s.gpuLatch=s.gpuLatch==="open"?"closed":"open";log("info",s.gpuLatch==="open"?"Presionas la pestaña de retención de la ranura PCIe.":"Sueltas la pestaña de la ranura.",s.gpuLatch==="open"?"You press the PCIe slot retention latch.":"You release the slot latch.");break;
+ case"gpuOut":phys(true);if(s.gpuScrew)return blk("No sale: sigue atornillada al chasis (vista trasera).","It won't come out: still screwed to the chassis (rear view).");if(s.slot.gpu.needsPower&&s.conn.pcie!=="off")return blk("Desconecta antes su cable de alimentación PCIe.","Disconnect its PCIe power cable first.");if(s.gpuLatch!=="open")return blk("No sale: presiona la pestaña de retención de la ranura.","It won't come out: press the slot retention latch.");s.bench.push(s.slot.gpu);s.slot.gpu=null;s.conn.pcie="none";s.gpuLatch="closed";log("info","Extraes la gráfica sujetándola por los bordes.","You remove the card holding it by its edges.");break;
+ case"gpuIn":{phys(true);const i=s.bench.findIndex(b=>b.id===id);s.slot.gpu=s.bench.splice(i,1)[0];s.conn.pcie=s.slot.gpu.needsPower?"off":"none";s.gpuScrew=false;log("ok","Insertas la gráfica en la PCIe x16 hasta que la pestaña hace clic. Falta atornillarla y alimentarla.","You seat the card in the PCIe x16 until the latch clicks. Still to screw in and power.");break}
+ /* --- SSD --- */
+ case"ssdScrews":phys(true);s.ssdScrews=!s.ssdScrews;log("info",s.ssdScrews?"Atornillas el SSD a la bahía.":"Desatornillas el SSD de la bahía.",s.ssdScrews?"You screw the SSD into the bay.":"You unscrew the SSD from the bay.");break;
+ case"ssdOut":phys(true);if(s.conn.sataD!=="off"||s.conn.sataP!=="off")return blk("Desconecta antes los cables SATA de datos y alimentación.","Disconnect the SATA data and power cables first.");if(s.ssdScrews)return blk("Está atornillado a la bahía.","It's screwed into the bay.");s.bench.push(s.slot.ssd);s.slot.ssd=null;log("info","Retiras el SSD.","You remove the SSD.");break;
+ case"ssdIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.form==="m2")return blk("Es un SSD M.2 NVMe: va en la ranura M.2 de la placa, no en la bahía SATA de 2,5\". Esta placa no tiene M.2 libre: pieza equivocada.","It's an M.2 NVMe SSD: it goes in an M.2 slot, not the 2.5\" SATA bay. This board has no free M.2: wrong part.");if(it.isNew&&!qk(s,"ssd"))return blk("El cliente no ha aprobado un cambio de disco.","The customer hasn't approved a drive replacement.");phys(true);s.slot.ssd=s.bench.splice(i,1)[0];s.ssdScrews=false;log("ok","Colocas el SSD en la bahía.","You place the SSD in the bay.");break}
+ /* --- fuente --- */
+ case"psuOut":{phys(true);const on=["c24","eps","pcie","sataP"].filter(k=>s.conn[k]==="on"||s.conn[k]==="loose");if(on.length)return blk("Aún hay cables de la fuente conectados: "+on.map(k=>L(CONN[k].n)).join(", ")+".","PSU cables still connected: "+on.map(k=>L(CONN[k].n)).join(", ")+".");if(s.psuScrews)return blk("Quita antes los 4 tornillos traseros de la fuente (vista trasera).","Remove the PSU's 4 rear screws first (rear view).");s.bench.push(s.slot.psu);s.slot.psu=null;log("info","Sacas la fuente con todos sus cables.","You take out the PSU with all its cables.");break}
+ case"psuIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.isNew&&!qk(s,"psu"))return blk("El cliente no ha aprobado un cambio de fuente.","The customer hasn't approved a PSU replacement.");phys(true);s.slot.psu=s.bench.splice(i,1)[0];s.psuScrews=false;["c24","eps","sataP"].forEach(k=>s.conn[k]="off");if(s.slot.gpu&&s.slot.gpu.needsPower)s.conn.pcie="off";log("ok","Colocas la fuente con el ventilador hacia abajo. Falta atornillarla y conectar sus cables.","You fit the PSU fan-down. Still to screw in and connect its cables.");break}
+ case"psuOpen":viol("psuopen",15,"¡Has intentado abrir la fuente! Sus condensadores guardan carga peligrosa aun desenchufada. Una fuente nunca se abre: se sustituye.","You tried to open the PSU! Its capacitors hold dangerous charge even unplugged. A PSU is never opened: it is replaced.");break;
+ /* --- disipador --- */
+ case"cleanOK":case"cleanBAD":if(!q(s,"clean"))return blk("La limpieza a fondo no está en un presupuesto aceptado.","Deep cleaning isn't in an accepted quote.");phys(true);s.cooler.dust=0;
+  if(x==="cleanBAD")viol("blade",3,"Has soplado sin sujetar las aspas: el ventilador se embala y puede dañar su motor.","You blew without holding the blades: the fan overspins and can damage its motor.");
+  log("ok","Limpias el polvo con aire comprimido, a ráfagas cortas.","You blow out the dust with short bursts of compressed air.");break;
+ case"loosen":phys(true);s.cooler.tight=false;log("info","Aflojas los 4 tornillos del disipador en cruz, poco a poco.","You loosen the heatsink's 4 screws crosswise, a little at a time.");break;
+ case"tighten":phys(true);s.cooler.tight=true;log("ok","Aprietas los tornillos en cruz hasta el tope.","You tighten the screws crosswise to the stop.");break;
+ case"lift":phys(true);if(s.cooler.tight)return blk("Está atornillado: afloja antes los tornillos.","It's screwed down: loosen the screws first.");if(s.conn.fan!=="off")return blk("Desconecta antes el ventilador de CPU_FAN.","Disconnect the fan from CPU_FAN first.");s.cooler.mounted=false;log("info","Giras ligeramente el disipador y lo levantas.","You twist the heatsink slightly and lift it.");break;
+ case"wipe":phys(true);s.cooler.paste="none";log("ok","Retiras la pasta vieja con alcohol isopropílico y un paño sin pelusa.","You wipe off the old paste with isopropyl alcohol and a lint-free cloth.");break;
+ case"pasteOn":if(!q(s,"paste"))return blk("El cambio de pasta no está en un presupuesto aceptado.","Paste renewal isn't in an accepted quote.");if(!(S.stock.paste>0))return blk("No te queda pasta térmica en el almacén: pídela por internet.","You have no thermal paste in stock: order it online.");if(s.cooler.paste!=="none")return blk("Limpia antes la pasta vieja: nunca se mezcla pasta nueva con vieja.","Wipe the old paste first: never mix new and old paste.");phys(true);S.stock.paste--;save();s.cooler.paste="fresh";log("ok","Aplicas una gota del tamaño de un guisante en el centro de la CPU.","You apply a pea-sized dot in the centre of the CPU.");break;
+ case"mount":phys(true);s.cooler.mounted=true;s.cooler.tight=false;log("info","Colocas el disipador recto, sin arrastrarlo. Falta apretar y conectar el ventilador.","You place the heatsink straight, without sliding it. Still to tighten and connect the fan.");break;
+ /* --- herramientas --- */
+ case"boot":{if(s.on){s.on=false;G.screen=null;log("info","Apagas el equipo.","You switch it off.");break}
+  const r=boot(s);s.last=r;s.on=r.led;if(r.nocooler)viol("nocooler",10,"Encender sin disipador puede destruir la CPU.","Powering on without a heatsink can destroy the CPU.");
+  G.screen={t:["Encendido","Power-on"],led:r.led,fan:r.fan,beep:r.beep,lines:r.lines};log("info","Pulsas el botón de encendido.","You press the power button.");if(!s.panel&&r.led)log("info","(Prueba con la tapa abierta: no toques nada mientras está encendido.)","(Testing with the panel off: touch nothing while it's on.)");break}
+ case"bios":{const r=s.last;if(!s.on||!r||r.reach==="none")return blk("Sin imagen no puedes entrar en la BIOS.","No image: you can't enter the BIOS.");
+  G.screen={t:["BIOS / UEFI","BIOS / UEFI"],led:true,fan:true,lines:[`CPU: ${temp(s)} °C`,`RAM: ${ramList(s).reduce((a,i)=>a+i.gb,0)} GB`,"CPU_FAN: "+(s.conn.fan==="on"?(s.cooler.dust?"3100 RPM":"1200 RPM"):"N/A"),X("Disco: ","Drive: ")+(s.slot.ssd&&s.conn.sataD==="on"&&s.conn.sataP==="on"?"SSD SATA 500 GB":X("no detectado","not detected"))]};log("info","Pulsas SUPR al arrancar y entras en la BIOS.","You press DEL at boot and enter the BIOS.");break}
+ case"tester":{const P=s.slot.psu;if(!P)return blk("No hay fuente.","No PSU.");if(s.conn.c24!=="off")return blk("Para usar el probador, desconecta el 24 pines de la placa y conéctalo al probador.","To use the tester, unplug the 24-pin from the board and plug it into the tester.");if(!s.plugged)return blk("La fuente debe estar enchufada a la corriente para medirla.","The PSU must be plugged into mains to test it.");
+  G.screen={t:["Probador de fuentes ATX","ATX PSU tester"],led:true,lines:["+12V: 12.1 V ✔","+5V: 5.0 V ✔","+3.3V: 3.3 V ✔","-12V: -12.0 V ✔","PG: 280 ms ✔",X(`Etiqueta: ${P.watts} W`,`Label: ${P.watts} W`)]};log("info","Conectas el 24 pines al probador: todas las tensiones correctas en reposo.","You connect the 24-pin to the tester: all voltages correct at idle.");break}
+ case"stress":{const r=s.last;if(!s.on||!r||r.reach!=="os"||r.crash)return blk("Necesitas el sistema arrancado y estable.","You need the system booted and stable.");
+  const wk=weak(s),l=wk?[X("A los 3 minutos de carga: ¡reinicio!","After 3 minutes under load: restart!"),X(`Consumo estimado ${s.slot.gpu.draw+250} W > fuente ${s.slot.psu.watts} W`,`Estimated draw ${s.slot.gpu.draw+250} W > PSU ${s.slot.psu.watts} W`)]:[X("10 min de estrés superados: sin reinicios.","10 min stress test passed: no restarts."),`CPU ${temp(s)} °C`];
+  if(wk)s.on=false;G.screen={t:["Prueba de estrés","Stress test"],led:!wk,lines:l};log("info","Lanzas una prueba de estrés.","You run a stress test.");break}
+ case"take":{if(!(S.stock[p]>0))return blk("No te queda esa pieza en el almacén.","You don't have that part in stock.");S.stock[p]--;save();const P=PROD[p];s.bench.push(item(P.kind,Object.assign({isNew:true,prod:p},P.o)));log("info",`Llevas a la mesa: ${L(P.n)}.`,`You bring to the mat: ${L(P.n)}.`);break}
+ }
+ return true;
+}
+
+/* ============ presupuesto y entrega ============ */
+function quoteSend(){
+ const s=G.s,c=G.c,sel=modal.sel,items=Object.keys(sel).filter(k=>sel[k]);
+ const tot=LABOR+items.reduce((a,k)=>a+CAT[k].p,0),fair=LABOR+c.need.reduce((a,k)=>a+CAT[k].p,0);
+ const extra=items.filter(k=>!c.need.includes(k)).reduce((a,k)=>a+CAT[k].p,0);
+ s.qtries++;let r;
+ if(extra===0)r={ok:true,t:["¡Perfecto! Adelante, repárelo.","Perfect! Go ahead and fix it."]};
+ else if(extra<=fair*.35){r={ok:true,t:["Mmm… ¿todo eso hace falta? Bueno, si usted lo dice… adelante.","Hmm… is all that needed? Well, if you say so… go ahead."]};G.repAdj-=3}
+ else{r={ok:false,t:["¿Cuánto? ¡Eso es carísimo! No, no, revíselo y me vuelve a llamar.","How much? That's far too expensive! No, check it again and call me back."]};G.repAdj-=4}
+ if(s.qtries>1)G.repAdj-=2;
+ modal.reply=r;
+ if(r.ok){s.quote={items,total:tot};log("ok",`Presupuesto aceptado: ${tot} €.`,`Quote accepted: €${tot}.`)}
+ else log("ko",`Presupuesto rechazado (${tot} €).`,`Quote rejected (€${tot}).`);
+}
+function callCustomer(){
+ const s=G.s;
+ if(!s.quote)return blk("Antes de entregar, el cliente debe aceptar un presupuesto (aunque sea solo mano de obra).","Before handover, the customer must accept a quote (even labour only).");
+ if(!s.panel||!s.ts[0]||!s.ts[1])return blk("Cierra el equipo: tapa puesta y sus dos tornillos traseros.","Close the PC: panel on and both rear screws in.");
+ if(!s.slot.psu||!s.slot.ssd||(s.hadGpu&&!s.slot.gpu)||!s.cooler.mounted)return blk("Faltan piezas por montar en el equipo.","Some parts still need to be refitted.");
+ s.plugged=true;G.ph="deliver";G.exp=shuf([0,1,2]);
+ G.chat.push({w:"c",t:["¡Hola otra vez! Me ha llamado, ¿ya está? ¿Qué le pasaba?","Hello again! You called — is it ready? What was wrong with it?"]});return true;
+}
+function explain(i){
+ const s=G.s,c=G.c,I=issues(s),okExp=i===0,fixed=!I.length;
+ G.chat.push({w:"p",t:c.exp[i]});
+ const lessRam=c.id==="ram"&&ramList(s).reduce((a,x)=>a+x.gb,0)<16;
+ const used=["r1","r2","r3","r4","psu","ssd"].map(k=>s.slot[k]).filter(i=>i&&i.prod),cost=used.reduce((a,i)=>a+PROD[i.prod].p,0);
+ s.bench.filter(i=>i.prod).forEach(i=>S.stock[i.prod]=(S.stock[i.prod]||0)+1);
+ const vp=Math.min(15,s.viol.reduce((a,v)=>a+v[1],0)/2|0);
+ const rep=G.repAdj+(fixed?10:-15)+(okExp?3:-3)-vp-(lessRam?5:0)-(s.damage?3:0);
+ const paid=fixed?s.quote.total:0;
+ G.chat.push({w:"c",t:!fixed?["Pues lo hemos probado aquí mismo y sigue fallando. No le pago esto; me lo llevo a otro sitio.","We just tried it here and it's still failing. I'm not paying for this; I'll take it elsewhere."]:lessRam?["Funciona… pero, oiga, ¿ahora tengo 8 GB? Yo le dije que necesitaba 16.","It works… but hey, now I only have 8 GB? I told you I needed 16."]:okExp?["¡Funciona! Y encima me lo ha explicado clarísimo. Muchas gracias, volveré.","It works! And you explained it so clearly. Thanks a lot, I'll be back."]:["Bueno, funciona… aunque no me ha quedado muy claro qué era.","Well, it works… though I'm not sure what it was."]});
+ S.money+=paid-s.damage;S.rep=Math.max(0,Math.min(100,S.rep+rep));if(fixed)S.fixed++;else S.failed++;
+ if(!S.seen.includes(c.id))S.seen.push(c.id);save();
+ G.res={fixed,okExp,rep,paid,cost,dmg:s.damage,I,lessRam};G.ph="result";
+}
+
+/* ============ selección de caso ============ */
+const tier=()=>S.rep<35?1:S.rep<65?2:3;
+function nextCase(){
+ let pool=CASES.filter(c=>c.d<=tier()&&!S.seen.includes(c.id));
+ if(!pool.length)pool=CASES.filter(c=>c.d<=tier());
+ const c=pool[Math.random()*pool.length|0];
+ G={c,s:newPC(c),ph:"shop",chat:[],asked:[],notes:[],repAdj:0,screen:null,res:null,exp:null};
+ c.intro.forEach(t=>G.chat.push({w:"c",t}));
+ scr="game";render();
+}
+
+/* ============ dibujo: tienda ============ */
+function person(w,x,y,sc){
+ return `<g transform="translate(${x} ${y}) scale(${sc})">
+ <path d="M-75 215 Q-75 122 0 116 Q75 122 75 215Z" fill="${w.shirt}"/><path d="M-22 119 L0 152 L22 119" fill="#0003"/>
+ <rect x="-14" y="86" width="28" height="32" fill="${w.skin}"/><rect x="-14" y="100" width="28" height="8" fill="#0001"/>
+ <ellipse cx="0" cy="55" rx="38" ry="46" fill="${w.skin}"/>
+ <ellipse cx="-38" cy="60" rx="6" ry="10" fill="${w.skin}"/><ellipse cx="38" cy="60" rx="6" ry="10" fill="${w.skin}"/>
+ <path d="M-40 52 Q-44 4 0 3 Q44 4 40 52 Q37 24 0 21 Q-37 24 -40 52Z" fill="${w.hair}"/>
+ <path d="M-22 44 q8 -5 15 0M7 44 q8 -5 15 0" stroke="${w.hair}" stroke-width="3" fill="none"/>
+ <ellipse cx="-14" cy="57" rx="4.5" ry="5" fill="#fff"/><ellipse cx="14" cy="57" rx="4.5" ry="5" fill="#fff"/><circle cx="-13" cy="58" r="2.6" fill="#1f2937"/><circle cx="15" cy="58" r="2.6" fill="#1f2937"/>
+ <path d="M0 60 q-4 10 0 12" stroke="#0003" stroke-width="2" fill="none"/>
+ <path d="M-12 80 Q0 87 12 80" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+}
+function towerS(x,y,sc){return `<g transform="translate(${x} ${y}) scale(${sc})" filter="url(#sh2)"><rect x="0" y="0" width="90" height="190" rx="6" fill="url(#mt)" stroke="#111"/><rect x="8" y="10" width="74" height="40" rx="3" fill="#1f2937"/><circle cx="45" cy="70" r="8" fill="#111" stroke="#2dd4bf" stroke-width="2"/><g fill="#0b0f14">${[...Array(9)].map((_,i)=>`<rect x="14" y="${95+i*9}" width="62" height="4" rx="2"/>`).join("")}</g></g>`}
+function shopSVG(){
+ const w=G.c.who;
+ return `<svg viewBox="0 0 800 380"><defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a63"/><stop offset="1" stop-color="#26324a"/></linearGradient>
+ <linearGradient id="ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a27a"/><stop offset=".08" stop-color="#8a6243"/><stop offset="1" stop-color="#5b3d29"/></linearGradient>
+ <linearGradient id="mt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a414c"/><stop offset=".5" stop-color="#555e6b"/><stop offset="1" stop-color="#2b3038"/></linearGradient>
+ <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+ <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff7d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient>
+ <filter id="sh2"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-opacity=".5"/></filter></defs>
+ <rect width="800" height="380" fill="url(#wall)"/><rect width="800" height="380" fill="url(#lamp)"/>
+ <rect x="0" y="300" width="800" height="80" fill="#2a2420"/>
+ <rect x="600" y="40" width="160" height="250" fill="#1e293b" stroke="#475569" stroke-width="6"/><rect x="612" y="52" width="136" height="150" fill="url(#win)" opacity=".85"/><circle cx="735" cy="180" r="5" fill="#cbd5e1"/>
+ <rect x="640" y="212" width="80" height="24" rx="4" fill="#16a34a"/><text x="680" y="229" font-size="13" fill="#fff" text-anchor="middle" font-family="system-ui" font-weight="700">${X("ABIERTO","OPEN")}</text>
+ <rect x="30" y="20" width="270" height="44" rx="6" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/><text x="165" y="48" font-size="19" fill="#2dd4bf" text-anchor="middle" font-family="system-ui" font-weight="800">SMR TECH · ${X("Reparaciones","Repairs")}</text>
+ ${[0,1].map(r=>`<rect x="30" y="${120+r*78}" width="250" height="8" fill="#6b4f3a"/>`+["RAM","SSD","PSU","GPU","CPU"].map((t,i)=>`<g transform="translate(${38+i*49} ${78+r*78})"><rect width="42" height="42" rx="3" fill="${["#1d4ed8","#0f766e","#7c2d12","#4c1d95","#334155"][(i+r)%5]}"/><rect x="4" y="4" width="34" height="10" fill="#fff2"/><text x="21" y="31" font-size="10.5" fill="#fff" text-anchor="middle" font-family="system-ui" font-weight="700">${r?["HDMI","SATA","FAN","PASTA","USB"][i]:t}</text></g>`).join("")).join("")}
+ <rect x="330" y="30" width="230" height="130" rx="6" fill="#0b1220" stroke="#64748b" stroke-width="4"/><text x="445" y="66" font-size="14" fill="#e2e8f0" text-anchor="middle" font-family="system-ui" font-weight="700">${X("Reparación de ordenadores","Computer repair")}</text><text x="445" y="96" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="system-ui">${X("Mano de obra: ","Labour: ")+LABOR} €</text><text x="445" y="120" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="system-ui">${X("Siempre con presupuesto previo","Always quoted beforehand")}</text>
+ ${G.ph==="bench"?"":person(w,300,148,0.98)}
+ <rect x="0" y="262" width="800" height="118" fill="url(#ctr)"/><rect x="0" y="257" width="800" height="10" fill="#e7d3bd"/>
+ ${G.ph==="shop"||G.ph==="deliver"||G.ph==="result"?towerS(470,102,0.82):""}
+ <g transform="translate(610 172)"><rect width="120" height="80" rx="4" fill="#111827" stroke="#334155" stroke-width="3"/><rect x="6" y="6" width="108" height="62" fill="#0e7490" opacity=".45"/><rect x="52" y="80" width="16" height="10" fill="#334155"/></g>
+ <g transform="translate(90 202)" filter="url(#sh2)"><rect width="110" height="58" rx="6" fill="#374151"/><rect x="10" y="8" width="62" height="22" fill="#86efac"/><text x="41" y="24" font-size="12" text-anchor="middle" font-family="monospace" fill="#064e3b">${S.money} €</text></g>
+ </svg>`;
+}
+
+/* ============ dibujo: PC ============ */
+const defs=`<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c1cb"/><stop offset=".5" stop-color="#8a939e"/><stop offset="1" stop-color="#6b7480"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e343d"/><stop offset="1" stop-color="#16191e"/></linearGradient>
+ <linearGradient id="caseIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20252d"/><stop offset="1" stop-color="#14171c"/></linearGradient>
+ <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a2f"/><stop offset="1" stop-color="#132a22"/></linearGradient>
+ <pattern id="trace" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7h6l2-2h6M7 0v4" stroke="#2f6f52" stroke-width=".7" fill="none" opacity=".7"/></pattern>
+ <pattern id="fins" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#c7ced6"/><rect x="3" width="2" height="10" fill="#6b7480"/></pattern>
+ <pattern id="grill" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#05070a"/></pattern>
+ <pattern id="dustp" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.6" fill="#a8a29e"/><circle cx="7" cy="7" r="1.1" fill="#d6d3d1"/><circle cx="6" cy="2" r=".9" fill="#78716c"/></pattern>
+ <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity=".55"/></filter></defs>`;
+function fanSVG(cx,cy,r,dust){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d1014" stroke="#3a414c" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<path transform="rotate(${a} ${cx} ${cy})" d="M${cx} ${cy} q${r*.25} ${-r*.9} ${r*.75} ${-r*.55} q${-r*.25} ${r*.35} ${-r*.75} ${r*.55}z" fill="#2c323b"/>`).join("")}<circle cx="${cx}" cy="${cy}" r="${r*.28}" fill="#3a414c"/>${dust?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#dustp)" opacity="${Math.min(.9,.3*dust)}"/>`:""}`}
+const screw=(x,y,on)=>on?`<circle cx="${x}" cy="${y}" r="5" fill="url(#metal)" stroke="#333"/><path d="M${x-3} ${y}h6M${x} ${y-3}v6" stroke="#333" stroke-width="1.2"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="#05070a" stroke="#444"/>`;
+const hs=(k,inner,box)=>`<g class="hs ${G.s.sel===k?"sel":""}" data-a="sel" data-p="${k}">${inner}<rect class="hl" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" rx="4"/></g>`;
+const cable=(d,col,w,state)=>`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" ${state==="off"?'stroke-dasharray="8 5" opacity=".5"':""}/>`;
+function connSVG(k,x,y,w,h,col){const st=G.s.conn[k];if(st==="none")return"";const dy=st==="loose"?-4:0,c=st==="off"?"#64748b":col;return hs(k,`<rect x="${x}" y="${y+dy}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="#0008"/>${st==="loose"?`<rect x="${x-2}" y="${y+h-1}" width="${w+4}" height="3" fill="#f59e0b" opacity=".8"/>`:""}`,[x-5,y-7,w+10,h+14])}
+function interior(){
+ const s=G.s,c=s.cooler,g=s.slot.gpu,P=s.slot.psu;
+ let o=`<svg viewBox="0 0 600 520">${defs}<rect x="4" y="4" width="592" height="512" rx="12" fill="url(#metal)"/><rect x="16" y="16" width="568" height="488" rx="8" fill="url(#caseIn)"/>
+ ${fanSVG(45,120,24,c.dust)}
+ <rect x="80" y="28" width="320" height="360" rx="4" fill="url(#pcb)" filter="url(#sh)"/><rect x="80" y="28" width="320" height="360" rx="4" fill="url(#trace)"/>
+ ${[[88,36],[392,36],[88,380],[392,380],[240,36],[240,380]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#c9ced6"/>`).join("")}
+ <rect x="84" y="44" width="34" height="110" rx="3" fill="url(#dark)"/><rect x="128" y="40" width="116" height="22" rx="3" fill="url(#dark)"/>
+ <rect x="300" y="300" width="64" height="44" rx="4" fill="url(#dark)"/><text x="332" y="326" font-size="8" fill="#94a3b8" text-anchor="middle">CHIPSET</text>
+ <rect x="96" y="318" width="244" height="10" rx="2" fill="#0b0d10" stroke="#555"/><rect x="96" y="350" width="70" height="8" rx="2" fill="#0b0d10" stroke="#555"/>
+ <circle cx="200" cy="358" r="9" fill="url(#metal)"/><text x="200" y="374" font-size="6" fill="#9ca3af" text-anchor="middle">CR2032</text>`;
+ ["r1","r2","r3","r4"].forEach((k,i)=>{const x=300+i*17,it=s.slot[k],cl=s.clip[k]==="open";
+  o+=hs(k,`<rect x="${x}" y="66" width="12" height="196" rx="2" fill="${i%2?"#0b0d10":"#334155"}"/><rect x="${x-1}" y="${cl?56:62}" width="14" height="6" fill="#e2e8f0"/><rect x="${x-1}" y="${cl?268:262}" width="14" height="6" fill="#e2e8f0"/>`+(it?`<rect x="${x-1}" y="70" width="14" height="188" rx="2" fill="url(#dark)" stroke="#000"/><rect x="${x+1}" y="110" width="10" height="70" fill="${it.isNew?"#0ea5e9":k==="r4"?"#ca8a04":"#b91c1c"}"/><text transform="translate(${x+9} 172) rotate(-90)" font-size="7" fill="#fff">DDR4 8GB</text>`:""),[x-4,52,20,224])});
+ o+=hs("cooler",c.mounted?`<rect x="138" y="76" width="140" height="140" rx="6" fill="url(#fins)" stroke="#5b6470" filter="url(#sh)"/>${fanSVG(208,146,58,c.dust)}${c.dust?`<rect x="138" y="76" width="140" height="140" rx="6" fill="url(#dustp)" opacity="${.3*c.dust}"/>`:""}${screw(146,84,c.tight)}${screw(270,84,c.tight)}${screw(146,208,c.tight)}${screw(270,208,c.tight)}`:`<rect x="168" y="106" width="80" height="80" rx="4" fill="#c9ced6" stroke="#555"/><rect x="178" y="116" width="60" height="60" rx="3" fill="url(#metal)"/>${c.paste==="dry"||c.paste==="ok"?`<rect x="184" y="122" width="48" height="48" rx="6" fill="#8b8172"/><path d="M188 130l12 6l-8 9l14 4l-6 12M214 126l-4 14l10 6" stroke="#5b5145" fill="none"/>`:c.paste==="fresh"?`<circle cx="208" cy="146" r="9" fill="#9ca3af"/>`:""}<text x="208" y="200" font-size="9" fill="#cbd5e1" text-anchor="middle">CPU</text>`,[134,72,148,148]);
+ if(!c.mounted)o+=`<g transform="translate(470 404)"><rect width="90" height="70" rx="5" fill="url(#fins)" stroke="#5b6470"/>${fanSVG(45,35,28,c.dust)}<text x="45" y="84" font-size="9" fill="#cbd5e1" text-anchor="middle">${X("disipador en la mesa","heatsink on the mat")}</text></g>`;
+ o+=hs("gpu",g?`<rect x="88" y="296" width="330" height="62" rx="6" fill="url(#dark)" stroke="#475569" filter="url(#sh)"/>${fanSVG(168,327,24,0)}${fanSVG(268,327,24,0)}<rect x="300" y="300" width="110" height="8" rx="2" fill="#7c3aed" opacity=".7"/><rect x="80" y="292" width="10" height="72" fill="url(#metal)"/><rect x="${s.gpuLatch==="open"?336:342}" y="316" width="8" height="14" fill="#e2e8f0"/>`:`<rect x="342" y="316" width="8" height="14" fill="#e2e8f0"/>`,[78,290,344,76]);
+ o+=`<rect x="440" y="250" width="132" height="130" rx="6" fill="#1a1e24" stroke="#3a414c"/>`;
+ o+=hs("ssd",s.slot.ssd?`<rect x="452" y="290" width="110" height="68" rx="5" fill="url(#metal)" stroke="#555" filter="url(#sh)"/><rect x="470" y="305" width="74" height="22" rx="3" fill="#1e3a8a"/><text x="507" y="320" font-size="10" fill="#fff" text-anchor="middle">SSD 500GB</text>${screw(458,296,s.ssdScrews)}${screw(556,352,s.ssdScrews)}`:"",[448,286,118,76]);
+ o+=hs("psu",`<rect x="16" y="404" width="568" height="100" rx="6" fill="url(#dark)"/>`+(P?`<rect x="24" y="412" width="280" height="84" rx="5" fill="#2b3038" stroke="#475569"/><rect x="24" y="412" width="280" height="84" rx="5" fill="url(#grill)" opacity=".5"/><rect x="196" y="426" width="100" height="48" rx="4" fill="#e5e7eb"/><text x="246" y="445" font-size="11" text-anchor="middle" fill="#111" font-weight="700">ATX PSU</text><text x="246" y="464" font-size="13" text-anchor="middle" fill="#b91c1c" font-weight="800">${P.watts} W</text>`:`<text x="160" y="460" font-size="12" fill="#64748b" text-anchor="middle">${X("hueco de la fuente vacío","empty PSU bay")}</text>`),[20,408,290,92]);
+ if(P){o+=cable("M120 410 C110 300 60 40 108 32",s.conn.eps==="off"?"#475569":"#111",7,s.conn.eps);
+  o+=cable("M290 410 C330 390 440 300 430 210 L404 180",s.conn.c24==="off"?"#475569":"#111",14,s.conn.c24);
+  if(s.slot.ssd)o+=cable("M300 412 C400 410 420 360 450 340",s.conn.sataP==="off"?"#475569":"#facc15",5,s.conn.sataP);
+  if(g&&g.needsPower)o+=cable("M262 410 C300 380 380 300 404 294",s.conn.pcie==="off"?"#475569":"#111",8,s.conn.pcie)}
+ if(s.slot.ssd)o+=cable("M384 368 C420 370 430 320 452 312",s.conn.sataD==="off"?"#7f1d1d":"#dc2626",4,s.conn.sataD);
+ if(c.mounted)o+=cable("M262 90 C275 60 285 58 292 60","#111",3,s.conn.fan);
+ o+=connSVG("eps",92,26,34,12,"#e5e7eb")+connSVG("c24",384,140,16,70,"#e5e7eb")+connSVG("sataD",370,362,16,10,"#e5e7eb")+connSVG("fan",286,56,16,8,"#e5e7eb");
+ if(s.slot.ssd)o+=connSVG("sataP",444,330,10,18,"#111");
+ if(g&&g.needsPower)o+=connSVG("pcie",392,286,26,12,"#e5e7eb");
+ if(s.panel)o+=hs("panel",`<rect x="4" y="4" width="592" height="512" rx="12" fill="url(#metal)"/><rect x="4" y="4" width="592" height="512" rx="12" fill="none" stroke="#0004" stroke-width="6"/><g fill="#0b0f14" opacity=".7">${[...Array(10)].map((_,i)=>`<rect x="420" y="${60+i*16}" width="140" height="6" rx="3"/>`).join("")}</g><text x="300" y="270" font-size="18" text-anchor="middle" fill="#334155" font-weight="700">${X("Tapa lateral (cerrada)","Side panel (closed)")}</text>`,[4,4,592,512]);
+ return o+"</svg>";
+}
+function backview(){
+ const s=G.s,g=s.slot.gpu,P=s.slot.psu;
+ let o=`<svg viewBox="0 0 600 520">${defs}<rect x="140" y="8" width="320" height="504" rx="10" fill="url(#metal)" stroke="#333"/>
+ <rect x="164" y="30" width="96" height="150" rx="3" fill="#111827" stroke="#475569"/>
+ ${[0,1,2,3].map(i=>`<rect x="176" y="${44+i*14}" width="22" height="9" rx="1" fill="#1d4ed8"/>`).join("")}<rect x="212" y="44" width="34" height="22" rx="3" fill="#cbd5e1"/><text x="229" y="58" font-size="8" text-anchor="middle">LAN</text>
+ <rect x="176" y="110" width="30" height="12" rx="2" fill="#0b0f14" stroke="#cbd5e1"/><text x="191" y="134" font-size="8" fill="#cbd5e1" text-anchor="middle">HDMI</text>
+ ${[0,1,2].map(i=>`<circle cx="${222+i*12}" cy="160" r="4" fill="${["#22c55e","#3b82f6","#ec4899"][i]}"/>`).join("")}
+ <rect x="290" y="30" width="140" height="140" rx="6" fill="#111827"/><rect x="290" y="30" width="140" height="140" rx="6" fill="url(#grill)"/>
+ ${[0,1,2,3].map(i=>`<rect x="168" y="${210+i*28}" width="200" height="20" rx="2" fill="url(#metal)" stroke="#555"/>`).join("")}`;
+ o+=hs("gpuScrew",g?`<rect x="168" y="210" width="200" height="48" rx="2" fill="#2b3038" stroke="#555"/><rect x="190" y="222" width="30" height="12" rx="2" fill="#0b0f14" stroke="#cbd5e1"/><text x="205" y="248" font-size="8" fill="#cbd5e1" text-anchor="middle">HDMI</text><rect x="236" y="222" width="24" height="12" rx="2" fill="#0b0f14" stroke="#cbd5e1"/><text x="248" y="248" font-size="8" fill="#cbd5e1" text-anchor="middle">DP</text>${screw(380,218,s.gpuScrew)}`:"",[164,206,230,56]);
+ o+=hs("psuScrews",`<rect x="164" y="400" width="272" height="100" rx="4" fill="${P?"#2b3038":"#05070a"}" stroke="#475569"/>`+(P?`<circle cx="240" cy="450" r="38" fill="#0b0f14"/><circle cx="240" cy="450" r="38" fill="url(#grill)"/><rect x="360" y="418" width="44" height="30" rx="4" fill="#111" stroke="#666"/><rect x="368" y="458" width="28" height="16" rx="2" fill="#111"/><text x="382" y="470" font-size="10" fill="#fff" text-anchor="middle">I</text>`:"")+screw(172,408,s.psuScrews)+screw(428,408,s.psuScrews)+screw(172,492,s.psuScrews)+screw(428,492,s.psuScrews),[160,396,280,108]);
+ o+=hs("cord",s.plugged&&P?`<rect x="364" y="422" width="36" height="22" rx="3" fill="#111"/>${cable("M382 444 C390 500 500 500 590 510","#111",10)}`:`${cable("M520 470 C540 500 570 505 590 510","#111",10)}<rect x="505" y="455" width="36" height="22" rx="3" fill="#111"/>`,s.plugged&&P?[358,416,48,32]:[500,450,46,32]);
+ const hx=s.video==="gpu"&&g?205:191,hy=s.video==="gpu"&&g?228:116;
+ o+=hs("video",`<rect x="${hx-14}" y="${hy-8}" width="28" height="16" rx="3" fill="#111" stroke="#2dd4bf"/>${cable(`M${hx} ${hy+8} C${hx} 330 60 300 20 360`,"#111",6)}`,[hx-18,hy-12,36,24]);
+ o+=hs("ts0",screw(448,60,s.ts[0]),[436,48,24,24])+hs("ts1",screw(448,460,s.ts[1]),[436,448,24,24]);
+ o+=`<text x="468" y="64" font-size="10" fill="#cbd5e1">${X("tornillo tapa","panel screw")}</text><text x="468" y="464" font-size="10" fill="#cbd5e1">${X("tornillo tapa","panel screw")}</text><text x="20" y="376" font-size="10" fill="#94a3b8">${X("al monitor","to monitor")}</text>`;
+ return o+"</svg>";
+}
+
+/* ============ panel de pieza ============ */
+const NAMES={cooler:["Disipador y CPU","Heatsink and CPU"],gpu:["Tarjeta gráfica","Graphics card"],ssd:["SSD SATA","SATA SSD"],psu:["Fuente de alimentación","Power supply"],panel:["Tapa lateral","Side panel"],gpuScrew:["Soporte de la gráfica (trasera)","Graphics bracket (rear)"],psuScrews:["Fuente (trasera)","PSU (rear)"],cord:["Cable de corriente","Power cord"],video:["Cable HDMI del monitor","Monitor HDMI cable"],ts0:["Tornillo de la tapa (superior)","Panel screw (top)"],ts1:["Tornillo de la tapa (inferior)","Panel screw (bottom)"],r1:["Ranura RAM A1","RAM slot A1"],r2:["Ranura RAM A2","RAM slot A2"],r3:["Ranura RAM B1","RAM slot B1"],r4:["Ranura RAM B2","RAM slot B2"]};
+const PHK={cooler:"cooler",gpu:"gpu",ssd:"ssd",psu:"psu",psuScrews:"psu",gpuScrew:"gpu",r1:"ram",r2:"ram",r3:"ram",r4:"ram",cord:"cord",video:"hdmi",panel:"case"};
+function look(k){
+ const s=G.s,c=s.cooler;
+ if(CONN[k]){const st=s.conn[k];return st==="on"?X("Conectado y con la pestaña enganchada.","Connected, latch engaged."):st==="loose"?X("¡Ojo! No está metido a fondo: la pestaña no ha enganchado y se mueve al tocarlo.","Careful! It isn't fully home: the latch hasn't engaged and it wiggles."):X("Desconectado.","Disconnected.")}
+ if(/^r\d$/.test(k)){const it=s.slot[k];return (it?X("Módulo DDR4 de 8 GB. ","DDR4 8 GB module. ")+(it.isNew?X("Es el nuevo.","It's the new one."):k==="r4"?X("Pegatina de otra marca: parece el que añadieron después.","Different-brand label: looks like the one added later."):""):X("Ranura vacía.","Empty slot."))+X(` Clips ${s.clip[k]==="open"?"abiertos":"cerrados"}.`,` Clips ${s.clip[k]}.`)}
+ switch(k){
+ case"cooler":return c.mounted?(c.dust?X("Las aletas están tapadas por una capa gruesa de polvo y pelusa. ","The fins are clogged with a thick layer of dust and fluff. "):X("Aletas limpias. ","Clean fins. "))+(c.tight?X("Tornillos apretados.","Screws tight."):X("Tornillos flojos.","Screws loose.")):X("Disipador fuera. ","Heatsink off. ")+({dry:X("La pasta vieja está seca y cuarteada, como yeso.","The old paste is dry and cracked, like plaster."),ok:X("Pasta en buen estado.","Paste in good condition."),none:X("CPU limpia, sin pasta.","CPU clean, no paste."),fresh:X("Pasta nueva aplicada.","Fresh paste applied.")}[c.paste]);
+ case"gpu":return s.slot.gpu?X(`Gráfica en la ranura PCIe x16.${s.slot.gpu.needsPower?" Lleva un conector de 8 pines en el borde superior.":""}`,`Card in the PCIe x16 slot.${s.slot.gpu.needsPower?" It has an 8-pin connector on its top edge.":""}`):X("Ranura PCIe x16 vacía.","Empty PCIe x16 slot.");
+ case"ssd":return s.slot.ssd?X("SSD de 2,5\" en la bahía, con cable de datos (rojo) y de alimentación.","2.5\" SSD in the bay, with data (red) and power cables."):X("Bahía vacía.","Empty bay.");
+ case"psu":case"psuScrews":return s.slot.psu?X(`Fuente ATX. Pegatina: ${s.slot.psu.watts} W. Se sujeta con 4 tornillos traseros.`,`ATX PSU. Label: ${s.slot.psu.watts} W. Held by 4 rear screws.`):X("No hay fuente.","No PSU.");
+ case"panel":return X("Tapa lateral de chapa. Se sujeta con dos tornillos en la parte trasera.","Steel side panel. Held by two screws at the back.");
+ case"cord":return s.plugged?X("Cable de corriente enchufado a la fuente.","Power cord plugged into the PSU."):X("Cable de corriente desenchufado.","Power cord unplugged.");
+ case"video":return X(`HDMI del monitor conectado a la ${s.video==="gpu"?"tarjeta gráfica":"placa base"}.`,`Monitor HDMI plugged into the ${s.video==="gpu"?"graphics card":"motherboard"}.`);
+ case"gpuScrew":return s.slot.gpu?X(`Soporte de la gráfica ${s.gpuScrew?"atornillado":"sin tornillo"}.`,`Card bracket ${s.gpuScrew?"screwed":"unscrewed"}.`):X("Tapas de ranuras vacías.","Empty slot covers.");
+ case"ts0":case"ts1":return s.ts[+k[2]]?X("Tornillo puesto.","Screw in."):X("Tornillo quitado.","Screw out.");
+ }
+ return"";
+}
+function partPanel(){
+ const s=G.s,k=s.sel;if(!k)return `<div class="mut">${X("Toca cualquier parte del equipo para inspeccionarla y actuar.","Tap any part of the machine to inspect and act on it.")}</div>`;
+ const B=(x,t,o={})=>`<button class="btn sec sm" data-a="do" data-x="${x}" data-p="${o.p||k}" ${o.id!==undefined?`data-id="${o.id}"`:""}>${t}</button>`;
+ let b="";const nm=CONN[k]?L(CONN[k].n):L(NAMES[k]);
+ if(CONN[k]){const st=s.conn[k],c=CONN[k];
+  if(st==="on"||st==="loose"){b+=shuf([B("unplugOK",c.latch?X("Presionar la pestaña y soltar","Press the latch and release"):X("Tirar del conector","Pull by the connector")),B("unplugBAD",c.latch?X("Tirar fuerte del cable","Yank the cable"):X("Tirar de los cables","Pull the wires"))]).join("");if(st==="loose")b+=B("seat",X("Presionar a fondo hasta el clic","Push fully home until it clicks"))}
+  else if(st==="off")b+=B("plugin",X("Conectar hasta el clic","Connect until it clicks"))}
+ else switch(k){
+ case"cord":b+=B("cord",s.plugged?X("Desenchufar","Unplug"):X("Enchufar","Plug in"));break;
+ case"video":b+=B("video",X("A la HDMI de la placa","To motherboard HDMI"),{p:"board"})+B("video",X("A la HDMI de la gráfica","To graphics HDMI"),{p:"gpu"});break;
+ case"ts0":case"ts1":b+=B("ts",s.ts[+k[2]]?X("Desenroscar","Unscrew"):X("Atornillar","Screw in"),{id:k[2]});break;
+ case"panel":b+=B("panel",s.panel?X("Deslizar y quitar la tapa","Slide off the panel"):X("Poner la tapa","Fit the panel"));break;
+ case"gpuScrew":if(s.slot.gpu)b+=B("gpuScrew",s.gpuScrew?X("Quitar tornillo","Remove screw"):X("Poner tornillo","Fit screw"));break;
+ case"psuScrews":b+=B("psuScrews",s.psuScrews?X("Quitar los 4 tornillos","Remove the 4 screws"):X("Poner los 4 tornillos","Fit the 4 screws"));break;
+ case"cooler":{const c=s.cooler;b+=B("cleanOK",X("Aire comprimido sujetando las aspas","Compressed air holding the blades"))+B("cleanBAD",X("Aire comprimido a chorro","Compressed air, full blast"));
+  if(c.mounted)b+=B(c.tight?"loosen":"tighten",c.tight?X("Aflojar tornillos en cruz","Loosen screws crosswise"):X("Apretar tornillos en cruz","Tighten screws crosswise"))+B("lift",X("Girar y levantar el disipador","Twist and lift the heatsink"));
+  else b+=B("wipe",X("Limpiar pasta con alcohol isopropílico","Wipe paste with isopropyl alcohol"))+B("pasteOn",X("Aplicar pasta (guisante)","Apply paste (pea-size)"))+B("mount",X("Colocar el disipador","Place the heatsink"));break}
+ case"gpu":if(s.slot.gpu)b+=B("gpuLatch",s.gpuLatch==="open"?X("Soltar pestaña de la ranura","Release slot latch"):X("Presionar pestaña de la ranura","Press slot latch"))+B("gpuOut",X("Extraer la gráfica","Remove the card"));else s.bench.filter(i=>i.kind==="gpu").forEach(i=>b+=B("gpuIn",X("Insertar: ","Insert: ")+INAME(i),{id:i.id}));break;
+ case"ssd":if(s.slot.ssd)b+=B("ssdScrews",s.ssdScrews?X("Quitar tornillos","Remove screws"):X("Poner tornillos","Fit screws"))+B("ssdOut",X("Extraer SSD","Remove SSD"));else s.bench.filter(i=>i.kind==="ssd").forEach(i=>b+=B("ssdIn",X("Colocar: ","Place: ")+INAME(i),{id:i.id}));break;
+ case"psu":if(s.slot.psu)b+=B("psuOut",X("Extraer la fuente","Remove the PSU"))+B("psuOpen",X("Abrir la fuente para mirar dentro","Open the PSU to look inside"));else s.bench.filter(i=>i.kind==="psu").forEach(i=>b+=B("psuIn",X("Colocar: ","Fit: ")+INAME(i),{id:i.id}));break;
+ default:if(/^r\d$/.test(k)){b+=B("clips",s.clip[k]==="open"?X("Cerrar clips","Close clips"):X("Abrir clips","Open clips"));if(s.slot[k])b+=B("ramOut",X("Extraer módulo","Remove module"));else s.bench.filter(i=>i.kind==="ram").forEach(i=>b+=B("ramIn",X("Insertar: ","Insert: ")+INAME(i)+(i.bad===true&&false?"":""),{id:i.id}))}
+ }
+ const pk=CONN[k]?CONN[k].ph:PHK[k];
+ return `${photo(pk)}<b>${esc(nm)}</b><div style="margin:4px 0">${esc(look(k))}</div><div class="acts">${b}</div>`;
+}
+
+/* ============ tutor ============ */
+function tutor(){
+ const s=G.s;
+ if(!s.last)return X("Primero reproduce el fallo: con el equipo cerrado y enchufado, pulsa «Encender» y observa LEDs, ventiladores, pitidos y pantalla.","First reproduce the fault: closed and plugged in, press «Power on» and watch LEDs, fans, beeps and screen.");
+ if(s.on&&!s.panel)return X("Está encendido con la tapa abierta: apágalo y desenchúfalo antes de tocar nada.","It's on with the panel off: switch it off and unplug before touching anything.");
+ if(!s.quote)return L(G.c.hint)+" "+X("Cuando sepas qué falla, da presupuesto (aunque solo sea mano de obra).","Once you know the fault, send a quote (even if it's only labour).");
+ if(G.c.need.some(k=>CAT[k].kind)&&!s.bench.some(i=>i.prod)&&!["r1","r2","r3","r4","psu","ssd"].some(k=>s.slot[k]&&s.slot[k].prod))return X("Necesitas una pieza nueva: mira tu almacén o pídela por internet (comprueba que sea compatible).","You need a new part: check your stock or order it online (make sure it's compatible).");
+ if(issues(s).length){if(s.panel&&G.c.id!=="vid")return X("Para abrirlo: desenchúfalo, pulsa «Descargar», ponte la pulsera y quita los dos tornillos traseros de la tapa.","To open it: unplug, press «Drain», wear the strap and undo the two rear panel screws.");return L(G.c.hint)}
+ if(!s.panel||!s.ts[0]||!s.ts[1])return X("¡Parece arreglado! Pon la tapa y sus tornillos. Después enciéndelo para comprobarlo.","Looks fixed! Fit the panel and its screws. Then power on to check.");
+ return X("Comprueba que arranca y avisa al cliente para la entrega.","Check it boots and call the customer for pickup.");
+}
+
+/* ============ vistas ============ */
+const head=()=>`<header><div class="brand">🛠️ SMR Tech<small>${X("Tienda-taller · 1.º SMR","Repair shop · 1st-year SMR")}</small></div><div class="hb"><button class="chip ${S.guide?"on":""}" data-a="guide">🎓 Tutor: ${S.guide?"ON":"OFF"}</button><button class="chip" data-a="lang">${S.lang==="es"?"ES · EN":"EN · ES"}</button></div></header>`;
+const stars=()=>{const n=Math.round(S.rep/20);return "★".repeat(n)+"☆".repeat(5-n)};
+function home(){
+ return `<div class="card"><h1>${X("Elige asignatura","Choose a subject")}</h1>
+ <div class="stats"><div class="st"><b>${S.money} €</b><span>${X("Caja","Cash")}</span></div><div class="st"><b>${stars()}</b><span>${X("Reputación","Reputation")} ${S.rep}/100</span></div><div class="st"><b>${S.fixed}</b><span>${X("Reparados","Repaired")}</span></div><div class="st"><b>${S.failed}</b><span>${X("Clientes perdidos","Lost customers")}</span></div></div>
+ <div class="grid"><button class="subj" data-a="play"><div class="em">🔧</div><b>${X("Montaje y Mantenimiento","Assembly & Maintenance")}</b><div class="mut" style="font-size:13px">${X("Abre tu tienda: atiende clientes, diagnostica, presupuesta, repara y entrega.","Open your shop: serve customers, diagnose, quote, repair and hand over.")}</div><div style="margin-top:8px"><span class="btn" style="padding:6px 12px">${X("Abrir la tienda","Open the shop")}</span></div></button>
+ ${[["🌐",["Redes","Networks"]],["💽",["Sistemas Operativos","Operating Systems"]]].map(([e,n])=>`<div class="subj lock"><div class="em">${e}</div><b>${L(n)}</b><div class="mut" style="font-size:13px">${X("Próximamente","Coming soon")}</div></div>`).join("")}</div>
+ <div class="acts"><button class="btn sec sm" data-a="shop">🛒 ${X("Tienda online de piezas","Online parts store")}</button><button class="btn sec sm" data-a="stock">📦 ${X("Mi almacén","My stock")}</button></div>
+ <div class="mut" style="font-size:13px;margin-top:10px">${X("Con más reputación llegan clientes con averías más difíciles.","Higher reputation brings harder repairs.")}</div>
+ <button class="linkb" data-a="credits">${X("Créditos de imágenes","Image credits")}</button> · <button class="linkb" data-a="reset">${X("Borrar progreso","Reset progress")}</button></div>`;
+}
+const hud=()=>`<div class="hud"><button class="chip" data-a="home">← ${X("Inicio","Home")}</button><span class="pill">💶 ${S.money} €</span><span class="pill">${stars()} ${S.rep}</span><span class="pill">👤 ${G.c.who.n}</span></div>`;
+const chatHTML=()=>G.chat.map(m=>`<div class="bub ${m.w}"><b>${m.w==="c"?esc(G.c.who.n):X("Tú","You")}</b>${esc(L(m.t))}</div>`).join("");
+const notesHTML=()=>`<div class="notes"><b>📝 ${X("Resguardo · notas","Work order · notes")}</b>${G.notes.length?`<ul>${G.notes.map(n=>`<li>${esc(L(n))}</li>`).join("")}</ul>`:`<span>${X("Pregunta al cliente para anotar pistas.","Ask the customer to note clues.")}</span>`}</div>`;
+function shopView(){
+ const c=G.c;let ch="";
+ if(G.ph==="shop")ch=c.qs.map((qq,i)=>G.asked.includes(i)?"":`<button class="btn sec sm" data-a="ask" data-i="${i}">🗣️ ${esc(L(qq.q))}</button>`).join("")+`<button class="btn sm" data-a="takein">📥 ${X("Recoger el equipo y hacer el resguardo","Take the PC and write the work order")}</button>`;
+ else if(G.ph==="deliver")ch=G.exp.map(i=>`<button class="btn sec sm" style="text-align:left" data-a="explain" data-i="${i}">💬 ${esc(L(c.exp[i]))}</button>`).join("");
+ return `<div class="shopgrid"><div class="scene">${shopSVG()}</div><div class="card"><div class="dlg" id="dlg">${chatHTML()}</div><div class="choices">${ch}</div>${G.ph==="shop"?`<div style="margin-top:10px">${notesHTML()}</div>`:""}</div></div>`;
+}
+function benchView(){
+ const s=G.s,sc=G.screen;
+ const mon=sc?`<div class="mon ${sc.led?"lit":""}"><div class="mt">${esc(L(sc.t))}${sc.beep?" · 🔊 "+esc(sc.beep):""}</div>${sc.lines.map(l=>`<div>${esc(l)}</div>`).join("")}${sc.led!==undefined?`<div class="leds">${sc.led?"🟢":"⚫"} LED · ${sc.fan?"🌀":"⏹️"} ${X("ventiladores","fans")}</div>`:""}</div>`:`<div class="mon"><div class="mt">${X("Monitor del taller","Workshop monitor")}</div>${X("Apagado","Off")}</div>`;
+ const T=(x,t,on)=>`<button class="chip ${on?"on":""}" data-a="do" data-x="${x}">${t}</button>`;
+ const bench=s.bench.map(i=>esc(INAME(i))).join(" · ")||"—";
+ return `<div class="work"><div><div class="card"><div class="tabs"><button class="chip ${s.view==="back"?"on":""}" data-a="view" data-p="back">${X("Vista trasera","Rear view")}</button><button class="chip ${s.view==="int"?"on":""}" data-a="view" data-p="int">${X("Lateral / interior","Side / interior")}</button></div>
+ <div class="pc">${s.view==="back"?backview():interior()}</div>
+ <div class="card" style="background:var(--card2);margin:8px 0 0">${partPanel()}</div>
+ <div class="tb">${T("boot",s.on?"⏹️ "+X("Apagar","Power off"):"▶️ "+X("Encender","Power on"),s.on)}${T("drain","⚡ "+X("Descargar (botón, desenchufado)","Drain (button, unplugged)"),s.drained)}${T("strap","🧤 "+X("Pulsera ESD","ESD strap")+(s.strap?" ✔":""),s.strap)}${T("bios","⚙️ BIOS")}${T("tester","📟 "+X("Probador de fuentes","PSU tester"))}${T("stress","🔥 "+X("Prueba de estrés","Stress test"))}</div>
+ <div class="mut" style="font-size:13px;margin-top:8px">🧰 ${X("Mesa antiestática","Anti-static mat")}: ${bench}</div>
+ <div class="acts"><button class="btn sec sm" data-a="shop">🛒 ${X("Pedir piezas por internet","Order parts online")}</button><button class="btn sec sm" data-a="stock">📦 ${X("Mi almacén","My stock")} (${Object.values(S.stock).reduce((a,b)=>a+b,0)})</button></div>
+ </div>${notesHTML()}</div>
+ <div>${S.guide?`<div class="guide"><b>🎓 Tutor</b><br>${esc(tutor())}</div>`:""}<div class="card">${mon}</div>
+ <div class="card"><div class="acts" style="margin-top:0"><button class="btn sec" data-a="quote">🧾 ${X("Presupuesto","Quote")}${s.quote?" ✔ "+s.quote.total+" €":""}</button><button class="btn" data-a="call">📞 ${X("Avisar al cliente","Call the customer")}</button></div></div>
+ <div class="card"><b>${X("Bitácora","Log")}</b>${s.log.slice(-8).reverse().map(l=>`<div class="lg ${l.k}">${esc(L(l.t))}</div>`).join("")}</div></div></div>`;
+}
+function resultView(){
+ const r=G.res,c=G.c;
+ return `<div class="card res ${r.fixed?"ok":"ko"}"><h2>${r.fixed?"✅ "+X("Reparación entregada","Repair delivered"):"❌ "+X("El cliente se va sin pagar","The customer leaves without paying")}</h2>
+ <div class="stats"><div class="st"><b>${r.paid} €</b><span>${X("Cobrado","Charged")}</span></div><div class="st"><b>-${r.cost} €</b><span>${X("Piezas usadas (ya pagadas)","Parts used (already paid)")}</span></div>${r.dmg?`<div class="st"><b>-${r.dmg} €</b><span>${X("Daños","Damage")}</span></div>`:""}<div class="st"><b>${r.rep>=0?"+":""}${r.rep}</b><span>${X("Reputación","Reputation")}</span></div><div class="st"><b>${G.s.viol.length}</b><span>${X("Fallos de seguridad o técnica","Safety/technique slips")}</span></div></div>
+ ${r.I.length?`<div class="guide">${X("Pendiente: ","Pending: ")}${esc(r.I.join("; "))}</div>`:""}
+ <div class="guide"><b>${X("Lo que le pasaba","What was wrong")}</b><br>${esc(L(c.exp[0]))}</div>
+ <button class="btn" data-a="next">🚪 ${X("Siguiente cliente","Next customer")}</button> <button class="btn sec" data-a="home">${X("Cerrar la tienda","Close the shop")}</button></div>`;
+}
+function modalHTML(){
+ if(!modal)return"";
+ if(modal.k==="shop")return shopModal();
+ if(modal.k==="stock")return stockModal();
+ if(modal.k==="credits"){const ks=Object.keys(PH);return `<div class="modal"><div class="card"><h2>${X("Créditos de imágenes","Image credits")}</h2>${ks.length?ks.map(k=>`<div class="lg">${esc(PH[k].a)} · ${esc(PH[k].l)}<br><small class="mut">${esc(PH[k].src||"")}</small></div>`).join(""):X("Ilustraciones vectoriales propias.","Original vector illustrations.")}<div class="acts"><button class="btn" data-a="close">OK</button></div></div></div>`}
+ const s=G.s,sel=modal.sel,tot=LABOR+Object.keys(sel).filter(k=>sel[k]).reduce((a,k)=>a+CAT[k].p,0),lock=!!s.quote;
+ return `<div class="modal"><div class="card"><h2>🧾 ${X("Presupuesto para ","Quote for ")}${esc(G.c.who.n)}</h2>
+ <div class="qrow"><div class="ph"></div><span>${X("Diagnóstico y mano de obra","Diagnosis and labour")}</span><b>${LABOR} €</b></div>
+ ${Object.keys(CAT).map(k=>`<label class="qrow">${PH[CAT[k].ph]?`<img src="${PH[CAT[k].ph].f}" alt="">`:`<div class="ph"></div>`}<span>${esc(L(CAT[k].n))}</span><b>${CAT[k].p} €</b><input type="checkbox" data-a="qsel" data-p="${k}" ${sel[k]?"checked":""} ${lock?"disabled":""}></label>`).join("")}
+ <h2 style="text-align:right">Total: ${tot} €</h2>
+ ${modal.reply?`<div class="bub c" style="max-width:100%"><b>📞 ${esc(G.c.who.n)}</b>${esc(L(modal.reply.t))}</div>`:""}
+ <div class="acts">${lock?"":`<button class="btn" data-a="qsend">📞 ${X("Llamar y proponer","Call and propose")}</button>`}<button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div></div>`;
+}
+function shopModal(){
+ const c=modal.cart,sub=Object.keys(c).reduce((a,k)=>a+c[k]*PROD[k].p,0),n=Object.values(c).reduce((a,b)=>a+b,0),ship=n?SHIP[modal.ship].p:0,tot=sub+ship;
+ return `<div class="modal"><div class="card"><h2>🛒 TecnoPiezas Pro · ${X("tienda online para talleres","online trade store")}</h2><div class="mut" style="font-size:13px">${X("Caja de la tienda","Shop cash")}: <b>${S.money} €</b></div>
+ ${Object.keys(PROD).map(k=>{const P=PROD[k];return `<div class="qrow">${PH[P.ph]?`<img src="${PH[P.ph].f}" alt="">`:`<div class="ph"></div>`}<span><b>${esc(L(P.n))}</b><br><small class="mut">${esc(L(P.d))}</small></span><b>${P.p} €</b><button class="chip" data-a="cart" data-p="${k}" data-id="-1">−</button><b>${c[k]||0}</b><button class="chip" data-a="cart" data-p="${k}" data-id="1">+</button></div>`}).join("")}
+ <div style="margin-top:8px">${Object.keys(SHIP).map(k=>`<label class="qrow"><input type="radio" name="ship" data-a="ship" data-p="${k}" ${modal.ship===k?"checked":""}><span>${esc(L(SHIP[k].n))}${k==="normal"&&scr==="game"&&G&&G.ph==="bench"?`<br><small class="mut">${X("El cliente tendrá que esperar un día más.","The customer will have to wait one more day.")}</small>`:""}</span><b>${SHIP[k].p} €</b></label>`).join("")}</div>
+ <h2 style="text-align:right">Total: ${tot} €</h2>${modal.msg?`<div class="guide">${esc(L(modal.msg))}</div>`:""}
+ <div class="acts"><button class="btn" data-a="buy" ${!n||tot>S.money?"disabled":""}>💳 ${X("Pagar pedido","Pay order")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div>${tot>S.money?`<div class="mut" style="font-size:13px;margin-top:6px">${X("No hay dinero suficiente en caja.","Not enough cash.")}</div>`:""}</div></div>`;
+}
+function stockModal(){
+ const ks=Object.keys(S.stock).filter(k=>S.stock[k]>0),inBench=scr==="game"&&G&&G.ph==="bench";
+ return `<div class="modal"><div class="card"><h2>📦 ${X("Mi almacén","My stock")}</h2>${ks.length?ks.map(k=>`<div class="qrow">${PH[PROD[k].ph]?`<img src="${PH[PROD[k].ph].f}" alt="">`:`<div class="ph"></div>`}<span><b>${esc(L(PROD[k].n))}</b><br><small class="mut">${esc(L(PROD[k].d))}</small></span><b>×${S.stock[k]}${k==="paste"?" "+X("usos","uses"):""}</b>${inBench&&k!=="paste"?`<button class="btn sec sm" data-a="do" data-x="take" data-p="${k}">${X("A la mesa","To the mat")}</button>`:""}</div>`).join(""):`<div class="mut">${X("El almacén está vacío. Pide piezas por internet.","Your stock is empty. Order parts online.")}</div>`}
+ <div class="acts"><button class="btn sec" data-a="shop">🛒 ${X("Pedir por internet","Order online")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div></div>`;
+}
+function buy(){
+ const c=modal.cart,n=Object.values(c).reduce((a,b)=>a+b,0);if(!n)return;
+ const tot=Object.keys(c).reduce((a,k)=>a+c[k]*PROD[k].p,0)+SHIP[modal.ship].p;if(tot>S.money)return;
+ S.money-=tot;Object.keys(c).forEach(k=>{if(c[k])S.stock[k]=(S.stock[k]||0)+c[k]*(PROD[k].uses||1)});
+ const inCase=scr==="game"&&G&&G.ph==="bench";
+ if(inCase){if(modal.ship==="normal"){G.repAdj-=2;log("info","📦 Pedido estándar: llega mañana. El cliente tendrá que esperar un día más.","📦 Standard order: arrives tomorrow. The customer will wait one more day.")}else log("info","📦 Pedido urgente: el mensajero lo trae en una hora.","📦 Express order: the courier brings it within an hour.")}
+ modal={k:"stock"};save();
+}
+function render(){
+ document.documentElement.lang=S.lang;
+ const body=scr==="game"&&G?hud()+(G.ph==="bench"?benchView():G.ph==="result"?resultView()+shopView():shopView()):home();
+ $app.innerHTML=head()+body+modalHTML();
+ const d=document.getElementById("dlg");if(d)d.scrollTop=d.scrollHeight;
+}
+
+/* ============ eventos ============ */
+function act(a,el){
+ const p=el.dataset.p;
+ switch(a){
+ case"guide":S.guide=!S.guide;save();break;
+ case"lang":S.lang=S.lang==="es"?"en":"es";save();break;
+ case"play":case"next":modal=null;nextCase();return;
+ case"home":scr="home";modal=null;break;
+ case"credits":modal={k:"credits"};break;
+ case"close":modal=null;break;
+ case"reset":if(confirm(X("¿Borrar todo el progreso?","Reset all progress?"))){const l=S.lang;S=Object.assign({},S0,{lang:l,seen:[],stock:{}});save()}break;
+ case"ask":{const i=+el.dataset.i,qq=G.c.qs[i];G.asked.push(i);G.chat.push({w:"p",t:qq.q},{w:"c",t:qq.a});if(qq.n)G.notes.push(qq.n);break}
+ case"takein":G.chat.push({w:"c",t:G.c.bye});G.ph="bench";log("info","Te llevas el equipo al taller y lo enchufas en el banco de pruebas, cerrado tal como llegó.","You take the PC to the workshop and plug it into the test bench, closed as it arrived.");break;
+ case"view":G.s.view=p;break;
+ case"sel":G.s.sel=p;break;
+ case"do":if(G.ph==="bench")A(el.dataset.x,p,el.dataset.id);break;
+ case"quote":modal={k:"quote",sel:G.s.quote?Object.fromEntries(G.s.quote.items.map(k=>[k,true])):{},reply:null};break;
+ case"qsel":modal.sel[p]=el.checked;modal.reply=null;break;
+ case"qsend":quoteSend();break;
+ case"shop":modal={k:"shop",cart:{},ship:"urgent"};break;
+ case"stock":modal={k:"stock"};break;
+ case"cart":{const k=p;modal.cart[k]=Math.max(0,(modal.cart[k]||0)+(+el.dataset.id));break}
+ case"ship":modal.ship=p;break;
+ case"buy":buy();break;
+ case"call":callCustomer();break;
+ case"explain":explain(+el.dataset.i);break;
+ }
+ render();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||b.dataset.a==="qsel"||b.dataset.a==="ship")return;act(b.dataset.a,b)});
+document.addEventListener("change",e=>{const b=e.target.closest("[data-a=qsel],[data-a=ship]");if(b)act(b.dataset.a,b)});
+render();
+</script>
+</body>
+</html>

@@ -3,82 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMR Lab · Montaje y Mantenimiento</title>
-<meta name="claude:search" content="Simulador de tienda y taller de reparación de ordenadores para 1.º de SMR. Atiendes a clientes en el mostrador, escuchas su problema, abres el PC quitando tornillos y tapa, desconectas cables por su pestaña, diagnosticas averías, das presupuesto, reparas y entregas ganando dinero y reputación. Bilingüe español e inglés.">
+<title>SMR Tech · Tienda-taller de reparación</title>
+<meta name="claude:search" content="Videojuego 3D en primera persona para 1.º de SMR (Montaje y Mantenimiento de Equipos): llevas una tienda-taller de reparación de ordenadores. Atiendes clientes en el mostrador, llevas el PC a la mesa, lo abres (desenchufar, descargar, pulsera antiestática, tornillos, tapa), sueltas conectores por su pestaña, coges y encajas piezas con tus manos, pides recambios por internet, das presupuesto y entregas explicando la avería. Español e inglés.">
 <style>
-:root{--bg:#0b1220;--card:#121c2f;--card2:#17233a;--line:#25344f;--tx:#e6edf7;--mut:#8da0bd;--acc:#2dd4bf;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16294a,var(--bg));color:var(--tx);font:15.5px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-#app{max-width:1180px;margin:0 auto;padding:10px 12px 40px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 12px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px}.brand small{color:var(--mut);font-weight:500;font-size:12px;margin-left:6px}
-.hb{display:flex;gap:6px;flex-wrap:wrap}
-button{font:inherit;color:inherit;cursor:pointer}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
-.chip.on{border-color:var(--acc);color:var(--acc)}
-.btn{background:var(--acc);color:#042;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
-.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line);font-weight:600}
-.btn.sm{padding:7px 10px;font-size:13px}
-.btn:disabled,.chip:disabled{opacity:.4;cursor:default}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-h1{margin:4px 0 6px;font-size:25px}h2{margin:4px 0 8px;font-size:18px}
-.mut{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.subj{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
-.subj.lock{opacity:.45;cursor:default}.subj .em{font-size:30px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.st{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:96px}
-.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mut)}
-.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
-.scene{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1b1410}
-.scene svg{display:block;width:100%;height:auto}
-.dlg{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px}
-.bub{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px}
-.bub.c{background:#22314d;border-top-left-radius:4px;align-self:flex-start}
-.bub.p{background:#0f3d36;border-top-right-radius:4px;align-self:flex-end}
-.bub b{display:block;font-size:12px;color:var(--acc)}
-.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.notes{background:#fef9c3;color:#3b3200;border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 4px 12px #0006}
-.notes b{display:block;margin-bottom:4px}.notes ul{margin:0;padding-left:18px}
-.shopgrid{display:grid;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
-.work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
-@media(max-width:820px){.work,.shopgrid{grid-template-columns:1fr}}
-.pc{background:#0a0d12;border:1px solid var(--line);border-radius:14px;padding:6px}
-.pc svg{width:100%;display:block}
-.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.hs{cursor:pointer}.hs:hover>.hl,.hs.sel>.hl{stroke:#2dd4bf;stroke-width:3;fill:#2dd4bf1f}
-.hl{fill:transparent;stroke:transparent;pointer-events:all}
-.mon{background:#04070b;border:3px solid #1c2433;border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:110px;color:#6b7a90}
-.mon.lit{color:#a7f3d0}.mon .mt{color:var(--acc);font-weight:700;margin-bottom:4px}.mon .leds{margin-top:6px;color:#cbd5e1;font-family:system-ui}
-.tb,.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#0b0f14;display:block;margin-bottom:4px}
-small.cr{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}
-.lg{font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line)}.lg.ko{color:#fca5a5}.lg.ok{color:#86efac}
-.guide{background:#10303a;border:1px solid #1d5a66;border-left:4px solid var(--acc);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14.5px}
-.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
-.modal .card{max-width:560px;width:100%;max-height:92vh;overflow:auto}
-.qrow{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--line)}
-.qrow img,.qrow .ph{width:54px;height:40px;object-fit:cover;border-radius:6px;background:#0b0f14}
-.qrow span{flex:1}.qrow input{width:20px;height:20px}
-.res{border-width:2px}.res.ok{border-color:var(--ok)}.res.ko{border-color:var(--bad)}
-.linkb{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:12px;margin-top:8px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b0d10;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:#eef2f6;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none}
+#stats{position:absolute;left:16px;top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#0b0f14c0;border:1px solid #ffffff22;border-radius:6px;padding:6px 11px;font-weight:700;font-size:15px;text-shadow:0 1px 2px #000;backdrop-filter:blur(4px)}
+.pill.gold{color:#fcd34d}.pill.teal{color:#5eead4}
+#obj{position:absolute;right:16px;top:14px;max-width:min(380px,40vw);background:#0b0f14d0;border-left:4px solid #f59e0b;padding:10px 13px;border-radius:4px;font-size:14px;line-height:1.4}
+#obj b{display:block;color:#fbbf24;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+#cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0008}
+#cross.on{width:14px;height:14px;margin:-7px 0 0 -7px;background:transparent;border:2px solid #fbbf24}
+#prompt{position:absolute;left:calc(50% + 34px);top:calc(50% + 8px);max-width:min(420px,46vw);text-align:left}
+#prompt .nm{font-weight:800;font-size:17px;text-shadow:0 2px 4px #000}
+#prompt .ds{font-size:13px;color:#cbd5e1;text-shadow:0 1px 3px #000;margin:2px 0 6px}
+#prompt .ac{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+#prompt .ac div{background:#0b0f14c8;border:1px solid #ffffff1f;padding:4px 10px;border-radius:5px;font-size:14px}
+#prompt .ac div.s{border-color:#fbbf24;color:#fde68a;background:#1c1608d8}
+kbd{display:inline-block;min-width:20px;padding:0 5px;margin-right:6px;border-radius:4px;background:#e5e7eb;color:#111;font:700 12px/18px monospace;text-align:center;box-shadow:0 2px 0 #9ca3af}
+#toasts{position:absolute;left:16px;bottom:60px;display:flex;flex-direction:column;gap:5px;max-width:min(460px,60vw)}
+.toast{background:#0b0f14e0;border-left:4px solid #64748b;padding:7px 11px;border-radius:4px;font-size:14px;animation:tin .25s ease-out;transition:opacity .6s}
+.toast.ok{border-color:#22c55e}.toast.ko{border-color:#ef4444;background:#2a0c0ce8}.toast.big{font-size:16px;border-color:#fbbf24}
+@keyframes tin{from{transform:translateX(-30px);opacity:0}}
+#handl{position:absolute;right:16px;bottom:60px;background:#0b0f14c8;padding:7px 12px;border-radius:5px;font-size:14px}
+#keys{position:absolute;left:0;right:0;bottom:0;padding:9px 14px;background:linear-gradient(transparent,#000a);font-size:12.5px;color:#cbd5e1;text-align:center}
+#keys kbd{margin:0 3px 0 10px}
+#clickme{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:#000b;padding:12px 20px;border-radius:8px;font-weight:700;font-size:16px}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#ov>*{pointer-events:auto}
+.scrim{position:fixed;inset:0;background:radial-gradient(ellipse at center,#0008,#000c)}
+.panel{position:relative;background:linear-gradient(#151a21f4,#0e1217f6);border:1px solid #ffffff24;border-radius:10px;box-shadow:0 20px 60px #000c;padding:20px 22px;width:min(640px,94vw);max-height:90vh;overflow:auto}
+.panel h1{margin:0 0 4px;font-size:30px;letter-spacing:.02em}.panel h2{margin:0 0 10px;font-size:21px}
+.mut{color:#94a3b8}.sm{font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:6px;padding:11px 18px;font:700 15px inherit;font-family:inherit;cursor:pointer;background:#f59e0b;color:#1a1204;box-shadow:0 3px 0 #92400e;margin:4px 6px 4px 0;transition:transform .08s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #92400e}
+.btn.sec{background:#2a3340;color:#e2e8f0;box-shadow:0 3px 0 #11161d}.btn.sm2{padding:7px 12px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.wide{display:flex;width:100%;text-align:left;justify-content:flex-start}
+.logo{font-size:44px;font-weight:900;letter-spacing:.04em;line-height:1;background:linear-gradient(90deg,#fbbf24,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.logo small{display:block;font-size:14px;letter-spacing:.35em;color:#cbd5e1;-webkit-text-fill-color:#cbd5e1;margin-top:6px}
+.subj{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.sj{border:2px solid #ffffff22;border-radius:8px;padding:14px;background:#0b0f14;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.sj b{display:block;font-size:15px;margin:6px 0 2px}.sj .em{font-size:28px}
+.sj.on{border-color:#f59e0b;background:#1f1708}.sj.lock{opacity:.45;cursor:default}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.st{background:#0b0f14;border-radius:6px;padding:8px 12px;min-width:90px}.st b{display:block;font-size:19px}.st span{font-size:12px;color:#94a3b8}
+.ctl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;margin-top:8px}
+.dlg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(820px,96vw);background:linear-gradient(#10151cf2,#0b0f14f6);border:1px solid #ffffff24;border-radius:10px;padding:14px 16px;box-shadow:0 10px 40px #000c}
+.who{display:inline-block;background:#f59e0b;color:#1a1204;font-weight:800;padding:3px 10px;border-radius:4px;margin-bottom:8px}
+.chat{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.bub{max-width:88%;padding:8px 11px;border-radius:8px;font-size:15px;line-height:1.4}
+.bub.c{background:#1e2732;align-self:flex-start}.bub.p{background:#3b2a0b;align-self:flex-end;color:#fde68a}
+.bub b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.ch{display:flex;flex-direction:column;gap:5px}
+.ch button{text-align:left;background:#1a212b;color:#e2e8f0;border:1px solid #ffffff1c;border-radius:6px;padding:8px 11px;font:15px inherit;font-family:inherit;cursor:pointer}
+.ch button:hover{border-color:#fbbf24;background:#231b0b}
+.ch button.go{background:#f59e0b;color:#1a1204;font-weight:700}
+.notes{background:#f8f1dc;color:#2b2416;border-radius:4px;padding:12px 14px;font-family:"Segoe Print","Comic Sans MS",cursive;font-size:14.5px;box-shadow:0 4px 0 #b9a77a}
+.notes ul{margin:4px 0 0;padding-left:18px}
+.qrow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #ffffff12;font-size:14.5px}.qrow span{flex:1}
+.qrow input{width:20px;height:20px;accent-color:#f59e0b}
+.chip{border:1px solid #ffffff30;background:#1a212b;color:#e2e8f0;border-radius:5px;padding:4px 10px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+.web{width:min(860px,96vw);padding:0;overflow:hidden}
+.web .bar{background:#d9dde3;color:#333;padding:7px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.web .bar i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ef4444}.web .bar i+i{background:#f59e0b}.web .bar i+i+i{background:#22c55e}
+.web .url{flex:1;background:#fff;border-radius:4px;padding:3px 9px;color:#555}
+.web .in{background:#f4f6f8;color:#1f2937;padding:14px 18px;max-height:76vh;overflow:auto}
+.web .in .qrow{border-color:#00000012}.web .mut{color:#6b7280}
+.web .chip{background:#fff;color:#111;border-color:#ccc}
+.web .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.web .hd b{font-size:20px;color:#0f766e}
+.ph{width:38px;height:30px;border-radius:4px;flex:none}
+.lg{font-size:13px;padding:3px 0;border-bottom:1px solid #00000010}.lg.ok{color:#15803d}.lg.ko{color:#b91c1c}
+.res h1{font-size:28px}.res.ok h1{color:#4ade80}.res.ko h1{color:#f87171}
+.tip{background:#0b0f14;border-left:4px solid #5eead4;padding:9px 12px;border-radius:4px;margin:8px 0;font-size:14px;line-height:1.45}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0d10;font-size:18px;color:#94a3b8;z-index:9}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<script src="img/photos.js"></script>
-<script>
-"use strict";
-/* ============ estado global ============ */
+<canvas id="cv"></canvas>
+<div id="hud" class="hide"><div id="stats"></div><div id="obj"></div><div id="cross"></div><div id="prompt"></div><div id="toasts"></div><div id="handl" class="hide"></div><div id="clickme" class="hide"></div><div id="keys"></div></div>
+<div id="ov"></div>
+<div id="load">Cargando el taller… / Loading the workshop…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 const KEY="smr_shop_v3";
 const S0={lang:"es",guide:true,money:150,rep:20,fixed:0,failed:0,seen:[],stock:{},v:4};
 let S=Object.assign({},S0);
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 if(!S.stock)S.stock={};if(S.v!==4){S.money+=150;S.v=4}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let scr="home",G=null,modal=null;
-const $app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const X=(a,b)=>S.lang==="es"?a:b;
 const L=o=>Array.isArray(o)?o[S.lang==="es"?0:1]:o;
@@ -248,7 +265,7 @@ function A(x,p,id){
  case"drain":if(s.plugged)return blk("Primero desenchufa el cable de corriente.","Unplug the power cord first.");s.drained=true;log("ok","Mantienes pulsado el botón de encendido unos segundos: condensadores descargados.","You hold the power button a few seconds: capacitors drained.");break;
  case"strap":s.strap=!s.strap;log("info",s.strap?"Te pones la pulsera antiestática y la pinzas al chasis.":"Te quitas la pulsera.",s.strap?"You put on the anti-static strap and clip it to the chassis.":"You take off the strap.");break;
  case"ts":{const i=+id;if(!s.ts[i]&&!s.panel)return blk("Coloca primero la tapa.","Fit the side panel first.");s.ts[i]=!s.ts[i];log("info",s.ts[i]?"Aprietas el tornillo de la tapa.":"Desenroscas el tornillo de la tapa.",s.ts[i]?"You tighten the panel screw.":"You undo the panel screw.");break}
- case"panel":if(s.panel){if(s.ts[0]||s.ts[1])return blk("La tapa no se mueve: quedan tornillos traseros puestos (vista trasera).","The panel won't move: rear screws still in (rear view).");phys(false);s.panel=false;s.view="int";s.sel=null;log("info","Deslizas la tapa lateral hacia atrás y la retiras.","You slide the side panel back and lift it off.")}else{s.panel=true;log("info","Colocas la tapa lateral y la deslizas hasta que encaja.","You fit the side panel and slide it home.")}break;
+ case"panel":if(s.panel){if(s.ts[0]||s.ts[1])return blk("La tapa no se mueve: quedan tornillos traseros puestos.","The panel won't move: rear screws still in.");phys(false);s.panel=false;s.view="int";s.sel=null;log("info","Deslizas la tapa lateral hacia atrás y la retiras.","You slide the side panel back and lift it off.")}else{s.panel=true;log("info","Colocas la tapa lateral y la deslizas hasta que encaja.","You fit the side panel and slide it home.")}break;
  case"video":if(p==="gpu"&&!s.slot.gpu)return blk("No hay tarjeta gráfica instalada.","No graphics card installed.");s.video=p;log("ok",`Conectas el HDMI del monitor a la ${p==="gpu"?"tarjeta gráfica":"placa base"}.`,`You plug the monitor HDMI into the ${p==="gpu"?"graphics card":"motherboard"}.`);break;
  case"gpuScrew":if(!s.slot.gpu)return blk("No hay gráfica.","No graphics card.");phys(false);s.gpuScrew=!s.gpuScrew;log("info",s.gpuScrew?"Atornillas el soporte de la gráfica al chasis.":"Quitas el tornillo del soporte de la gráfica.",s.gpuScrew?"You screw the card bracket to the chassis.":"You remove the card bracket screw.");break;
  case"psuScrews":if(!s.slot.psu&&!s.psuScrews)return blk("No hay fuente que atornillar.","No PSU to screw in.");phys(false);s.psuScrews=!s.psuScrews;log("info",s.psuScrews?"Pones los 4 tornillos traseros de la fuente.":"Quitas los 4 tornillos traseros de la fuente.",s.psuScrews?"You fit the PSU's 4 rear screws.":"You remove the PSU's 4 rear screws.");break;
@@ -271,14 +288,14 @@ function A(x,p,id){
  case"ramIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.ddr!==4)return blk("No entra: la muesca de un módulo DDR5 está en otra posición que la de una ranura DDR4. Pieza incompatible.","It won't fit: a DDR5 module's notch sits in a different place from a DDR4 slot. Incompatible part.");if(it.isNew&&!qk(s,"ram"))return blk("El cliente no ha aprobado un cambio de RAM en el presupuesto.","The customer hasn't approved a RAM replacement in the quote.");phys(true);if(s.clip[p]!=="open")return blk("Abre primero los clips de la ranura.","Open the slot clips first.");s.slot[p]=s.bench.splice(i,1)[0];s.clip[p]="closed";log("ok","Alineas la muesca y presionas por ambos extremos: ¡clic! Los clips se cierran solos.","You align the notch and press both ends: click! The clips close.");break}
  /* --- gráfica --- */
  case"gpuLatch":phys(true);s.gpuLatch=s.gpuLatch==="open"?"closed":"open";log("info",s.gpuLatch==="open"?"Presionas la pestaña de retención de la ranura PCIe.":"Sueltas la pestaña de la ranura.",s.gpuLatch==="open"?"You press the PCIe slot retention latch.":"You release the slot latch.");break;
- case"gpuOut":phys(true);if(s.gpuScrew)return blk("No sale: sigue atornillada al chasis (vista trasera).","It won't come out: still screwed to the chassis (rear view).");if(s.slot.gpu.needsPower&&s.conn.pcie!=="off")return blk("Desconecta antes su cable de alimentación PCIe.","Disconnect its PCIe power cable first.");if(s.gpuLatch!=="open")return blk("No sale: presiona la pestaña de retención de la ranura.","It won't come out: press the slot retention latch.");s.bench.push(s.slot.gpu);s.slot.gpu=null;s.conn.pcie="none";s.gpuLatch="closed";log("info","Extraes la gráfica sujetándola por los bordes.","You remove the card holding it by its edges.");break;
+ case"gpuOut":phys(true);if(s.gpuScrew)return blk("No sale: sigue atornillada al chasis.","It won't come out: still screwed to the chassis.");if(s.slot.gpu.needsPower&&s.conn.pcie!=="off")return blk("Desconecta antes su cable de alimentación PCIe.","Disconnect its PCIe power cable first.");if(s.gpuLatch!=="open")return blk("No sale: presiona la pestaña de retención de la ranura.","It won't come out: press the slot retention latch.");s.bench.push(s.slot.gpu);s.slot.gpu=null;s.conn.pcie="none";s.gpuLatch="closed";log("info","Extraes la gráfica sujetándola por los bordes.","You remove the card holding it by its edges.");break;
  case"gpuIn":{phys(true);const i=s.bench.findIndex(b=>b.id===id);s.slot.gpu=s.bench.splice(i,1)[0];s.conn.pcie=s.slot.gpu.needsPower?"off":"none";s.gpuScrew=false;log("ok","Insertas la gráfica en la PCIe x16 hasta que la pestaña hace clic. Falta atornillarla y alimentarla.","You seat the card in the PCIe x16 until the latch clicks. Still to screw in and power.");break}
  /* --- SSD --- */
  case"ssdScrews":phys(true);s.ssdScrews=!s.ssdScrews;log("info",s.ssdScrews?"Atornillas el SSD a la bahía.":"Desatornillas el SSD de la bahía.",s.ssdScrews?"You screw the SSD into the bay.":"You unscrew the SSD from the bay.");break;
  case"ssdOut":phys(true);if(s.conn.sataD!=="off"||s.conn.sataP!=="off")return blk("Desconecta antes los cables SATA de datos y alimentación.","Disconnect the SATA data and power cables first.");if(s.ssdScrews)return blk("Está atornillado a la bahía.","It's screwed into the bay.");s.bench.push(s.slot.ssd);s.slot.ssd=null;log("info","Retiras el SSD.","You remove the SSD.");break;
  case"ssdIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.form==="m2")return blk("Es un SSD M.2 NVMe: va en la ranura M.2 de la placa, no en la bahía SATA de 2,5\". Esta placa no tiene M.2 libre: pieza equivocada.","It's an M.2 NVMe SSD: it goes in an M.2 slot, not the 2.5\" SATA bay. This board has no free M.2: wrong part.");if(it.isNew&&!qk(s,"ssd"))return blk("El cliente no ha aprobado un cambio de disco.","The customer hasn't approved a drive replacement.");phys(true);s.slot.ssd=s.bench.splice(i,1)[0];s.ssdScrews=false;log("ok","Colocas el SSD en la bahía.","You place the SSD in the bay.");break}
  /* --- fuente --- */
- case"psuOut":{phys(true);const on=["c24","eps","pcie","sataP"].filter(k=>s.conn[k]==="on"||s.conn[k]==="loose");if(on.length)return blk("Aún hay cables de la fuente conectados: "+on.map(k=>L(CONN[k].n)).join(", ")+".","PSU cables still connected: "+on.map(k=>L(CONN[k].n)).join(", ")+".");if(s.psuScrews)return blk("Quita antes los 4 tornillos traseros de la fuente (vista trasera).","Remove the PSU's 4 rear screws first (rear view).");s.bench.push(s.slot.psu);s.slot.psu=null;log("info","Sacas la fuente con todos sus cables.","You take out the PSU with all its cables.");break}
+ case"psuOut":{phys(true);const on=["c24","eps","pcie","sataP"].filter(k=>s.conn[k]==="on"||s.conn[k]==="loose");if(on.length)return blk("Aún hay cables de la fuente conectados: "+on.map(k=>L(CONN[k].n)).join(", ")+".","PSU cables still connected: "+on.map(k=>L(CONN[k].n)).join(", ")+".");if(s.psuScrews)return blk("Quita antes los 4 tornillos traseros de la fuente.","Remove the PSU's 4 rear screws first.");s.bench.push(s.slot.psu);s.slot.psu=null;log("info","Sacas la fuente con todos sus cables.","You take out the PSU with all its cables.");break}
  case"psuIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.isNew&&!qk(s,"psu"))return blk("El cliente no ha aprobado un cambio de fuente.","The customer hasn't approved a PSU replacement.");phys(true);s.slot.psu=s.bench.splice(i,1)[0];s.psuScrews=false;["c24","eps","sataP"].forEach(k=>s.conn[k]="off");if(s.slot.gpu&&s.slot.gpu.needsPower)s.conn.pcie="off";log("ok","Colocas la fuente con el ventilador hacia abajo. Falta atornillarla y conectar sus cables.","You fit the PSU fan-down. Still to screw in and connect its cables.");break}
  case"psuOpen":viol("psuopen",15,"¡Has intentado abrir la fuente! Sus condensadores guardan carga peligrosa aun desenchufada. Una fuente nunca se abre: se sustituye.","You tried to open the PSU! Its capacitors hold dangerous charge even unplugged. A PSU is never opened: it is replaced.");break;
  /* --- disipador --- */
@@ -321,14 +338,6 @@ function quoteSend(){
  if(r.ok){s.quote={items,total:tot};log("ok",`Presupuesto aceptado: ${tot} €.`,`Quote accepted: €${tot}.`)}
  else log("ko",`Presupuesto rechazado (${tot} €).`,`Quote rejected (€${tot}).`);
 }
-function callCustomer(){
- const s=G.s;
- if(!s.quote)return blk("Antes de entregar, el cliente debe aceptar un presupuesto (aunque sea solo mano de obra).","Before handover, the customer must accept a quote (even labour only).");
- if(!s.panel||!s.ts[0]||!s.ts[1])return blk("Cierra el equipo: tapa puesta y sus dos tornillos traseros.","Close the PC: panel on and both rear screws in.");
- if(!s.slot.psu||!s.slot.ssd||(s.hadGpu&&!s.slot.gpu)||!s.cooler.mounted)return blk("Faltan piezas por montar en el equipo.","Some parts still need to be refitted.");
- s.plugged=true;G.ph="deliver";G.exp=shuf([0,1,2]);
- G.chat.push({w:"c",t:["¡Hola otra vez! Me ha llamado, ¿ya está? ¿Qué le pasaba?","Hello again! You called — is it ready? What was wrong with it?"]});return true;
-}
 function explain(i){
  const s=G.s,c=G.c,I=issues(s),okExp=i===0,fixed=!I.length;
  G.chat.push({w:"p",t:c.exp[i]});
@@ -346,119 +355,6 @@ function explain(i){
 
 /* ============ selección de caso ============ */
 const tier=()=>S.rep<35?1:S.rep<65?2:3;
-function nextCase(){
- let pool=CASES.filter(c=>c.d<=tier()&&!S.seen.includes(c.id));
- if(!pool.length)pool=CASES.filter(c=>c.d<=tier());
- const c=pool[Math.random()*pool.length|0];
- G={c,s:newPC(c),ph:"shop",chat:[],asked:[],notes:[],repAdj:0,screen:null,res:null,exp:null};
- c.intro.forEach(t=>G.chat.push({w:"c",t}));
- scr="game";render();
-}
-
-/* ============ dibujo: tienda ============ */
-function person(w,x,y,sc){
- return `<g transform="translate(${x} ${y}) scale(${sc})">
- <path d="M-75 215 Q-75 122 0 116 Q75 122 75 215Z" fill="${w.shirt}"/><path d="M-22 119 L0 152 L22 119" fill="#0003"/>
- <rect x="-14" y="86" width="28" height="32" fill="${w.skin}"/><rect x="-14" y="100" width="28" height="8" fill="#0001"/>
- <ellipse cx="0" cy="55" rx="38" ry="46" fill="${w.skin}"/>
- <ellipse cx="-38" cy="60" rx="6" ry="10" fill="${w.skin}"/><ellipse cx="38" cy="60" rx="6" ry="10" fill="${w.skin}"/>
- <path d="M-40 52 Q-44 4 0 3 Q44 4 40 52 Q37 24 0 21 Q-37 24 -40 52Z" fill="${w.hair}"/>
- <path d="M-22 44 q8 -5 15 0M7 44 q8 -5 15 0" stroke="${w.hair}" stroke-width="3" fill="none"/>
- <ellipse cx="-14" cy="57" rx="4.5" ry="5" fill="#fff"/><ellipse cx="14" cy="57" rx="4.5" ry="5" fill="#fff"/><circle cx="-13" cy="58" r="2.6" fill="#1f2937"/><circle cx="15" cy="58" r="2.6" fill="#1f2937"/>
- <path d="M0 60 q-4 10 0 12" stroke="#0003" stroke-width="2" fill="none"/>
- <path d="M-12 80 Q0 87 12 80" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
-}
-function towerS(x,y,sc){return `<g transform="translate(${x} ${y}) scale(${sc})" filter="url(#sh2)"><rect x="0" y="0" width="90" height="190" rx="6" fill="url(#mt)" stroke="#111"/><rect x="8" y="10" width="74" height="40" rx="3" fill="#1f2937"/><circle cx="45" cy="70" r="8" fill="#111" stroke="#2dd4bf" stroke-width="2"/><g fill="#0b0f14">${[...Array(9)].map((_,i)=>`<rect x="14" y="${95+i*9}" width="62" height="4" rx="2"/>`).join("")}</g></g>`}
-function shopSVG(){
- const w=G.c.who;
- return `<svg viewBox="0 0 800 380"><defs>
- <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a63"/><stop offset="1" stop-color="#26324a"/></linearGradient>
- <linearGradient id="ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a27a"/><stop offset=".08" stop-color="#8a6243"/><stop offset="1" stop-color="#5b3d29"/></linearGradient>
- <linearGradient id="mt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a414c"/><stop offset=".5" stop-color="#555e6b"/><stop offset="1" stop-color="#2b3038"/></linearGradient>
- <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
- <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff7d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient>
- <filter id="sh2"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-opacity=".5"/></filter></defs>
- <rect width="800" height="380" fill="url(#wall)"/><rect width="800" height="380" fill="url(#lamp)"/>
- <rect x="0" y="300" width="800" height="80" fill="#2a2420"/>
- <rect x="600" y="40" width="160" height="250" fill="#1e293b" stroke="#475569" stroke-width="6"/><rect x="612" y="52" width="136" height="150" fill="url(#win)" opacity=".85"/><circle cx="735" cy="180" r="5" fill="#cbd5e1"/>
- <rect x="640" y="212" width="80" height="24" rx="4" fill="#16a34a"/><text x="680" y="229" font-size="13" fill="#fff" text-anchor="middle" font-family="system-ui" font-weight="700">${X("ABIERTO","OPEN")}</text>
- <rect x="30" y="20" width="270" height="44" rx="6" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/><text x="165" y="48" font-size="19" fill="#2dd4bf" text-anchor="middle" font-family="system-ui" font-weight="800">SMR TECH · ${X("Reparaciones","Repairs")}</text>
- ${[0,1].map(r=>`<rect x="30" y="${120+r*78}" width="250" height="8" fill="#6b4f3a"/>`+["RAM","SSD","PSU","GPU","CPU"].map((t,i)=>`<g transform="translate(${38+i*49} ${78+r*78})"><rect width="42" height="42" rx="3" fill="${["#1d4ed8","#0f766e","#7c2d12","#4c1d95","#334155"][(i+r)%5]}"/><rect x="4" y="4" width="34" height="10" fill="#fff2"/><text x="21" y="31" font-size="10.5" fill="#fff" text-anchor="middle" font-family="system-ui" font-weight="700">${r?["HDMI","SATA","FAN","PASTA","USB"][i]:t}</text></g>`).join("")).join("")}
- <rect x="330" y="30" width="230" height="130" rx="6" fill="#0b1220" stroke="#64748b" stroke-width="4"/><text x="445" y="66" font-size="14" fill="#e2e8f0" text-anchor="middle" font-family="system-ui" font-weight="700">${X("Reparación de ordenadores","Computer repair")}</text><text x="445" y="96" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="system-ui">${X("Mano de obra: ","Labour: ")+LABOR} €</text><text x="445" y="120" font-size="12" fill="#94a3b8" text-anchor="middle" font-family="system-ui">${X("Siempre con presupuesto previo","Always quoted beforehand")}</text>
- ${G.ph==="bench"?"":person(w,300,148,0.98)}
- <rect x="0" y="262" width="800" height="118" fill="url(#ctr)"/><rect x="0" y="257" width="800" height="10" fill="#e7d3bd"/>
- ${G.ph==="shop"||G.ph==="deliver"||G.ph==="result"?towerS(470,102,0.82):""}
- <g transform="translate(610 172)"><rect width="120" height="80" rx="4" fill="#111827" stroke="#334155" stroke-width="3"/><rect x="6" y="6" width="108" height="62" fill="#0e7490" opacity=".45"/><rect x="52" y="80" width="16" height="10" fill="#334155"/></g>
- <g transform="translate(90 202)" filter="url(#sh2)"><rect width="110" height="58" rx="6" fill="#374151"/><rect x="10" y="8" width="62" height="22" fill="#86efac"/><text x="41" y="24" font-size="12" text-anchor="middle" font-family="monospace" fill="#064e3b">${S.money} €</text></g>
- </svg>`;
-}
-
-/* ============ dibujo: PC ============ */
-const defs=`<defs>
- <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c1cb"/><stop offset=".5" stop-color="#8a939e"/><stop offset="1" stop-color="#6b7480"/></linearGradient>
- <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e343d"/><stop offset="1" stop-color="#16191e"/></linearGradient>
- <linearGradient id="caseIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20252d"/><stop offset="1" stop-color="#14171c"/></linearGradient>
- <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a2f"/><stop offset="1" stop-color="#132a22"/></linearGradient>
- <pattern id="trace" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7h6l2-2h6M7 0v4" stroke="#2f6f52" stroke-width=".7" fill="none" opacity=".7"/></pattern>
- <pattern id="fins" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#c7ced6"/><rect x="3" width="2" height="10" fill="#6b7480"/></pattern>
- <pattern id="grill" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#05070a"/></pattern>
- <pattern id="dustp" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.6" fill="#a8a29e"/><circle cx="7" cy="7" r="1.1" fill="#d6d3d1"/><circle cx="6" cy="2" r=".9" fill="#78716c"/></pattern>
- <filter id="sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity=".55"/></filter></defs>`;
-function fanSVG(cx,cy,r,dust){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d1014" stroke="#3a414c" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<path transform="rotate(${a} ${cx} ${cy})" d="M${cx} ${cy} q${r*.25} ${-r*.9} ${r*.75} ${-r*.55} q${-r*.25} ${r*.35} ${-r*.75} ${r*.55}z" fill="#2c323b"/>`).join("")}<circle cx="${cx}" cy="${cy}" r="${r*.28}" fill="#3a414c"/>${dust?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#dustp)" opacity="${Math.min(.9,.3*dust)}"/>`:""}`}
-const screw=(x,y,on)=>on?`<circle cx="${x}" cy="${y}" r="5" fill="url(#metal)" stroke="#333"/><path d="M${x-3} ${y}h6M${x} ${y-3}v6" stroke="#333" stroke-width="1.2"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="#05070a" stroke="#444"/>`;
-const hs=(k,inner,box)=>`<g class="hs ${G.s.sel===k?"sel":""}" data-a="sel" data-p="${k}">${inner}<rect class="hl" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" rx="4"/></g>`;
-const cable=(d,col,w,state)=>`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" ${state==="off"?'stroke-dasharray="8 5" opacity=".5"':""}/>`;
-function connSVG(k,x,y,w,h,col){const st=G.s.conn[k];if(st==="none")return"";const dy=st==="loose"?-4:0,c=st==="off"?"#64748b":col;return hs(k,`<rect x="${x}" y="${y+dy}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="#0008"/>${st==="loose"?`<rect x="${x-2}" y="${y+h-1}" width="${w+4}" height="3" fill="#f59e0b" opacity=".8"/>`:""}`,[x-5,y-7,w+10,h+14])}
-function interior(){
- const s=G.s,c=s.cooler,g=s.slot.gpu,P=s.slot.psu;
- let o=`<svg viewBox="0 0 600 520">${defs}<rect x="4" y="4" width="592" height="512" rx="12" fill="url(#metal)"/><rect x="16" y="16" width="568" height="488" rx="8" fill="url(#caseIn)"/>
- ${fanSVG(45,120,24,c.dust)}
- <rect x="80" y="28" width="320" height="360" rx="4" fill="url(#pcb)" filter="url(#sh)"/><rect x="80" y="28" width="320" height="360" rx="4" fill="url(#trace)"/>
- ${[[88,36],[392,36],[88,380],[392,380],[240,36],[240,380]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#c9ced6"/>`).join("")}
- <rect x="84" y="44" width="34" height="110" rx="3" fill="url(#dark)"/><rect x="128" y="40" width="116" height="22" rx="3" fill="url(#dark)"/>
- <rect x="300" y="300" width="64" height="44" rx="4" fill="url(#dark)"/><text x="332" y="326" font-size="8" fill="#94a3b8" text-anchor="middle">CHIPSET</text>
- <rect x="96" y="318" width="244" height="10" rx="2" fill="#0b0d10" stroke="#555"/><rect x="96" y="350" width="70" height="8" rx="2" fill="#0b0d10" stroke="#555"/>
- <circle cx="200" cy="358" r="9" fill="url(#metal)"/><text x="200" y="374" font-size="6" fill="#9ca3af" text-anchor="middle">CR2032</text>`;
- ["r1","r2","r3","r4"].forEach((k,i)=>{const x=300+i*17,it=s.slot[k],cl=s.clip[k]==="open";
-  o+=hs(k,`<rect x="${x}" y="66" width="12" height="196" rx="2" fill="${i%2?"#0b0d10":"#334155"}"/><rect x="${x-1}" y="${cl?56:62}" width="14" height="6" fill="#e2e8f0"/><rect x="${x-1}" y="${cl?268:262}" width="14" height="6" fill="#e2e8f0"/>`+(it?`<rect x="${x-1}" y="70" width="14" height="188" rx="2" fill="url(#dark)" stroke="#000"/><rect x="${x+1}" y="110" width="10" height="70" fill="${it.isNew?"#0ea5e9":k==="r4"?"#ca8a04":"#b91c1c"}"/><text transform="translate(${x+9} 172) rotate(-90)" font-size="7" fill="#fff">DDR4 8GB</text>`:""),[x-4,52,20,224])});
- o+=hs("cooler",c.mounted?`<rect x="138" y="76" width="140" height="140" rx="6" fill="url(#fins)" stroke="#5b6470" filter="url(#sh)"/>${fanSVG(208,146,58,c.dust)}${c.dust?`<rect x="138" y="76" width="140" height="140" rx="6" fill="url(#dustp)" opacity="${.3*c.dust}"/>`:""}${screw(146,84,c.tight)}${screw(270,84,c.tight)}${screw(146,208,c.tight)}${screw(270,208,c.tight)}`:`<rect x="168" y="106" width="80" height="80" rx="4" fill="#c9ced6" stroke="#555"/><rect x="178" y="116" width="60" height="60" rx="3" fill="url(#metal)"/>${c.paste==="dry"||c.paste==="ok"?`<rect x="184" y="122" width="48" height="48" rx="6" fill="#8b8172"/><path d="M188 130l12 6l-8 9l14 4l-6 12M214 126l-4 14l10 6" stroke="#5b5145" fill="none"/>`:c.paste==="fresh"?`<circle cx="208" cy="146" r="9" fill="#9ca3af"/>`:""}<text x="208" y="200" font-size="9" fill="#cbd5e1" text-anchor="middle">CPU</text>`,[134,72,148,148]);
- if(!c.mounted)o+=`<g transform="translate(470 404)"><rect width="90" height="70" rx="5" fill="url(#fins)" stroke="#5b6470"/>${fanSVG(45,35,28,c.dust)}<text x="45" y="84" font-size="9" fill="#cbd5e1" text-anchor="middle">${X("disipador en la mesa","heatsink on the mat")}</text></g>`;
- o+=hs("gpu",g?`<rect x="88" y="296" width="330" height="62" rx="6" fill="url(#dark)" stroke="#475569" filter="url(#sh)"/>${fanSVG(168,327,24,0)}${fanSVG(268,327,24,0)}<rect x="300" y="300" width="110" height="8" rx="2" fill="#7c3aed" opacity=".7"/><rect x="80" y="292" width="10" height="72" fill="url(#metal)"/><rect x="${s.gpuLatch==="open"?336:342}" y="316" width="8" height="14" fill="#e2e8f0"/>`:`<rect x="342" y="316" width="8" height="14" fill="#e2e8f0"/>`,[78,290,344,76]);
- o+=`<rect x="440" y="250" width="132" height="130" rx="6" fill="#1a1e24" stroke="#3a414c"/>`;
- o+=hs("ssd",s.slot.ssd?`<rect x="452" y="290" width="110" height="68" rx="5" fill="url(#metal)" stroke="#555" filter="url(#sh)"/><rect x="470" y="305" width="74" height="22" rx="3" fill="#1e3a8a"/><text x="507" y="320" font-size="10" fill="#fff" text-anchor="middle">SSD 500GB</text>${screw(458,296,s.ssdScrews)}${screw(556,352,s.ssdScrews)}`:"",[448,286,118,76]);
- o+=hs("psu",`<rect x="16" y="404" width="568" height="100" rx="6" fill="url(#dark)"/>`+(P?`<rect x="24" y="412" width="280" height="84" rx="5" fill="#2b3038" stroke="#475569"/><rect x="24" y="412" width="280" height="84" rx="5" fill="url(#grill)" opacity=".5"/><rect x="196" y="426" width="100" height="48" rx="4" fill="#e5e7eb"/><text x="246" y="445" font-size="11" text-anchor="middle" fill="#111" font-weight="700">ATX PSU</text><text x="246" y="464" font-size="13" text-anchor="middle" fill="#b91c1c" font-weight="800">${P.watts} W</text>`:`<text x="160" y="460" font-size="12" fill="#64748b" text-anchor="middle">${X("hueco de la fuente vacío","empty PSU bay")}</text>`),[20,408,290,92]);
- if(P){o+=cable("M120 410 C110 300 60 40 108 32",s.conn.eps==="off"?"#475569":"#111",7,s.conn.eps);
-  o+=cable("M290 410 C330 390 440 300 430 210 L404 180",s.conn.c24==="off"?"#475569":"#111",14,s.conn.c24);
-  if(s.slot.ssd)o+=cable("M300 412 C400 410 420 360 450 340",s.conn.sataP==="off"?"#475569":"#facc15",5,s.conn.sataP);
-  if(g&&g.needsPower)o+=cable("M262 410 C300 380 380 300 404 294",s.conn.pcie==="off"?"#475569":"#111",8,s.conn.pcie)}
- if(s.slot.ssd)o+=cable("M384 368 C420 370 430 320 452 312",s.conn.sataD==="off"?"#7f1d1d":"#dc2626",4,s.conn.sataD);
- if(c.mounted)o+=cable("M262 90 C275 60 285 58 292 60","#111",3,s.conn.fan);
- o+=connSVG("eps",92,26,34,12,"#e5e7eb")+connSVG("c24",384,140,16,70,"#e5e7eb")+connSVG("sataD",370,362,16,10,"#e5e7eb")+connSVG("fan",286,56,16,8,"#e5e7eb");
- if(s.slot.ssd)o+=connSVG("sataP",444,330,10,18,"#111");
- if(g&&g.needsPower)o+=connSVG("pcie",392,286,26,12,"#e5e7eb");
- if(s.panel)o+=hs("panel",`<rect x="4" y="4" width="592" height="512" rx="12" fill="url(#metal)"/><rect x="4" y="4" width="592" height="512" rx="12" fill="none" stroke="#0004" stroke-width="6"/><g fill="#0b0f14" opacity=".7">${[...Array(10)].map((_,i)=>`<rect x="420" y="${60+i*16}" width="140" height="6" rx="3"/>`).join("")}</g><text x="300" y="270" font-size="18" text-anchor="middle" fill="#334155" font-weight="700">${X("Tapa lateral (cerrada)","Side panel (closed)")}</text>`,[4,4,592,512]);
- return o+"</svg>";
-}
-function backview(){
- const s=G.s,g=s.slot.gpu,P=s.slot.psu;
- let o=`<svg viewBox="0 0 600 520">${defs}<rect x="140" y="8" width="320" height="504" rx="10" fill="url(#metal)" stroke="#333"/>
- <rect x="164" y="30" width="96" height="150" rx="3" fill="#111827" stroke="#475569"/>
- ${[0,1,2,3].map(i=>`<rect x="176" y="${44+i*14}" width="22" height="9" rx="1" fill="#1d4ed8"/>`).join("")}<rect x="212" y="44" width="34" height="22" rx="3" fill="#cbd5e1"/><text x="229" y="58" font-size="8" text-anchor="middle">LAN</text>
- <rect x="176" y="110" width="30" height="12" rx="2" fill="#0b0f14" stroke="#cbd5e1"/><text x="191" y="134" font-size="8" fill="#cbd5e1" text-anchor="middle">HDMI</text>
- ${[0,1,2].map(i=>`<circle cx="${222+i*12}" cy="160" r="4" fill="${["#22c55e","#3b82f6","#ec4899"][i]}"/>`).join("")}
- <rect x="290" y="30" width="140" height="140" rx="6" fill="#111827"/><rect x="290" y="30" width="140" height="140" rx="6" fill="url(#grill)"/>
- ${[0,1,2,3].map(i=>`<rect x="168" y="${210+i*28}" width="200" height="20" rx="2" fill="url(#metal)" stroke="#555"/>`).join("")}`;
- o+=hs("gpuScrew",g?`<rect x="168" y="210" width="200" height="48" rx="2" fill="#2b3038" stroke="#555"/><rect x="190" y="222" width="30" height="12" rx="2" fill="#0b0f14" stroke="#cbd5e1"/><text x="205" y="248" font-size="8" fill="#cbd5e1" text-anchor="middle">HDMI</text><rect x="236" y="222" width="24" height="12" rx="2" fill="#0b0f14" stroke="#cbd5e1"/><text x="248" y="248" font-size="8" fill="#cbd5e1" text-anchor="middle">DP</text>${screw(380,218,s.gpuScrew)}`:"",[164,206,230,56]);
- o+=hs("psuScrews",`<rect x="164" y="400" width="272" height="100" rx="4" fill="${P?"#2b3038":"#05070a"}" stroke="#475569"/>`+(P?`<circle cx="240" cy="450" r="38" fill="#0b0f14"/><circle cx="240" cy="450" r="38" fill="url(#grill)"/><rect x="360" y="418" width="44" height="30" rx="4" fill="#111" stroke="#666"/><rect x="368" y="458" width="28" height="16" rx="2" fill="#111"/><text x="382" y="470" font-size="10" fill="#fff" text-anchor="middle">I</text>`:"")+screw(172,408,s.psuScrews)+screw(428,408,s.psuScrews)+screw(172,492,s.psuScrews)+screw(428,492,s.psuScrews),[160,396,280,108]);
- o+=hs("cord",s.plugged&&P?`<rect x="364" y="422" width="36" height="22" rx="3" fill="#111"/>${cable("M382 444 C390 500 500 500 590 510","#111",10)}`:`${cable("M520 470 C540 500 570 505 590 510","#111",10)}<rect x="505" y="455" width="36" height="22" rx="3" fill="#111"/>`,s.plugged&&P?[358,416,48,32]:[500,450,46,32]);
- const hx=s.video==="gpu"&&g?205:191,hy=s.video==="gpu"&&g?228:116;
- o+=hs("video",`<rect x="${hx-14}" y="${hy-8}" width="28" height="16" rx="3" fill="#111" stroke="#2dd4bf"/>${cable(`M${hx} ${hy+8} C${hx} 330 60 300 20 360`,"#111",6)}`,[hx-18,hy-12,36,24]);
- o+=hs("ts0",screw(448,60,s.ts[0]),[436,48,24,24])+hs("ts1",screw(448,460,s.ts[1]),[436,448,24,24]);
- o+=`<text x="468" y="64" font-size="10" fill="#cbd5e1">${X("tornillo tapa","panel screw")}</text><text x="468" y="464" font-size="10" fill="#cbd5e1">${X("tornillo tapa","panel screw")}</text><text x="20" y="376" font-size="10" fill="#94a3b8">${X("al monitor","to monitor")}</text>`;
- return o+"</svg>";
-}
-
-/* ============ panel de pieza ============ */
 const NAMES={cooler:["Disipador y CPU","Heatsink and CPU"],gpu:["Tarjeta gráfica","Graphics card"],ssd:["SSD SATA","SATA SSD"],psu:["Fuente de alimentación","Power supply"],panel:["Tapa lateral","Side panel"],gpuScrew:["Soporte de la gráfica (trasera)","Graphics bracket (rear)"],psuScrews:["Fuente (trasera)","PSU (rear)"],cord:["Cable de corriente","Power cord"],video:["Cable HDMI del monitor","Monitor HDMI cable"],ts0:["Tornillo de la tapa (superior)","Panel screw (top)"],ts1:["Tornillo de la tapa (inferior)","Panel screw (bottom)"],r1:["Ranura RAM A1","RAM slot A1"],r2:["Ranura RAM A2","RAM slot A2"],r3:["Ranura RAM B1","RAM slot B1"],r4:["Ranura RAM B2","RAM slot B2"]};
 const PHK={cooler:"cooler",gpu:"gpu",ssd:"ssd",psu:"psu",psuScrews:"psu",gpuScrew:"gpu",r1:"ram",r2:"ram",r3:"ram",r4:"ram",cord:"cord",video:"hdmi",panel:"case"};
 function look(k){
@@ -478,162 +374,613 @@ function look(k){
  }
  return"";
 }
-function partPanel(){
- const s=G.s,k=s.sel;if(!k)return `<div class="mut">${X("Toca cualquier parte del equipo para inspeccionarla y actuar.","Tap any part of the machine to inspect and act on it.")}</div>`;
- const B=(x,t,o={})=>`<button class="btn sec sm" data-a="do" data-x="${x}" data-p="${o.p||k}" ${o.id!==undefined?`data-id="${o.id}"`:""}>${t}</button>`;
- let b="";const nm=CONN[k]?L(CONN[k].n):L(NAMES[k]);
+
+/* =====================================================================
+   MOTOR 3D · tienda-taller en primera persona
+   ===================================================================== */
+let G=null,modal=null,ver=1,UI=null,hand=null;
+const TXC={};const tc=(k,f)=>TXC[k]||(TXC[k]=f());
+if(!S.pend)S.pend=[];
+const NM=Object.assign({},NAMES,{power:["Botón de encendido","Power button"],case:["Torre del cliente","Customer's tower"],monitor:["Monitor del banco de pruebas","Test-bench monitor"],tester:["Probador de fuentes ATX","ATX PSU tester"],strap:["Pulsera antiestática","Anti-static wrist strap"],phone:["Teléfono del taller","Workshop phone"],orderpc:["Ordenador de pedidos","Ordering computer"],shelf:["Estantería del almacén","Stock shelf"],pkg:["Paquete de TecnoPiezas Pro","TecnoPiezas Pro parcel"],panelSlot:["Lateral abierto de la torre","Open side of the tower"]});
+const cv=document.getElementById("cv");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fb4c8);
+{const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.45}
+const cam=new THREE.PerspectiveCamera(70,1,0.02,80);cam.rotation.order="YXZ";scene.add(cam);
+const handG=new THREE.Group();cam.add(handG);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const TAU=Math.PI*2;
+
+/* ---------- texturas procedurales ---------- */
+function ctex(w,h,fn,rx,ry){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(rx){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry||rx)}return t}
+const noise=(g,w,h,a,n)=>{for(let i=0;i<n;i++){g.fillStyle=`rgba(${Math.random()<.5?"0,0,0":"255,255,255"},${Math.random()*a})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}};
+const T={
+ floor:ctex(256,256,(g,w,h)=>{g.fillStyle="#b9b4aa";g.fillRect(0,0,w,h);noise(g,w,h,.07,3000);g.strokeStyle="#8d877c";g.lineWidth=3;g.strokeRect(0,0,w,h)},10,8),
+ wall:ctex(256,256,(g,w,h)=>{g.fillStyle="#e9e4da";g.fillRect(0,0,w,h);noise(g,w,h,.03,2500)},6,2),
+ wood:ctex(512,128,(g,w,h)=>{g.fillStyle="#a8774a";g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.strokeStyle=`rgba(70,40,15,${Math.random()*.25})`;g.lineWidth=1+Math.random()*2;g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.bezierCurveTo(w*.3,y+Math.random()*10-5,w*.6,y+Math.random()*10-5,w,y+Math.random()*8-4);g.stroke()}},1,1),
+ pcb:ctex(256,256,(g,w,h)=>{g.fillStyle="#1d2a24";g.fillRect(0,0,w,h);g.strokeStyle="#2f4a3c";g.lineWidth=1.3;for(let i=0;i<90;i++){g.beginPath();let x=Math.random()*w,y=Math.random()*h;g.moveTo(x,y);for(let k=0;k<4;k++){Math.random()<.5?x+=Math.random()*40-20:y+=Math.random()*40-20;g.lineTo(x,y)}g.stroke()}g.fillStyle="#c9b36a";for(let i=0;i<120;i++)g.fillRect(Math.random()*w,Math.random()*h,2,2)}),
+ fins:ctex(64,64,(g,w,h)=>{for(let y=0;y<h;y+=4){g.fillStyle="#c9ced6";g.fillRect(0,y,w,2);g.fillStyle="#5d636c";g.fillRect(0,y+2,w,2)}}),
+ mesh:ctex(128,128,(g,w,h)=>{g.fillStyle="#15181c";g.fillRect(0,0,w,h);g.fillStyle="#2b3036";for(let y=0;y<h;y+=8)for(let x=(y/8%2)*4;x<w;x+=8){g.beginPath();g.arc(x,y,2.4,0,TAU);g.fill()}},2,4),
+ vent:ctex(128,128,(g,w,h)=>{g.fillStyle="#2a2f36";g.fillRect(0,0,w,h);g.fillStyle="#111418";for(let y=10;y<h;y+=10)g.fillRect(14,y,w-28,4)}),
+ dust:ctex(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);for(let i=0;i<2500;i++){g.fillStyle=`rgba(${150+Math.random()*40|0},${140+Math.random()*40|0},${125+Math.random()*30|0},${Math.random()*.7})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*2)}}),
+ card:ctex(128,128,(g,w,h)=>{g.fillStyle="#b88a55";g.fillRect(0,0,w,h);noise(g,w,h,.08,1500);g.fillStyle="#d8c49c";g.fillRect(0,h/2-8,w,16)}),
+ street:ctex(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#9cc4e8");gr.addColorStop(.55,"#d7e6f2");gr.addColorStop(.56,"#9aa1a8");gr.addColorStop(1,"#6f757b");g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<7;i++){g.fillStyle=["#c9b79c","#b8a48a","#d7c9b0","#a99a86"][i%4];const x=i*80-20,hh=60+((i*37)%50);g.fillRect(x,h*.55-hh,70,hh);g.fillStyle="#4d6f8c88";for(let r=0;r<3;r++)for(let c=0;c<3;c++)g.fillRect(x+8+c*20,h*.55-hh+10+r*18,12,10)}g.fillStyle="#2e7d32";for(let i=0;i<5;i++){g.beginPath();g.arc(50+i*110,h*.5,22,0,TAU);g.fill()}})
+};
+const label=(lines,bg,fg,w=256,h=128,fs=26)=>ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign="center";g.textBaseline="middle";lines.forEach((l,i)=>{g.font=`${i?"":"bold "}${i?fs*.62:fs}px Segoe UI,Arial`;g.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*fs*1.05)})});
+
+/* ---------- materiales ---------- */
+const std=(c,r=.6,m=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+const M={
+ floor:std(0xffffff,.8,0,{map:T.floor}),wall:std(0xffffff,.95,0,{map:T.wall}),ceil:std(0xf3f3f0,.95),
+ wood:std(0xffffff,.55,0,{map:T.wood}),white:std(0xf2f2ee,.5),dark:std(0x24282e,.55,.2),black:std(0x101214,.6,.1),
+ steel:std(0x8a9099,.35,.85),alu:std(0xc8ced6,.3,.9),caseM:std(0x1c1f24,.45,.55),inner:std(0x2a2e34,.5,.6),
+ pcb:std(0xffffff,.55,.1,{map:T.pcb}),gold:std(0xd4a84a,.3,1),copper:std(0xc27a43,.3,1),
+ fins:std(0xffffff,.35,.8,{map:T.fins}),front:std(0xffffff,.6,.2,{map:T.mesh}),vent:std(0xffffff,.5,.4,{map:T.vent}),
+ glass:std(0xcfe8ff,.05,0,{transparent:true,opacity:.18,depthWrite:false}),
+ mat:std(0x3d6f8f,.85),rubber:std(0x151515,.9),card:std(0xffffff,.9,0,{map:T.card}),
+ hot:new THREE.MeshBasicMaterial({visible:false}),
+ ghost:new THREE.MeshBasicMaterial({color:0x4ade80,transparent:true,opacity:.35,depthWrite:false}),
+ ghostBad:new THREE.MeshBasicMaterial({color:0xf87171,transparent:true,opacity:.35,depthWrite:false}),
+ slotB:std(0x161616,.6),clip:std(0xe5e5e5,.5),red:std(0xc62828,.5),yellow:std(0xe7c33a,.5),green:std(0x2e7d32,.6),
+ led:new THREE.MeshBasicMaterial({color:0x22c55e}),ledOff:std(0x1b3322,.4),ledR:new THREE.MeshBasicMaterial({color:0xef4444}),
+ dust:std(0xffffff,1,0,{map:T.dust,transparent:true,depthWrite:false}),amber:std(0xf59e0b,.5,0,{emissive:0x7a4a00})
+};
+function box(w,h,d,mat,x=0,y=0,z=0,par,sh=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=sh;(par||scene).add(m);return m}
+function cyl(r,h,mat,x,y,z,par,seg=20,rx=0,rz=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.castShadow=m.receiveShadow=true;(par||scene).add(m);return m}
+const tag=(o,hs)=>{o.traverse(c=>{c.userData.hs=hs});return o};
+const hbox=(w,h,d,x,y,z,par,hs)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M.hot);m.position.set(x,y,z);m.userData.hs=hs;par.add(m);return m};
+
+/* ---------- sala ---------- */
+const COL=[];// AABB xz para colisiones [x0,z0,x1,z1]
+const W={x0:-5,x1:5,z0:-4,z1:4,h:3};
+function room(){
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,8),M.floor);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;fl.userData.surf="floor";scene.add(fl);
+ const ce=new THREE.Mesh(new THREE.PlaneGeometry(10,8),M.ceil);ce.rotation.x=Math.PI/2;ce.position.y=3;scene.add(ce);
+ box(10,3,.1,M.wall,0,1.5,-4.05);box(.1,3,8,M.wall,-5.05,1.5,0);box(.1,3,8,M.wall,5.05,1.5,0);
+ // fachada con escaparate y puerta
+ box(1.5,3,.12,M.wall,-4.25,1.5,4.05);box(1,.8,.12,M.wall,-3,2.6,4.05);box(.7,3,.12,M.wall,-2.15,1.5,4.05);
+ box(6,.7,.12,M.wall,1.2,.35,4.05);box(6,.4,.12,M.wall,1.2,2.8,4.05);box(.8,3,.12,M.wall,4.6,1.5,4.05);
+ const gl=new THREE.Mesh(new THREE.PlaneGeometry(6,1.9),M.glass);gl.position.set(1.2,1.65,4.04);scene.add(gl);
+ for(const x of[-1.8,0,2,4.2])box(.06,1.9,.1,M.dark,x,1.65,4.05);
+ const st=new THREE.Mesh(new THREE.PlaneGeometry(26,9),new THREE.MeshBasicMaterial({map:T.street}));st.position.set(0,2.6,9);st.rotation.y=Math.PI;scene.add(st);
+ const out=new THREE.Mesh(new THREE.PlaneGeometry(26,6),std(0x8b9096,.9));out.rotation.x=-Math.PI/2;out.position.set(0,-.01,7);scene.add(out);
+ // puerta corredera de cristal
+ door=new THREE.Group();door.position.set(-3,0,4.02);scene.add(door);
+ const dg=new THREE.Mesh(new THREE.PlaneGeometry(.96,2.18),M.glass);dg.position.y=1.1;door.add(dg);box(.98,.05,.05,M.steel,0,2.18,0,door);box(.98,.05,.05,M.steel,0,.03,0,door);box(.03,.4,.04,M.steel,.4,1.05,-.03,door);
+ // luces de techo
+ for(const [x,z] of[[-2.5,-2],[2.5,-2],[-2.5,2],[2.5,2],[0,-3]]){const p=box(1.2,.04,.3,new THREE.MeshBasicMaterial({color:0xfffdf2}),x,2.98,z,scene,false)}
+ scene.add(new THREE.HemisphereLight(0xfffaf0,0x5a5048,.9));
+ const sun=new THREE.DirectionalLight(0xfff1dc,1.6);sun.position.set(2.5,6,3.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-6;sc.right=6;sc.top=6;sc.bottom=-6;sc.far=20;sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;scene.add(sun);
+ const bl=new THREE.PointLight(0xfff0d8,6,6,1.6);bl.position.set(0,2.2,-3);scene.add(bl);
+ const cl=new THREE.PointLight(0xfff6e8,4,7,1.6);cl.position.set(0,2.6,2);scene.add(cl);
+ // rótulo y carteles educativos
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.6),std(0xffffff,.5,0,{map:label(["SMR TECH","REPARACIÓN DE ORDENADORES · REPAIR SHOP"],"#111827","#fbbf24",1024,236,96)}));sign.position.set(0,2.45,-3.99);scene.add(sign);
+ const p1=new THREE.Mesh(new THREE.PlaneGeometry(.7,.95),std(0xffffff,.8,0,{map:ctex(280,380,(g,w,h)=>{g.fillStyle="#fef3c7";g.fillRect(0,0,w,h);g.fillStyle="#b45309";g.font="bold 34px Arial";g.textAlign="center";g.fillText("⚡ ESD",w/2,60);g.fillStyle="#1f2937";g.font="20px Arial";["Usa SIEMPRE la","pulsera antiestática.","Sientes 3000 V,","pero 10-100 V","ya dañan un chip."].forEach((t,i)=>g.fillText(t,w/2,120+i*34));g.font="bold 20px Arial";g.fillText("¡Desenchufa antes!",w/2,330)})}));p1.position.set(-2.2,1.7,-3.99);scene.add(p1);
+ const p2=new THREE.Mesh(new THREE.PlaneGeometry(.7,.95),std(0xffffff,.8,0,{map:ctex(280,380,(g,w,h)=>{g.fillStyle="#dcfce7";g.fillRect(0,0,w,h);g.fillStyle="#166534";g.font="bold 34px Arial";g.textAlign="center";g.fillText("♻ RAEE",w/2,60);g.fillStyle="#1f2937";g.font="20px Arial";["Las piezas averiadas","van al punto limpio.","Nunca a la basura.","Baterías hinchadas:","¡no perforar!"].forEach((t,i)=>g.fillText(t,w/2,120+i*34))})}));p2.position.set(2.2,1.7,-3.99);scene.add(p2);
+ // planta
+ const pot=cyl(.18,.35,std(0x8a5a3b,.8),4.4,.175,3.4);for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),std(0x2f7a3a,.8));l.position.set(4.4+Math.sin(i)*.15,.55+i*.08,3.4+Math.cos(i*2)*.15);l.castShadow=true;scene.add(l)}
+ COL.push([4.2,3.2,4.6,3.6]);
+}
+let door;
+
+/* mostrador */
+function counter(){
+ box(3.6,.96,.6,M.white,0,.48,1.5);box(3.7,.04,.68,M.wood,0,.98,1.5).userData.surf="counter";
+ const f=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.5),std(0xffffff,.6,0,{map:label(["SMR TECH","Diagnóstico · Reparación · Montaje"],"#0f172a","#5eead4",512,116,46)}));f.position.set(0,.55,1.81);scene.add(f);
+ box(.35,.12,.3,M.dark,-1.2,1.06,1.45);box(.3,.2,.04,M.black,-1.2,1.2,1.38).rotation.x=-.4;// caja registradora
+ COL.push([-1.85,1.15,1.85,1.85]);
+}
+/* mesa de taller */
+let monScr,monCv,monTex;
+function bench(){
+ box(3.2,.05,.8,M.wood,0,.875,-3.6).userData.surf="bench";
+ for(const x of[-1.5,1.5])for(const z of[-3.95,-3.25])box(.06,.85,.06,M.dark,x,.425,z);
+ box(3.1,.04,.7,M.dark,0,.25,-3.6);
+ box(1.9,.004,.62,M.mat,-.15,.902,-3.55).userData.surf="bench";
+ // panel perforado con herramientas
+ box(3,1.1,.03,ctexMat(),0,1.75,-3.98);
+ const tl=std(0xd97706,.5);for(let i=0;i<5;i++){cyl(.012,.12,tl,-1.2+i*.12,1.7,-3.94,scene,8);cyl(.004,.1,M.steel,-1.2+i*.12,1.59,-3.94,scene,6)}
+ box(.2,.03,.02,M.red,.9,1.8,-3.94);box(.03,.18,.02,M.steel,.9,1.7,-3.94);
+ // monitor del banco
+ const mg=new THREE.Group();mg.position.set(1.05,.9,-3.72);scene.add(mg);
+ box(.2,.015,.16,M.black,0,.008,0,mg);box(.04,.25,.03,M.black,0,.13,-.02,mg);box(.6,.36,.03,M.black,0,.42,0,mg);
+ monCv=document.createElement("canvas");monCv.width=640;monCv.height=380;monTex=new THREE.CanvasTexture(monCv);monTex.colorSpace=THREE.SRGBColorSpace;
+ monScr=new THREE.Mesh(new THREE.PlaneGeometry(.56,.32),new THREE.MeshBasicMaterial({map:monTex}));monScr.position.set(0,.42,.016);mg.add(monScr);tag(mg,"monitor");
+ // probador de fuentes
+ const tg=new THREE.Group();tg.position.set(1.42,.9,-3.35);tg.rotation.y=-.5;scene.add(tg);box(.1,.03,.16,std(0xf5f5f5,.5),0,.015,0,tg);box(.07,.002,.05,std(0x0f2a1a,.3),0,.031,-.03,tg);box(.06,.01,.02,M.black,0,.035,.05,tg);tag(tg,"tester");
+ // pulsera
+ const sg=new THREE.Group();sg.position.set(-1.25,.905,-3.32);scene.add(sg);const ring=new THREE.Mesh(new THREE.TorusGeometry(.045,.008,8,24),std(0x1d4ed8,.6));ring.rotation.x=Math.PI/2;ring.position.y=.008;sg.add(ring);box(.03,.012,.06,M.steel,.08,.008,.02,sg);tag(sg,"strap");
+ // teléfono
+ const pg=new THREE.Group();pg.position.set(-1.38,.9,-3.68);pg.rotation.y=.3;scene.add(pg);box(.18,.05,.2,M.dark,0,.025,0,pg);box(.2,.035,.05,M.black,0,.07,-.04,pg);box(.12,.002,.08,std(0x9ca3af,.4),0,.051,.04,pg);tag(pg,"phone");
+ // flexo
+ cyl(.06,.02,M.dark,-.9,.91,-3.85);cyl(.01,.5,M.dark,-.9,1.15,-3.85);const lamp=cyl(.07,.08,M.dark,-.8,1.4,-3.75);lamp.rotation.x=.6;const spl=new THREE.SpotLight(0xfff3dd,7,3,.8,.6,1.5);spl.position.set(-.8,1.38,-3.7);spl.target.position.set(-.3,1.05,-3.45);scene.add(spl,spl.target);const fill=new THREE.PointLight(0xe8eeff,2.2,1.6,1.5);fill.position.set(-.45,1.35,-3.0);scene.add(fill);
+ COL.push([-1.65,-4,1.65,-3.15]);
+}
+function ctexMat(){return std(0xffffff,.8,0,{map:ctex(512,192,(g,w,h)=>{g.fillStyle="#d6cfc0";g.fillRect(0,0,w,h);g.fillStyle="#a39a88";for(let y=8;y<h;y+=16)for(let x=8;x<w;x+=16){g.beginPath();g.arc(x,y,2.5,0,TAU);g.fill()}})})}
+
+/* estanterías del almacén */
+const SHELF={x:4.55,lv:[.32,.78,1.24,1.7],z:[-2.7,-1.95,-1.2]};
+const SLOTP={p450:[0,0],p650:[0,1],p850:[0,2],ssdS:[1,0],ssdN:[1,1],paste:[1,2],d4_8:[2,0],d4_16:[2,1],d5_8:[2,2]};
+const shelfG=new THREE.Group();
+function shelves(){
+ for(const z of[-3.15,-.75])for(const x of[4.3,4.8])box(.04,2,.04,M.steel,x,1,z);
+ SHELF.lv.forEach(y=>{const b=box(.55,.025,2.4,M.steel,SHELF.x,y-.012,-1.95);b.userData.surf="shelf";b.userData.hs="shelf"});
+ Object.keys(SLOTP).forEach(k=>{const [l,i]=SLOTP[k];const t=new THREE.Mesh(new THREE.PlaneGeometry(.5,.06),std(0xffffff,.6,0,{map:label([L(PROD[k].n)],"#fff","#111",512,60,24)}));t.position.set(4.27,SHELF.lv[l]-.035,SHELF.z[i]);t.rotation.y=-Math.PI/2;scene.add(t)});
+ scene.add(shelfG);COL.push([4.25,-3.25,5,-.65]);
+}
+/* mesa de pedidos */
+let opScr;
+function desk(){
+ box(.8,.04,1.3,M.wood,-4.55,.75,-2).userData.surf="desk";for(const z of[-2.6,-1.4])box(.7,.73,.04,M.dark,-4.55,.365,z);
+ const mg=new THREE.Group();mg.position.set(-4.75,.77,-2);mg.rotation.y=Math.PI/2;scene.add(mg);
+ box(.2,.015,.16,M.black,0,.008,0,mg);box(.04,.25,.03,M.black,0,.13,-.02,mg);box(.6,.36,.03,M.black,0,.42,0,mg);
+ opScr=new THREE.Mesh(new THREE.PlaneGeometry(.56,.32),new THREE.MeshBasicMaterial({map:ctex(640,366,(g,w,h)=>{g.fillStyle="#f4f6f8";g.fillRect(0,0,w,h);g.fillStyle="#0f766e";g.fillRect(0,0,w,64);g.fillStyle="#fff";g.font="bold 34px Arial";g.fillText("TecnoPiezas Pro",20,44);g.fillStyle="#334155";g.font="22px Arial";["RAM · Fuentes · SSD · Pasta","Envío urgente en 1 hora","Precios para talleres"].forEach((t,i)=>g.fillText(t,24,120+i*44));for(let i=0;i<4;i++){g.fillStyle="#cbd5e1";g.fillRect(380+(i%2)*120,100+(i>>1)*110,100,90)}})}));opScr.position.set(0,.42,.016);mg.add(opScr);
+ box(.45,.02,.15,M.dark,.0,.01,.3,mg);tag(mg,"orderpc");
+ // silla
+ box(.45,.05,.45,M.dark,-3.95,.48,-2);box(.45,.5,.05,M.dark,-3.72,.75,-2).rotation.y=Math.PI/2;cyl(.03,.45,M.steel,-3.95,.23,-2);
+ COL.push([-5,-2.7,-4.1,-1.3]);
+}
+
+/* ---------- piezas (modelos procedurales; se cambiarán por modelos de Blender) ---------- */
+const BRAND={d4_8:0x1d4ed8,d4_16:0x111111,d5_8:0x6b7280};
+function ramM(it){const g=new THREE.Group();box(.133,.031,.0013,M.green,0,0,0,g);for(let i=0;i<8;i++)box(.011,.009,.0012,M.black,-.05+i*.0145,.003,.0012,g);box(.125,.004,.0016,M.gold,0,-.0135,0,g);
+ if(it&&it.prod){const hs=std(BRAND[it.prod]||0x333333,.4,.6);box(.133,.03,.002,hs,0,.001,.0022,g);box(.133,.03,.002,hs,0,.001,-.0022,g);if(it.prod==="d4_16")box(.133,.004,.0045,M.red,0,.0145,0,g)}
+ else if(it&&it.stk)box(.04,.018,.0003,M.yellow,.035,.004,.0014,g);
+ return g}
+function gpuM(){const g=new THREE.Group();box(.24,.11,.002,M.green,0,0,.017,g);box(.235,.1,.03,std(0x2b2f36,.4,.5),0,.004,0,g);
+ const fans=[];for(const x of[-.055,.06]){const f=new THREE.Group();f.position.set(x,.004,-.016);g.add(f);cyl(.043,.004,M.black,0,0,0,f,24,Math.PI/2);for(let b=0;b<7;b++){const bl=box(.038,.012,.002,std(0x15171a,.5),0,0,-.003,f);bl.geometry.translate(.019,0,0);bl.rotation.z=b*TAU/7}fans.push(f)}
+ box(.002,.12,.02,M.steel,-.121,-.005,.01,g);box(.07,.008,.002,M.gold,-.05,-.058,.017,g);box(.02,.01,.012,M.black,.09,.057,.01,g);g.userData.fans=fans;return g}
+function psuM(it){const g=new THREE.Group();box(.15,.086,.14,std(0x16181b,.5,.4),0,0,0,g);
+ const gr=new THREE.Mesh(new THREE.CircleGeometry(.055,32),std(0x0d0d0d,.4,.6,{map:T.mesh}));gr.rotation.x=Math.PI/2;gr.position.y=-.044;g.add(gr);
+ const lb=new THREE.Mesh(new THREE.PlaneGeometry(.11,.06),std(0xffffff,.6,0,{map:tc("psu"+(it?it.watts:650),()=>label(["ATX POWER SUPPLY",(it?it.watts:650)+" W","AC 230V · +12V"],"#e5e7eb","#111",256,140,34))}));lb.position.set(.0762,0,0);lb.rotation.y=Math.PI/2;g.add(lb);
+ const rr=new THREE.Mesh(new THREE.PlaneGeometry(.14,.08),std(0xffffff,.5,.4,{map:T.mesh}));rr.position.z=-.0705;rr.rotation.y=Math.PI;g.add(rr);
+ box(.03,.02,.01,M.black,.05,0,-.072,g);return g}
+function ssdM(it){const g=new THREE.Group();box(.1,.007,.07,std(0x2d3036,.4,.6),0,0,0,g);const nv=it&&it.form==="m2";
+ if(nv){g.clear();box(.08,.002,.022,M.green,0,0,0,g);for(let i=0;i<3;i++)box(.015,.0015,.012,M.black,-.02+i*.02,.0017,0,g);box(.004,.0022,.02,M.gold,.04,0,0,g);return g}
+ const lb=new THREE.Mesh(new THREE.PlaneGeometry(.08,.05),std(0xffffff,.5,0,{map:tc("ssd",()=>label(["SSD 500 GB","SATA III 6 Gb/s"],"#111827","#e5e7eb",256,160,36))}));lb.rotation.x=-Math.PI/2;lb.position.y=.0036;g.add(lb);
+ box(.004,.005,.04,M.black,.051,0,0,g);return g}
+function coolerM(c){const g=new THREE.Group();box(.11,.125,.05,M.fins,0,0,0,g);box(.008,.045,.045,M.copper,-.059,0,0,g);for(const y of[-.03,0,.03])cyl(.003,.1,M.copper,-.01,y,0,g,8,0,Math.PI/2);
+ const f=new THREE.Group();f.position.z=.0375;g.add(f);box(.12,.12,.004,M.black,0,0,-.01,f);box(.12,.12,.004,M.black,0,0,.01,f);for(const[x,y]of[[-.056,-.056],[.056,-.056],[-.056,.056],[.056,.056]])box(.008,.008,.025,M.black,x,y,0,f);
+ const bl=new THREE.Group();f.add(bl);cyl(.018,.02,M.black,0,0,0,bl,16,Math.PI/2);for(let b=0;b<7;b++){const m=box(.045,.016,.002,std(0x202326,.5),0,0,0,bl);m.geometry.translate(.024,0,0);m.rotation.z=b*TAU/7}
+ g.userData.blades=bl;
+ if(c&&c.dust){const d=new THREE.Mesh(new THREE.PlaneGeometry(.12,.12),M.dust);d.material=M.dust.clone();d.material.opacity=Math.min(1,.35*c.dust);d.position.z=.0505;f.add(d);const d2=new THREE.Mesh(new THREE.PlaneGeometry(.11,.125),d.material);d2.position.set(.0552,0,0);d2.rotation.y=Math.PI/2;g.add(d2)}
+ return g}
+function panelM(){const g=new THREE.Group();box(.004,.46,.45,M.caseM,0,0,0,g);const v=new THREE.Mesh(new THREE.PlaneGeometry(.12,.3),M.vent);v.position.set(.0025,.02,-.1);v.rotation.y=Math.PI/2;g.add(v);return g}
+function partM(it){return it.kind==="ram"?ramM(it):it.kind==="gpu"?gpuM():it.kind==="psu"?psuM(it):it.kind==="ssd"?ssdM(it):new THREE.Group()}
+/* transformaciones de instalación dentro de la torre */
+const RZ=[-.045,-.036,-.027,-.018];
+const GPUQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)));
+function slotT(k){
+ if(/^r\d$/.test(k))return{p:V(-.0725,.33,RZ[+k[1]-1]),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,-Math.PI/2))};
+ if(k==="gpu")return{p:V(-.034,.205,-.08),q:GPUQ};
+ if(k==="psu")return{p:V(-.01,.05,-.145),q:new THREE.Quaternion()};
+ if(k==="ssd")return{p:V(.02,.012,.12),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(0,Math.PI/2,0))};
+ if(k==="cooler")return{p:V(-.028,.36,-.11),q:new THREE.Quaternion()};
+ if(k==="panelSlot")return{p:V(.105,.23,0),q:new THREE.Quaternion()};
+}
+const place=(o,t)=>{o.position.copy(t.p);o.quaternion.copy(t.q);return o};
+
+/* ---------- la torre ---------- */
+const pcRoot=new THREE.Group();scene.add(pcRoot);
+const SPOT={bench:{p:V(-.45,.902,-3.52)},counter:{p:V(.75,1.0,1.5)}};
+const ROT=[-Math.PI/2,Math.PI,0,Math.PI/2];// lateral, trasera, frontal, otro lateral
+let spin=[];
+function tube(pts,r,mat,par){const c=new THREE.CatmullRomCurve3(pts);const m=new THREE.Mesh(new THREE.TubeGeometry(c,24,r,6),mat);m.castShadow=true;par.add(m);return m}
+function disposeKids(g){while(g.children.length){const c=g.children.pop();c.traverse(o=>{if(o.geometry)o.geometry.dispose()})}}
+function buildPC(){
+ disposeKids(pcRoot);spin=[];if(!G||G.pcAt==="none")return;
+ const s=G.s,g=pcRoot,live=G.pcAt==="bench";
+ const H=(o,k)=>{if(live)tag(o,k);else tag(o,"case");return o};
+ // chasis
+ H(box(.21,.006,.45,M.caseM,0,.003,0,g),"case");H(box(.21,.006,.45,M.caseM,0,.457,0,g),"case");H(box(.006,.46,.45,M.caseM,-.102,.23,0,g),"case");
+ H(box(.21,.46,.02,M.front,0,.23,.215,g),"case");box(.2,.006,.02,M.inner,0,.115,0,g);
+ const pb=cyl(.012,.008,M.steel,0,.425,.227,g,20,Math.PI/2);H(pb,"power");H(hbox(.05,.04,.02,0,.425,.23,g),"power");
+ const led=new THREE.Mesh(new THREE.SphereGeometry(.0025,8,6),s.on?M.led:M.ledOff);led.position.set(.025,.425,.226);g.add(led);
+ for(const x of[-.09,.09])for(const z of[-.2,.2])cyl(.012,.01,M.rubber,x,-.004,z,g,10);
+ // trasera
+ const rear=box(.21,.46,.004,M.inner,0,.23,-.223,g);H(rear,"case");
+ box(.043,.16,.002,std(0xb8bec7,.4,.8),-.068,.35,-.226,g);
+ box(.016,.007,.004,M.black,-.07,.30,-.227,g);// HDMI placa
+ for(let i=0;i<4;i++)box(.012,.006,.004,std(0x2563eb,.5),-.07,.36+i*.012,-.227,g);
+ const nCov=s.slot.gpu?5:7;for(let i=0;i<nCov;i++)box(.09,.016,.002,M.steel,-.015,.11+i*.02,-.226,g);
+ if(s.slot.gpu){box(.1,.038,.002,M.steel,-.015,.205,-.227,g);box(.016,.007,.004,M.black,-.03,.2,-.228,g);
+  const sc=s.gpuScrew?cyl(.005,.004,M.steel,.04,.215,-.229,g,10,Math.PI/2):cyl(.003,.002,M.black,.04,.215,-.2275,g,10,Math.PI/2);H(sc,"gpuScrew");H(hbox(.022,.022,.01,.04,.215,-.229,g),"gpuScrew")}
+ // tornillos de la tapa
+ [.43,.03].forEach((y,i)=>{const t=s.ts[i]?cyl(.006,.008,M.steel,.098,y,-.229,g,12,Math.PI/2):cyl(.0025,.002,M.black,.098,y,-.2255,g,8,Math.PI/2);H(t,"ts"+i);H(hbox(.025,.025,.014,.098,y,-.229,g),"ts"+i)});
+ // fuente
+ if(s.slot.psu){const p=place(psuM(s.slot.psu),slotT("psu"));g.add(p);H(p,"psu");
+  if(s.psuScrews)for(const[x,y]of[[-.075,.012],[.055,.012],[-.075,.088],[.055,.088]])cyl(.004,.004,M.steel,x,y,-.226,g,10,Math.PI/2);
+  H(hbox(.15,.086,.01,-.01,.05,-.226,g),"psuScrews");
+  const iec=box(.03,.022,.01,M.black,.035,.05,-.229,g);H(iec,"cord");H(hbox(.05,.04,.03,.035,.05,-.232,g),"cord");
+  if(s.plugged){H(box(.026,.02,.04,M.black,.035,.05,-.25,g),"cord");tube([V(.035,.05,-.27),V(.035,.02,-.35),V(.1,-.02,-.4)],.004,M.black,g)}}
+ else if(live&&hand&&handKind()==="psu")H(hbox(.15,.086,.14,-.01,.05,-.145,g),"psu");
+ // cable HDMI del monitor
+ {const y=s.video==="gpu"&&s.slot.gpu?.2:.30,x=s.video==="gpu"&&s.slot.gpu?-.03:-.07;const hp=box(.022,.011,.03,M.black,x,y,-.243,g);H(hp,"video");tube([V(x,y,-.26),V(x+.05,y-.05,-.33),V(x+.25,-.03,-.35)],.003,M.black,g)}
+ // placa base
+ box(.002,.305,.244,M.pcb,-.092,.285,-.078,g);
+ box(.003,.012,.012,std(0xc0c0c0,.4,.6),-.09,.12+.04,.03,g);// SATA placa
+ for(let i=0;i<4;i++){box(.008,.14,.006,M.slotB,-.087,.33,RZ[i],g);const op=s.clip["r"+(i+1)]==="open";for(const yy of[.401,.259]){const c=box(.006,.008,.007,M.clip,-.085,yy,RZ[i],g);c.rotation.z=op?(yy>.3?-.6:.6):0}}
+ box(.01,.09,.008,M.slotB,-.087,.205,-.145,g).rotation.x=Math.PI/2;
+ const vrm=std(0x3a3f46,.4,.7);box(.014,.02,.06,vrm,-.084,.43,-.11,g);box(.014,.06,.02,vrm,-.084,.36,-.16,g);
+ // RAM
+ ["r1","r2","r3","r4"].forEach((k,i)=>{const it=s.slot[k];if(it){const m=place(ramM(it),slotT(k));g.add(m);H(m,k)}H(hbox(.04,.15,.0085,-.07,.33,RZ[i],g),k)});
+ // CPU y disipador
+ const sock=box(.004,.045,.045,std(0x9aa1aa,.3,.8),-.089,.36,-.11,g);
+ if(s.cooler.mounted){const c=place(coolerM(s.cooler),slotT("cooler"));g.add(c);H(c,"cooler");spin.push([c.userData.blades,()=>s.on&&s.conn.fan==="on",s.cooler.dust?.9:.45])}
+ else{H(sock,"cooler");H(hbox(.03,.07,.07,-.075,.36,-.11,g),"cooler");const pc={dry:0x9b9888,ok:0xb4b8bc,fresh:0xc7ccd1}[s.cooler.paste];if(pc){const b=new THREE.Mesh(new THREE.CylinderGeometry(s.cooler.paste==="fresh"?.007:.017,s.cooler.paste==="fresh"?.007:.017,.002,16),std(pc,s.cooler.paste==="dry"?1:.3));b.rotation.z=Math.PI/2;b.position.set(-.0865,.36,-.11);g.add(b)}}
+ // gráfica
+ if(s.slot.gpu){const m=place(gpuM(),slotT("gpu"));g.add(m);H(m,"gpu");const pw=s.slot.gpu.needsPower&&s.conn.pcie==="on";m.userData.fans.forEach(f=>spin.push([f,()=>s.on&&pw,.6]));
+  const lt=box(.012,.006,.008,s.gpuLatch==="open"?M.yellow:M.clip,-.084,.212,-.098,g);H(lt,"gpu");if(s.on&&s.slot.gpu.needsPower&&s.conn.pcie!=="on"){const l=new THREE.Mesh(new THREE.SphereGeometry(.003,8,6),M.ledR);l.position.set(.022,.21,.02);g.add(l)}}
+ else if(live&&hand&&handKind()==="gpu")H(hbox(.12,.04,.24,-.034,.205,-.08,g),"gpu");
+ // SSD
+ if(s.slot.ssd){const m=place(ssdM(s.slot.ssd),slotT("ssd"));g.add(m);H(m,"ssd");if(s.ssdScrews)for(const z of[.09,.15])for(const x of[-.016,.056])cyl(.003,.003,M.steel,x,.017,z,g,8)}
+ else if(live&&hand&&handKind()==="ssd")H(hbox(.08,.03,.11,.02,.015,.12,g),"ssd");
+ // conectores y cables
+ const P0=V(.01,.095,-.08);
+ const plug=(k,on,off,w,h,d,mat,path,r)=>{const st=s.conn[k];if(st==="none")return;const at=st==="on"?on:st==="loose"?on.clone().add(V(.006,0,0)):off;const p=box(w,h,d,mat,at.x,at.y,at.z,g);H(p,k);H(hbox(Math.max(w,.02)+.008,Math.max(h,.02)+.006,Math.max(d,.02)+.008,at.x,at.y,at.z,g),k);if(st==="loose"){const e=box(w+.002,.002,d+.002,M.amber,at.x-.004,at.y-h/2-.001,at.z,g)}if(path)H(tube([...path(at)],r,mat===M.red?M.red:M.black,g),k)};
+ if(s.slot.psu){
+  plug("c24",V(-.077,.30,.036),V(.03,.20,.1),.022,.054,.014,M.black,a=>[P0,V(.03,.13,.0),V(.0,.27,.07),V(a.x+.012,a.y,a.z)],.007);
+  plug("eps",V(-.08,.425,-.175),V(.02,.36,-.19),.016,.01,.02,M.black,a=>[P0,V(.06,.2,-.2),V(.02,.44,-.2),V(a.x+.008,a.y,a.z)],.004);
+  if(s.slot.gpu&&s.slot.gpu.needsPower)plug("pcie",V(.028,.205,.01),V(.07,.24,.06),.014,.009,.02,M.black,a=>[P0,V(.06,.13,-.02),V(a.x+.012,a.y+.005,a.z)],.004);
+  if(s.slot.ssd)plug("sataP",V(.0,.012,.062),V(-.01,.04,.02),.012,.006,.01,M.black,a=>[P0,V(.02,.06,0),V(a.x,a.y+.01,a.z-.01)],.003)}
+ if(s.slot.ssd)plug("sataD",V(.04,.012,.062),V(.05,.05,.02),.01,.006,.01,M.red,a=>[V(-.088,.16,.03),V(-.02,.1,.05),V(a.x,a.y+.01,a.z-.01)],.002);
+ if(s.cooler.mounted||s.conn.fan!=="on")plug("fan",V(-.083,.43,-.06),V(-.04,.40,-.06),.006,.006,.01,M.black,a=>[V(-.03,.37,-.075),V(-.05,.42,-.07),V(a.x+.004,a.y,a.z)],.0015);
+ // tapa lateral
+ if(s.panel){const p=place(panelM(),slotT("panelSlot"));g.add(p);H(p,"panel")}
+ if(!s.panel&&hand&&hand.t==="panel")H(hbox(.02,.46,.45,.11,.23,0,g),"panelSlot");
+ pcRoot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+}
+
+/* ---------- objetos sueltos (piezas en la mesa, tapa, disipador) ---------- */
+const looseG=new THREE.Group();scene.add(looseG);
+const LAY={ram:[-Math.PI/2,0,0],gpu:[Math.PI/2,0,0],psu:[0,0,0],ssd:[0,0,0],panel:[0,0,Math.PI/2],cooler:[0,0,0]};
+const LIFT={ram:.001,gpu:.02,psu:.043,ssd:.004,panel:.002,cooler:.063};
+function looseList(){if(!G)return[];const s=G.s,o=s.bench.filter(i=>!(hand&&hand.t==="item"&&hand.id===i.id)).map(i=>({key:i.id,kind:i.kind,it:i}));if(!s.panel&&!(hand&&hand.t==="panel"))o.push({key:"panel",kind:"panel"});if(!s.cooler.mounted&&!(hand&&hand.t==="cooler"))o.push({key:"cooler",kind:"cooler"});return o}
+function freeSpot(){const n=Object.keys(G.loose).length;return V(.15+(n%4)*.22,.904,-3.35-((n/4|0)%2)*.22)}
+function buildLoose(){disposeKids(looseG);for(const o of looseList()){if(!G.loose[o.key])G.loose[o.key]={p:freeSpot(),ry:Math.random()*.4-.2};const L0=G.loose[o.key];const m=o.kind==="panel"?panelM():o.kind==="cooler"?coolerM(G.s.cooler):partM(o.it);const w=new THREE.Group();w.add(m);m.rotation.set(...LAY[o.kind]);w.position.copy(L0.p).add(V(0,LIFT[o.kind],0));w.rotation.y=L0.ry;tag(w,"obj:"+o.key);w.traverse(c=>{if(c.isMesh)c.castShadow=true});looseG.add(w)}}
+
+/* ---------- almacén y paquetes ---------- */
+const PBOX={ram:[.16,.04,.06],psu:[.2,.11,.17],ssd:[.13,.03,.1],paste:[.05,.03,.12]};
+function buildShelf(){disposeKids(shelfG);for(const k of Object.keys(SLOTP)){const n=Math.min(k==="paste"?Math.ceil((S.stock[k]||0)/5):S.stock[k]||0,4);const [l,i]=SLOTP[k];const d=PBOX[PROD[k].kind];const col=PROD[k].kind==="ram"?BRAND[k]:PROD[k].kind==="psu"?0x1f2937:PROD[k].kind==="ssd"?(k==="ssdN"?0x1e3a8a:0x111827):0xe5e7eb;
+ const lab=label([L(PROD[k].n).split(" ").slice(0,3).join(" ")],"#"+col.toString(16).padStart(6,"0"),"#fff",256,64,22);
+ for(let j=0;j<n;j++){const mats=[std(col,.6),std(0xffffff,.6,0,{map:lab}),std(col,.6),std(col,.6),std(col,.6),std(col,.6)];const b=new THREE.Mesh(new THREE.BoxGeometry(d[2],d[1],d[0]),mats);b.position.set(SHELF.x-.15+j*.0,SHELF.lv[l]+d[1]/2+j*d[1],SHELF.z[i]);b.castShadow=true;b.userData.hs="box:"+k;shelfG.add(b)}}}
+const pkgG=new THREE.Group();scene.add(pkgG);
+function buildPkgs(){disposeKids(pkgG);S.pend.forEach((p,i)=>{if(p.at>Date.now())return;const b=new THREE.Mesh(new THREE.BoxGeometry(.4,.28,.32),M.card);b.position.set(-4.4,.14+(i>>2)*.28,3.3-(i%4)*.45);b.rotation.y=i*.3;b.castShadow=true;b.userData.hs="pkg:"+i;pkgG.add(b)})}
+
+/* ---------- clientes ---------- */
+function personM(w){const g=new THREE.Group();const sk=std(w.skin,.7),sh=std(w.shirt,.8),pa=std(0x2b3440,.8),ha=std(w.hair,.9),so=std(0x151515,.6);
+ const leg=x=>{const l=new THREE.Group();l.position.set(x,.92,0);box(.14,.86,.15,pa,0,-.44,0,l);box(.15,.08,.26,so,0,-.88,.05,l);g.add(l);return l};
+ const arm=x=>{const a=new THREE.Group();a.position.set(x,1.5,0);box(.11,.58,.12,sh,0,-.27,0,a);const hd=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),sk);hd.position.y=-.6;a.add(hd);g.add(a);return a};
+ const lL=leg(-.1),lR=leg(.1),aL=arm(-.29),aR=arm(.29);
+ box(.46,.62,.25,sh,0,1.23,0,g);cyl(.05,.08,sk,0,1.58,0,g,10);
+ const hd=new THREE.Mesh(new THREE.SphereGeometry(.125,20,16),sk);hd.scale.set(1,1.12,1);hd.position.y=1.74;g.add(hd);
+ const hr=new THREE.Mesh(new THREE.SphereGeometry(.132,20,12,0,TAU,0,Math.PI/1.9),std(w.hair,.9));hr.position.set(0,1.765,-.012);g.add(hr);
+ for(const x of[-.045,.045]){const e=new THREE.Mesh(new THREE.SphereGeometry(.014,8,6),M.black);e.position.set(x,1.76,.112);g.add(e)}
+ const mo=box(.05,.008,.01,std(0x7a3b30,.6),0,1.68,.115,g);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.userData.hs="cust"}});g.userData={lL,lR,aL,aR};return g}
+let cust=null;// {o,path,i,done,cb,t}
+const IN=[V(-3,0,6),V(-3,0,3.4),V(-1,0,2.5),V(0,0,2.25)];
+function walk(path,cb){if(!cust)return;cust.path=path;cust.i=0;cust.cb=cb}
+function custEnter(w,cb){if(cust)scene.remove(cust.o);const o=personM(w);o.position.copy(IN[0]);scene.add(o);cust={o,t:0};ding();walk(IN.slice(1),cb)}
+function custLeave(cb){if(!cust)return;walk([V(-1,0,2.6),V(-3,0,3.4),V(-3,0,6.5)],()=>{scene.remove(cust.o);cust=null;cb&&cb()})}
+
+/* ---------- jugador ---------- */
+const P={p:V(0,1.62,.2),yaw:Math.PI,pitch:-.1,v:V()};
+const keys={};let locked=false,dragMode=false,zoom=false;
+function collide(p){const r=.3;p.x=Math.max(W.x0+r,Math.min(W.x1-r,p.x));p.z=Math.max(W.z0+r,Math.min(W.z1-r,p.z));
+ for(const b of COL){const cx=Math.max(b[0],Math.min(b[2],p.x)),cz=Math.max(b[1],Math.min(b[3],p.z));const dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);if(d<r){if(d>1e-4){p.x=cx+dx/d*r;p.z=cz+dz/d*r}else{p.z=b[3]+r}}}}
+
+/* ---------- sonido ---------- */
+let AC=null;const au=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC};
+function tone(f,d,type="square",v=.06,t0=0){const a=au();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.02)}
+const sfx={ok:()=>{tone(1400,.04,"square",.05);tone(900,.05,"square",.04,.04)},ko:()=>{tone(140,.25,"sawtooth",.07)},info:()=>tone(600,.04,"triangle",.05),pick:()=>tone(500,.06,"triangle",.06),drop:()=>tone(220,.08,"triangle",.07)};
+function ding(){tone(1320,.5,"sine",.08);tone(990,.7,"sine",.08,.25)}
+function beeps(n,long){for(let i=0;i<n;i++)tone(880,long?.5:.18,"square",.05,i*(long?.7:.32))}
+
+/* =====================================================================
+   JUEGO · interacción, interfaz y flujo
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const nameOf=k=>{if(!k)return"";if(k.startsWith("obj:")){const id=k.slice(4);if(id==="panel")return L(NAMES.panel);if(id==="cooler")return X("Disipador","Heatsink");const it=G&&G.s.bench.find(i=>i.id===id);return it?INAME(it):""}
+ if(k.startsWith("box:"))return L(PROD[k.slice(4)].n)+` · ×${S.stock[k.slice(4)]||0}`;if(k.startsWith("pkg:"))return L(NM.pkg);if(k==="cust")return cust&&G?G.c.who.n:"";return CONN[k]?L(CONN[k].n):NM[k]?L(NM[k]):k};
+const handKind=()=>!hand?null:hand.t==="item"?(G.s.bench.find(i=>i.id===hand.id)||{}).kind:hand.t;
+const handItem=()=>hand&&hand.t==="item"?G.s.bench.find(i=>i.id===hand.id):null;
+const say=(es,en)=>G?blk(es,en):(toast("info","🚫 "+X(es,en)),false);
+const busy=()=>blk("Tienes las manos ocupadas: suelta lo que llevas (Q) o déjalo en una superficie.","Your hands are full: drop what you carry (Q) or put it on a surface.");
+const SLOTK={ram:k=>/^r\d$/.test(k)&&!G.s.slot[k],gpu:k=>k==="gpu"&&!G.s.slot.gpu,ssd:k=>k==="ssd"&&!G.s.slot.ssd,psu:k=>k==="psu"&&!G.s.slot.psu,cooler:k=>k==="cooler"&&!G.s.cooler.mounted,panel:k=>k==="panelSlot"};
+
+/* lista de acciones para lo que miras */
+function acts(k){
+ const o=[],s=G?G.s:null;const B=(t,f,ins)=>o.push({t,f,ins});const D=(x,p,id)=>()=>A(x,p===undefined?k:p,id);
+ const sh=(a)=>{const key=k+":"+ver;G.sh=G.sh||{};if(!G.sh[key])G.sh[key]=Math.random()<.5;return G.sh[key]?a.reverse():a};
+ if(k==="cust"){if(G&&cust&&cust.at)B(X("Hablar con ","Talk to ")+G.c.who.n,()=>{if(G.ph==="pickup"&&G.pcAt==="counter"){G.ph="deliver";G.exp=shuf([0,1,2])}openUI("talk")});return o}
+ if(0){B(X("Hablar con ","Talk to ")+G.c.who.n,()=>openUI("talk"));return o}
+ if(k==="orderpc"){B(X("Usar: tienda online de piezas","Use: online parts store"),()=>openUI("shop"));return o}
+ if(k.startsWith("pkg:")){B(X("Abrir el paquete y guardar en el almacén","Open the parcel and shelve it"),()=>openPkg(+k.slice(4)));return o}
+ if(k==="phone"){if(!G||G.ph==="arrive"||G.ph==="talk"){B(X("Teléfono (no hay ninguna reparación en curso)","Phone (no repair in progress)"),()=>say("No hay ningún equipo en reparación.","No machine under repair."))}else{B(X("Llamar al cliente: presupuesto","Call the customer: quote")+(s.quote?" ✔ "+s.quote.total+" €":""),()=>openUI("quote"));B(X("Llamar al cliente: ya está listo","Call the customer: it's ready"),()=>{if(callCustomer3d())return true})}return o}
+ if(k.startsWith("box:")){const p=k.slice(4);if(p==="paste"){B(X("Pasta térmica: se usa directamente sobre la CPU","Thermal paste: used directly on the CPU"),()=>say("La pasta se aplica mirando a la CPU (sin disipador).","Apply paste while looking at the CPU (heatsink off)."))}else B(X("Coger una unidad","Take one unit"),()=>{if(!G||G.ph==="arrive"||G.ph==="talk")return say("No hay ningún equipo en el taller.","No machine in the workshop.");if(hand)return busy();if(A("take",p)){const it=G.s.bench[G.s.bench.length-1];hand={t:"item",id:it.id};sfx.pick()}},true);return o}
+ if(k==="shelf"){const it=handItem();if(it&&it.prod)B(X("Devolver al almacén","Return to stock"),()=>{G.s.bench=G.s.bench.filter(i=>i.id!==it.id);S.stock[it.prod]=(S.stock[it.prod]||0)+1;save();hand=null;sfx.drop()},true);return o}
+ if(!G)return o;
+ if(k.startsWith("obj:")){B(X("Coger","Pick up"),()=>{if(hand)return busy();const id=k.slice(4);hand=id==="panel"?{t:"panel"}:id==="cooler"?{t:"cooler"}:{t:"item",id};delete G.loose[id];sfx.pick()},true);return o}
+ if(k==="strap"){B(s.strap?X("Quitarte la pulsera","Take off the strap"):X("Ponerte la pulsera y pinzarla al chasis","Wear the strap and clip it to the chassis"),D("strap"));return o}
+ if(k==="tester"){B(X("Probar la fuente (24 pines al probador)","Test the PSU (24-pin to the tester)"),D("tester"));return o}
+ if(k==="monitor"){B(X("Entrar en la BIOS (SUPR al arrancar)","Enter BIOS (DEL at boot)"),D("bios"));B(X("Lanzar prueba de estrés","Run a stress test"),D("stress"));return o}
+ if(k==="case"){if(G.pcAt==="bench")B(X("Girar la torre","Turn the tower")+" (R)",()=>{rotPC();return true});B(X("Coger la torre","Pick up the tower"),pickPC,true);return o}
+ if(k==="power"){B(s.on?X("Apagar","Switch off"):X("Pulsar el botón de encendido","Press the power button"),D("boot"));B(X("Mantener pulsado (descargar condensadores)","Hold it down (drain capacitors)"),D("drain"));return o}
+ // ranuras vacías con una pieza en la mano
+ const hk=handKind();
+ if(hk&&SLOTK[hk]&&SLOTK[hk](k)){const it=handItem();
+  if(hk==="ram")B(X("Insertar el módulo en ","Insert the module into ")+L(NAMES[k]),()=>{if(A("ramIn",k,it.id)){hand=null;return true}},true);
+  if(hk==="gpu")B(X("Insertar la gráfica en la PCIe x16","Seat the card in the PCIe x16"),()=>{if(A("gpuIn",k,it.id)){hand=null;return true}},true);
+  if(hk==="ssd")B(X("Colocar el disco en la bahía","Place the drive in the bay"),()=>{if(A("ssdIn",k,it.id)){hand=null;return true}},true);
+  if(hk==="psu")B(X("Colocar la fuente","Fit the PSU"),()=>{if(A("psuIn",k,it.id)){hand=null;return true}},true);
+  if(hk==="cooler")B(X("Colocar el disipador recto","Place the heatsink straight"),()=>{if(A("mount")){hand=null;return true}},true);
+  if(hk==="panel")B(X("Poner la tapa y deslizarla","Fit and slide the panel"),()=>{if(A("panel")){hand=null;return true}},true);
+ }
  if(CONN[k]){const st=s.conn[k],c=CONN[k];
-  if(st==="on"||st==="loose"){b+=shuf([B("unplugOK",c.latch?X("Presionar la pestaña y soltar","Press the latch and release"):X("Tirar del conector","Pull by the connector")),B("unplugBAD",c.latch?X("Tirar fuerte del cable","Yank the cable"):X("Tirar de los cables","Pull the wires"))]).join("");if(st==="loose")b+=B("seat",X("Presionar a fondo hasta el clic","Push fully home until it clicks"))}
-  else if(st==="off")b+=B("plugin",X("Conectar hasta el clic","Connect until it clicks"))}
- else switch(k){
- case"cord":b+=B("cord",s.plugged?X("Desenchufar","Unplug"):X("Enchufar","Plug in"));break;
- case"video":b+=B("video",X("A la HDMI de la placa","To motherboard HDMI"),{p:"board"})+B("video",X("A la HDMI de la gráfica","To graphics HDMI"),{p:"gpu"});break;
- case"ts0":case"ts1":b+=B("ts",s.ts[+k[2]]?X("Desenroscar","Unscrew"):X("Atornillar","Screw in"),{id:k[2]});break;
- case"panel":b+=B("panel",s.panel?X("Deslizar y quitar la tapa","Slide off the panel"):X("Poner la tapa","Fit the panel"));break;
- case"gpuScrew":if(s.slot.gpu)b+=B("gpuScrew",s.gpuScrew?X("Quitar tornillo","Remove screw"):X("Poner tornillo","Fit screw"));break;
- case"psuScrews":b+=B("psuScrews",s.psuScrews?X("Quitar los 4 tornillos","Remove the 4 screws"):X("Poner los 4 tornillos","Fit the 4 screws"));break;
- case"cooler":{const c=s.cooler;b+=B("cleanOK",X("Aire comprimido sujetando las aspas","Compressed air holding the blades"))+B("cleanBAD",X("Aire comprimido a chorro","Compressed air, full blast"));
-  if(c.mounted)b+=B(c.tight?"loosen":"tighten",c.tight?X("Aflojar tornillos en cruz","Loosen screws crosswise"):X("Apretar tornillos en cruz","Tighten screws crosswise"))+B("lift",X("Girar y levantar el disipador","Twist and lift the heatsink"));
-  else b+=B("wipe",X("Limpiar pasta con alcohol isopropílico","Wipe paste with isopropyl alcohol"))+B("pasteOn",X("Aplicar pasta (guisante)","Apply paste (pea-size)"))+B("mount",X("Colocar el disipador","Place the heatsink"));break}
- case"gpu":if(s.slot.gpu)b+=B("gpuLatch",s.gpuLatch==="open"?X("Soltar pestaña de la ranura","Release slot latch"):X("Presionar pestaña de la ranura","Press slot latch"))+B("gpuOut",X("Extraer la gráfica","Remove the card"));else s.bench.filter(i=>i.kind==="gpu").forEach(i=>b+=B("gpuIn",X("Insertar: ","Insert: ")+INAME(i),{id:i.id}));break;
- case"ssd":if(s.slot.ssd)b+=B("ssdScrews",s.ssdScrews?X("Quitar tornillos","Remove screws"):X("Poner tornillos","Fit screws"))+B("ssdOut",X("Extraer SSD","Remove SSD"));else s.bench.filter(i=>i.kind==="ssd").forEach(i=>b+=B("ssdIn",X("Colocar: ","Place: ")+INAME(i),{id:i.id}));break;
- case"psu":if(s.slot.psu)b+=B("psuOut",X("Extraer la fuente","Remove the PSU"))+B("psuOpen",X("Abrir la fuente para mirar dentro","Open the PSU to look inside"));else s.bench.filter(i=>i.kind==="psu").forEach(i=>b+=B("psuIn",X("Colocar: ","Fit: ")+INAME(i),{id:i.id}));break;
- default:if(/^r\d$/.test(k)){b+=B("clips",s.clip[k]==="open"?X("Cerrar clips","Close clips"):X("Abrir clips","Open clips"));if(s.slot[k])b+=B("ramOut",X("Extraer módulo","Remove module"));else s.bench.filter(i=>i.kind==="ram").forEach(i=>b+=B("ramIn",X("Insertar: ","Insert: ")+INAME(i)+(i.bad===true&&false?"":""),{id:i.id}))}
+  if(st==="on"||st==="loose"){sh([[c.latch?X("Presionar la pestaña y soltar","Press the latch and release"):X("Tirar del conector","Pull by the connector"),"unplugOK"],[c.latch?X("Tirar fuerte del cable","Yank the cable"):X("Tirar de los cables","Pull the wires"),"unplugBAD"]]).forEach(([t,x])=>B(t,D(x)));if(st==="loose")B(X("Presionar a fondo hasta el clic","Push fully home until it clicks"),D("seat"))}
+  else if(st==="off")B(X("Conectar hasta el clic","Connect until it clicks"),D("plugin"));return o}
+ const out=(x,f)=>()=>{if(hand)return busy();if(A(x,k)){f();sfx.pick();return true}};
+ switch(k){
+ case"cord":B(s.plugged?X("Desenchufar","Unplug"):X("Enchufar","Plug in"),D("cord"));break;
+ case"video":B(X("Conectar el HDMI a la placa base","Plug HDMI into the motherboard"),D("video","board"));if(s.slot.gpu)B(X("Conectar el HDMI a la gráfica","Plug HDMI into the graphics card"),D("video","gpu"));break;
+ case"ts0":case"ts1":B(s.ts[+k[2]]?X("Desenroscar","Unscrew"):X("Atornillar","Screw in"),D("ts",k,k[2]));break;
+ case"panel":B(X("Deslizar y quitar la tapa","Slide off the panel"),out("panel",()=>{hand={t:"panel"}}),true);break;
+ case"gpuScrew":B(s.gpuScrew?X("Quitar el tornillo","Remove the screw"):X("Poner el tornillo","Fit the screw"),D("gpuScrew"));break;
+ case"psuScrews":B(s.psuScrews?X("Quitar los 4 tornillos","Remove the 4 screws"):X("Poner los 4 tornillos","Fit the 4 screws"),D("psuScrews"));break;
+ case"cooler":{const c=s.cooler;sh([[X("Aire comprimido sujetando las aspas","Compressed air holding the blades"),"cleanOK"],[X("Aire comprimido a chorro","Compressed air, full blast"),"cleanBAD"]]).forEach(([t,x])=>B(t,D(x)));
+  if(c.mounted){B(c.tight?X("Aflojar tornillos en cruz","Loosen screws crosswise"):X("Apretar tornillos en cruz","Tighten screws crosswise"),D(c.tight?"loosen":"tighten"));B(X("Girar y levantar el disipador","Twist and lift the heatsink"),out("lift",()=>{hand={t:"cooler"}}),true)}
+  else{B(X("Limpiar pasta con alcohol isopropílico","Wipe paste with isopropyl alcohol"),D("wipe"));B(X("Aplicar pasta (tamaño guisante)","Apply paste (pea-size)"),D("pasteOn"))}break}
+ case"gpu":if(s.slot.gpu){B(s.gpuLatch==="open"?X("Soltar la pestaña de la ranura","Release the slot latch"):X("Presionar la pestaña de la ranura","Press the slot latch"),D("gpuLatch"));B(X("Extraer la gráfica","Remove the card"),out("gpuOut",()=>{hand={t:"item",id:G.s.bench[G.s.bench.length-1].id}}),true)}break;
+ case"ssd":if(s.slot.ssd){B(s.ssdScrews?X("Quitar tornillos","Remove screws"):X("Poner tornillos","Fit screws"),D("ssdScrews"));B(X("Extraer el SSD","Remove the SSD"),out("ssdOut",()=>{hand={t:"item",id:G.s.bench[G.s.bench.length-1].id}}),true)}break;
+ case"psu":if(s.slot.psu){B(X("Extraer la fuente","Remove the PSU"),out("psuOut",()=>{hand={t:"item",id:G.s.bench[G.s.bench.length-1].id}}),true);B(X("Abrir la fuente para mirar dentro","Open the PSU to look inside"),D("psuOpen"))}break;
+ default:if(/^r\d$/.test(k)){B(s.clip[k]==="open"?X("Cerrar clips","Close clips"):X("Abrir clips","Open clips"),D("clips"));if(s.slot[k])B(X("Extraer el módulo","Remove the module"),out("ramOut",()=>{hand={t:"item",id:G.s.bench[G.s.bench.length-1].id}}),true)}
  }
- const pk=CONN[k]?CONN[k].ph:PHK[k];
- return `${photo(pk)}<b>${esc(nm)}</b><div style="margin:4px 0">${esc(look(k))}</div><div class="acts">${b}</div>`;
+ return o;
 }
+const descOf=k=>{if(!G)return"";if(k==="case"||k==="power")return G.s.on?X("Encendido.","On."):X("Apagado.","Off.");if(k==="strap")return G.s.strap?X("La llevas puesta.","You're wearing it."):"";if(k==="cust")return"";if(k.startsWith("obj:")||k.startsWith("box:")||k.startsWith("pkg:"))return"";if(NAMES[k]||CONN[k])return look(k);return""};
 
-/* ============ tutor ============ */
-function tutor(){
+/* ---------- apuntar ---------- */
+const ray=new THREE.Raycaster();ray.far=2.1;const C0=new THREE.Vector2(0,0);
+let aim=null,aimPt=null,aimSurf=null,sel=0;
+function hsOf(o){while(o){if(o.userData.hs)return o.userData.hs;if(o.userData.surf)return null;o=o.parent}return null}
+function updAim(){ray.setFromCamera(C0,cam);ray.far=zoom?2.6:2.1;const hits=ray.intersectObjects(scene.children,true).filter(h=>{let o=h.object;while(o){if(o===handG||o===ghost)return false;o=o.parent}return h.object.visible!==false||h.object.material===M.hot});
+ let a=null,pt=null,surf=null;for(const h of hits){if(h.object.material===M.hot||h.object.userData.hs){a=h.object.userData.hs||hsOf(h.object);pt=h.point;break}const hs=hsOf(h.object);if(hs){a=hs;pt=h.point;break}if(h.object.userData.surf){surf={k:h.object.userData.surf,p:h.point,n:h.face?h.face.normal:null};break}if(h.object.isMesh)break}
+ if(a!==aim)sel=0;aim=a;aimPt=pt;aimSurf=surf}
+
+/* ---------- fantasma al encajar ---------- */
+let ghost=null;
+function updGhost(){const hk=handKind();const want=aim&&hk&&SLOTK[hk]&&G&&G.pcAt==="bench"&&SLOTK[hk](aim)&&aim!=="panelSlot"?aim:hk==="panel"&&aim==="panelSlot"?"panelSlot":null;
+ if(!want){if(ghost){pcRoot.remove(ghost);ghost=null}return}
+ if(ghost&&ghost.userData.k===want+hk)return;if(ghost)pcRoot.remove(ghost);
+ const it=handItem();const m=hk==="panel"?panelM():hk==="cooler"?coolerM(G.s.cooler):partM(it);const bad=it&&((it.kind==="ram"&&it.ddr!==4)||(it.kind==="ssd"&&it.form==="m2"));
+ m.traverse(o=>{if(o.isMesh){o.material=bad?M.ghostBad:M.ghost;o.castShadow=false}});place(m,slotT(want==="panelSlot"?"panelSlot":hk==="ram"?want:hk));m.userData.k=want+hk;ghost=m;pcRoot.add(m)}
+
+/* ---------- mano ---------- */
+let handBuilt=null;
+function buildHand(){const key=hand?JSON.stringify(hand)+ver:"";if(key===handBuilt)return;handBuilt=key;
+ if(pcRoot.parent===handG&&(!hand||hand.t!=="pc")){handG.remove(pcRoot);scene.add(pcRoot)}
+ for(const c of[...handG.children])if(c!==pcRoot)handG.remove(c);
+ if(!hand)return;
+ if(hand.t==="pc"){handG.add(pcRoot);pcRoot.position.set(.02,-.5,-.62);pcRoot.rotation.set(0,-Math.PI/2+.25,0);return}
+ const it=handItem();const k=handKind();const m=k==="panel"?panelM():k==="cooler"?coolerM(G.s.cooler):partM(it);const w=new THREE.Group();w.add(m);
+ const cfg={ram:[.12,-.1,-.25,.3,-.5,0],gpu:[.13,-.15,-.36,.5,-.4,0],psu:[.15,-.2,-.4,.2,-.4,0],ssd:[.12,-.12,-.3,.6,-.3,0],cooler:[.13,-.15,-.33,.1,-.5,0],panel:[.2,-.28,-.55,0,-.2,0]}[k]||[.12,-.12,-.3,0,0,0];
+ w.position.set(cfg[0],cfg[1],cfg[2]);w.rotation.set(cfg[3],cfg[4],cfg[5]);w.traverse(o=>{if(o.isMesh){o.castShadow=false;o.renderOrder=5}});handG.add(w)}
+
+/* ---------- la torre: coger, dejar, girar ---------- */
+function pickPC(){const s=G.s;if(hand)return busy();
+ if(s.plugged)return blk("Desenchufa antes el cable de corriente (parte trasera; R para girar la torre).","Unplug the power cord first (at the back; R turns the tower).");
+ if(!s.panel||!s.ts[0]||!s.ts[1])return blk("Cierra el equipo (tapa y sus dos tornillos) antes de moverlo.","Close the machine (panel and both screws) before moving it.");
+ if(looseList().length&&G.pcAt==="bench"&&G.ph!=="pickup"){}
+ hand={t:"pc"};G.pcAt="hand";sfx.pick();return true}
+function dropPC(where){if(where!=="bench"&&where!=="counter")return blk("Deja la torre sobre la mesa del taller o sobre el mostrador.","Put the tower on the workshop bench or on the counter.");
+ hand=null;G.pcAt=where;const s=G.s;
+ if(where==="bench"){s.plugged=true;s.on=false;G.screen=null;log("info","Dejas la torre en la alfombrilla antiestática y la conectas al banco de pruebas (corriente y monitor) tal como venía.","You put the tower on the anti-static mat and connect it to the test bench (power and monitor) as it came.")}
+ else{s.plugged=false;log("info","Dejas la torre sobre el mostrador.","You put the tower on the counter.")}
+ sfx.drop();return true}
+function rotPC(){if(!G||G.pcAt!=="bench")return;G.rot=(G.rot+1)%4;tone(300,.05,"triangle",.04)}
+
+/* ---------- ejecutar ---------- */
+function doAct(i){if(!aim)return;const list=acts(aim);const a=list[i];if(!a)return;au();
+ const before=G?G.s.log.length:0;const r=a.f();ver++;after(before)}
+function after(before){if(G&&G.s.last&&G.s.last!==lastBoot){lastBoot=G.s.last;const r=lastBoot;if(r.beep)beeps(3,/larg|long/.test(r.beep));else if(r.led)tone(1000,.12,"square",.04)}save()}
+let lastBoot=null;
+function primary(){au();
+ if(hand&&hand.t==="pc"){if(aimSurf)dropPC(aimSurf.k);else blk("Mira a la mesa del taller o al mostrador para dejar la torre.","Look at the workshop bench or the counter to put the tower down.");ver++;return}
+ if(aim){const list=acts(aim);if(hand){const ins=list.find(a=>a.ins);if(ins){ins.f();ver++;after();return}}if(list.length){doAct(Math.min(sel,list.length-1));return}}
+ if(hand&&aimSurf)dropAt(aimSurf);
+}
+function dropAt(sf){if(!hand||hand.t==="pc")return;const key=hand.t==="item"?hand.id:hand.t;if(sf.n&&sf.n.y<.5)return;G.loose[key]={p:sf.p.clone(),ry:P.yaw+Math.PI};hand=null;ver++;sfx.drop()}
+function dropHere(){if(!hand)return;if(hand.t==="pc"){if(aimSurf)dropPC(aimSurf.k);else blk("Mira a la mesa del taller o al mostrador.","Look at the bench or the counter.");ver++;return}
+ if(aimSurf)return dropAt(aimSurf);const key=hand.t==="item"?hand.id:hand.t;const p=P.p.clone().add(V(-Math.sin(P.yaw)*.5,0,-Math.cos(P.yaw)*.5));p.y=0;G.loose[key]={p,ry:P.yaw};hand=null;ver++;sfx.drop()}
+
+/* ---------- flujo de clientes ---------- */
+let nextAt=0;
+function spawnCase(){let pool=CASES.filter(c=>c.d<=tier()&&!S.seen.includes(c.id));if(!pool.length)pool=CASES.filter(c=>c.d<=tier());const c=pool[Math.random()*pool.length|0];
+ G={c,s:newPC(c),ph:"arrive",chat:[],asked:[],notes:[],repAdj:0,screen:null,res:null,exp:null,pcAt:"none",rot:0,loose:{},sh:{}};if(G.s.slot.r4)G.s.slot.r4.stk=true;
+ hand=null;lastLog=0;ver++;c.intro.forEach(t=>G.chat.push({w:"c",t}));
+ custEnter(c.who,()=>{cust.at=true;G.ph="talk";toast("big","🔔 "+X(`${c.who.n} te espera en el mostrador.`,`${c.who.n} is waiting at the counter.`))})}
+function callCustomer3d(){const s=G.s;if(G.ph==="pickup"||G.ph==="deliver")return blk("El cliente ya viene de camino.","The customer is already on the way.");
+ if(!s.quote)return blk("Antes de entregar, el cliente debe aceptar un presupuesto (aunque sea solo mano de obra).","Before handover, the customer must accept a quote (even labour only).");
+ if(!s.panel||!s.ts[0]||!s.ts[1])return blk("Cierra el equipo: tapa puesta y sus dos tornillos traseros.","Close the PC: panel on and both rear screws in.");
+ if(!s.slot.psu||!s.slot.ssd||(s.hadGpu&&!s.slot.gpu)||!s.cooler.mounted)return blk("Faltan piezas por montar en el equipo.","Some parts still need to be refitted.");
+ G.ph="pickup";log("ok","📞 Llamas al cliente: viene a recogerlo. Lleva la torre al mostrador.","📞 You call the customer: they're coming to collect it. Take the tower to the counter.");
+ setTimeout(()=>custEnter(G.c.who,()=>{cust.at=true;G.chat.push({w:"c",t:["¡Hola otra vez! Me ha llamado, ¿ya está? ¿Qué le pasaba?","Hello again! You called — is it ready? What was wrong with it?"]});toast("big","🔔 "+X(`${G.c.who.n} ha llegado a por su equipo.`,`${G.c.who.n} has come to collect the machine.`))}),2500);return true}
+function finishCase(){const r=G.res;G.pcAt="none";hand=null;G.loose={};G.s.bench=[];ver++;custLeave(()=>{G=null;ver++;nextAt=performance.now()+6000});closeUI()}
+function openPkg(i){const p=S.pend[i];if(!p||p.at>Date.now())return;Object.keys(p.c).forEach(k=>{if(p.c[k])S.stock[k]=(S.stock[k]||0)+p.c[k]*(PROD[k].uses||1)});S.pend.splice(i,1);save();toast("ok","📦 "+X("Paquete abierto: piezas en la estantería del almacén.","Parcel opened: parts on the stock shelf."));sfx.pick();ver++}
+
+/* ---------- tutor / objetivo ---------- */
+function goal(){
+ if(!G)return X("Espera al siguiente cliente… Mientras, puedes pedir piezas en el ordenador de pedidos.","Wait for the next customer… Meanwhile you can order parts at the ordering computer.");
  const s=G.s;
- if(!s.last)return X("Primero reproduce el fallo: con el equipo cerrado y enchufado, pulsa «Encender» y observa LEDs, ventiladores, pitidos y pantalla.","First reproduce the fault: closed and plugged in, press «Power on» and watch LEDs, fans, beeps and screen.");
+ if(G.ph==="arrive")return X("Un cliente está entrando en la tienda.","A customer is coming in.");
+ if(G.ph==="talk")return X("Ve al mostrador y habla con el cliente (míralo y pulsa E). Pregunta para anotar pistas en el resguardo.","Go to the counter and talk to the customer (look at them, press E). Ask questions to note clues.");
+ if(G.ph==="result")return"";
+ if(G.ph==="pickup"||G.ph==="deliver"){if(G.pcAt!=="counter")return X("El cliente viene a recogerlo: desenchufa la torre y llévala al mostrador.","The customer is coming: unplug the tower and take it to the counter.");return X("Habla con el cliente y explícale qué le pasaba.","Talk to the customer and explain what was wrong.")}
+ if(G.pcAt==="counter")return X("Coge la torre del mostrador (E) y llévala a la mesa del taller.","Pick up the tower from the counter (E) and take it to the workshop bench.");
+ if(G.pcAt==="hand")return X("Mira a la alfombrilla de la mesa del taller y haz clic para dejar la torre.","Look at the bench mat and click to put the tower down.");
+ if(!S.guide)return X("Diagnostica y repara. Teléfono: presupuesto y aviso al cliente.","Diagnose and repair. Phone: quote and call the customer.");
+ if(!s.last)return X("Reproduce el fallo: pulsa el botón de encendido del frontal y observa LED, ventiladores, pitidos y el monitor.","Reproduce the fault: press the front power button and watch LED, fans, beeps and the monitor.");
  if(s.on&&!s.panel)return X("Está encendido con la tapa abierta: apágalo y desenchúfalo antes de tocar nada.","It's on with the panel off: switch it off and unplug before touching anything.");
- if(!s.quote)return L(G.c.hint)+" "+X("Cuando sepas qué falla, da presupuesto (aunque solo sea mano de obra).","Once you know the fault, send a quote (even if it's only labour).");
- if(G.c.need.some(k=>CAT[k].kind)&&!s.bench.some(i=>i.prod)&&!["r1","r2","r3","r4","psu","ssd"].some(k=>s.slot[k]&&s.slot[k].prod))return X("Necesitas una pieza nueva: mira tu almacén o pídela por internet (comprueba que sea compatible).","You need a new part: check your stock or order it online (make sure it's compatible).");
- if(issues(s).length){if(s.panel&&G.c.id!=="vid")return X("Para abrirlo: desenchúfalo, pulsa «Descargar», ponte la pulsera y quita los dos tornillos traseros de la tapa.","To open it: unplug, press «Drain», wear the strap and undo the two rear panel screws.");return L(G.c.hint)}
- if(!s.panel||!s.ts[0]||!s.ts[1])return X("¡Parece arreglado! Pon la tapa y sus tornillos. Después enciéndelo para comprobarlo.","Looks fixed! Fit the panel and its screws. Then power on to check.");
- return X("Comprueba que arranca y avisa al cliente para la entrega.","Check it boots and call the customer for pickup.");
+ if(!s.quote)return L(G.c.hint)+" "+X("Cuando sepas qué falla, da presupuesto con el teléfono de la mesa.","Once you know the fault, send a quote with the bench phone.");
+ if(G.c.need.some(k=>CAT[k].kind)&&!s.bench.some(i=>i.prod)&&!["r1","r2","r3","r4","psu","ssd"].some(k=>s.slot[k]&&s.slot[k].prod))return X("Necesitas una pieza nueva: mira la estantería del almacén (derecha) o pídela en el ordenador de pedidos (izquierda). Comprueba que sea compatible.","You need a new part: check the stock shelf (right) or order it at the ordering computer (left). Make sure it's compatible.");
+ if(issues(s).length){if(s.panel&&G.c.id!=="vid")return X("Para abrirlo: gira la torre (R), desenchufa el cable de corriente, mantén pulsado el botón de encendido para descargar, ponte la pulsera y quita los dos tornillos traseros de la tapa.","To open it: turn the tower (R), unplug the power cord, hold the power button to drain, wear the strap and remove the two rear panel screws.");return L(G.c.hint)}
+ if(!s.panel||!s.ts[0]||!s.ts[1])return X("¡Parece arreglado! Pon la tapa y sus tornillos y enciéndelo para comprobarlo.","Looks fixed! Fit the panel and its screws and power on to check.");
+ return X("Comprueba que arranca y llama al cliente por teléfono para la entrega.","Check it boots and phone the customer for pickup.");
 }
 
-/* ============ vistas ============ */
-const head=()=>`<header><div class="brand">🛠️ SMR Tech<small>${X("Tienda-taller · 1.º SMR","Repair shop · 1st-year SMR")}</small></div><div class="hb"><button class="chip ${S.guide?"on":""}" data-a="guide">🎓 Tutor: ${S.guide?"ON":"OFF"}</button><button class="chip" data-a="lang">${S.lang==="es"?"ES · EN":"EN · ES"}</button></div></header>`;
-const stars=()=>{const n=Math.round(S.rep/20);return "★".repeat(n)+"☆".repeat(5-n)};
-function home(){
- return `<div class="card"><h1>${X("Elige asignatura","Choose a subject")}</h1>
- <div class="stats"><div class="st"><b>${S.money} €</b><span>${X("Caja","Cash")}</span></div><div class="st"><b>${stars()}</b><span>${X("Reputación","Reputation")} ${S.rep}/100</span></div><div class="st"><b>${S.fixed}</b><span>${X("Reparados","Repaired")}</span></div><div class="st"><b>${S.failed}</b><span>${X("Clientes perdidos","Lost customers")}</span></div></div>
- <div class="grid"><button class="subj" data-a="play"><div class="em">🔧</div><b>${X("Montaje y Mantenimiento","Assembly & Maintenance")}</b><div class="mut" style="font-size:13px">${X("Abre tu tienda: atiende clientes, diagnostica, presupuesta, repara y entrega.","Open your shop: serve customers, diagnose, quote, repair and hand over.")}</div><div style="margin-top:8px"><span class="btn" style="padding:6px 12px">${X("Abrir la tienda","Open the shop")}</span></div></button>
- ${[["🌐",["Redes","Networks"]],["💽",["Sistemas Operativos","Operating Systems"]]].map(([e,n])=>`<div class="subj lock"><div class="em">${e}</div><b>${L(n)}</b><div class="mut" style="font-size:13px">${X("Próximamente","Coming soon")}</div></div>`).join("")}</div>
- <div class="acts"><button class="btn sec sm" data-a="shop">🛒 ${X("Tienda online de piezas","Online parts store")}</button><button class="btn sec sm" data-a="stock">📦 ${X("Mi almacén","My stock")}</button></div>
- <div class="mut" style="font-size:13px;margin-top:10px">${X("Con más reputación llegan clientes con averías más difíciles.","Higher reputation brings harder repairs.")}</div>
- <button class="linkb" data-a="credits">${X("Créditos de imágenes","Image credits")}</button> · <button class="linkb" data-a="reset">${X("Borrar progreso","Reset progress")}</button></div>`;
-}
-const hud=()=>`<div class="hud"><button class="chip" data-a="home">← ${X("Inicio","Home")}</button><span class="pill">💶 ${S.money} €</span><span class="pill">${stars()} ${S.rep}</span><span class="pill">👤 ${G.c.who.n}</span></div>`;
-const chatHTML=()=>G.chat.map(m=>`<div class="bub ${m.w}"><b>${m.w==="c"?esc(G.c.who.n):X("Tú","You")}</b>${esc(L(m.t))}</div>`).join("");
-const notesHTML=()=>`<div class="notes"><b>📝 ${X("Resguardo · notas","Work order · notes")}</b>${G.notes.length?`<ul>${G.notes.map(n=>`<li>${esc(L(n))}</li>`).join("")}</ul>`:`<span>${X("Pregunta al cliente para anotar pistas.","Ask the customer to note clues.")}</span>`}</div>`;
-function shopView(){
- const c=G.c;let ch="";
- if(G.ph==="shop")ch=c.qs.map((qq,i)=>G.asked.includes(i)?"":`<button class="btn sec sm" data-a="ask" data-i="${i}">🗣️ ${esc(L(qq.q))}</button>`).join("")+`<button class="btn sm" data-a="takein">📥 ${X("Recoger el equipo y hacer el resguardo","Take the PC and write the work order")}</button>`;
- else if(G.ph==="deliver")ch=G.exp.map(i=>`<button class="btn sec sm" style="text-align:left" data-a="explain" data-i="${i}">💬 ${esc(L(c.exp[i]))}</button>`).join("");
- return `<div class="shopgrid"><div class="scene">${shopSVG()}</div><div class="card"><div class="dlg" id="dlg">${chatHTML()}</div><div class="choices">${ch}</div>${G.ph==="shop"?`<div style="margin-top:10px">${notesHTML()}</div>`:""}</div></div>`;
-}
-function benchView(){
- const s=G.s,sc=G.screen;
- const mon=sc?`<div class="mon ${sc.led?"lit":""}"><div class="mt">${esc(L(sc.t))}${sc.beep?" · 🔊 "+esc(sc.beep):""}</div>${sc.lines.map(l=>`<div>${esc(l)}</div>`).join("")}${sc.led!==undefined?`<div class="leds">${sc.led?"🟢":"⚫"} LED · ${sc.fan?"🌀":"⏹️"} ${X("ventiladores","fans")}</div>`:""}</div>`:`<div class="mon"><div class="mt">${X("Monitor del taller","Workshop monitor")}</div>${X("Apagado","Off")}</div>`;
- const T=(x,t,on)=>`<button class="chip ${on?"on":""}" data-a="do" data-x="${x}">${t}</button>`;
- const bench=s.bench.map(i=>esc(INAME(i))).join(" · ")||"—";
- return `<div class="work"><div><div class="card"><div class="tabs"><button class="chip ${s.view==="back"?"on":""}" data-a="view" data-p="back">${X("Vista trasera","Rear view")}</button><button class="chip ${s.view==="int"?"on":""}" data-a="view" data-p="int">${X("Lateral / interior","Side / interior")}</button></div>
- <div class="pc">${s.view==="back"?backview():interior()}</div>
- <div class="card" style="background:var(--card2);margin:8px 0 0">${partPanel()}</div>
- <div class="tb">${T("boot",s.on?"⏹️ "+X("Apagar","Power off"):"▶️ "+X("Encender","Power on"),s.on)}${T("drain","⚡ "+X("Descargar (botón, desenchufado)","Drain (button, unplugged)"),s.drained)}${T("strap","🧤 "+X("Pulsera ESD","ESD strap")+(s.strap?" ✔":""),s.strap)}${T("bios","⚙️ BIOS")}${T("tester","📟 "+X("Probador de fuentes","PSU tester"))}${T("stress","🔥 "+X("Prueba de estrés","Stress test"))}</div>
- <div class="mut" style="font-size:13px;margin-top:8px">🧰 ${X("Mesa antiestática","Anti-static mat")}: ${bench}</div>
- <div class="acts"><button class="btn sec sm" data-a="shop">🛒 ${X("Pedir piezas por internet","Order parts online")}</button><button class="btn sec sm" data-a="stock">📦 ${X("Mi almacén","My stock")} (${Object.values(S.stock).reduce((a,b)=>a+b,0)})</button></div>
- </div>${notesHTML()}</div>
- <div>${S.guide?`<div class="guide"><b>🎓 Tutor</b><br>${esc(tutor())}</div>`:""}<div class="card">${mon}</div>
- <div class="card"><div class="acts" style="margin-top:0"><button class="btn sec" data-a="quote">🧾 ${X("Presupuesto","Quote")}${s.quote?" ✔ "+s.quote.total+" €":""}</button><button class="btn" data-a="call">📞 ${X("Avisar al cliente","Call the customer")}</button></div></div>
- <div class="card"><b>${X("Bitácora","Log")}</b>${s.log.slice(-8).reverse().map(l=>`<div class="lg ${l.k}">${esc(L(l.t))}</div>`).join("")}</div></div></div>`;
-}
-function resultView(){
- const r=G.res,c=G.c;
- return `<div class="card res ${r.fixed?"ok":"ko"}"><h2>${r.fixed?"✅ "+X("Reparación entregada","Repair delivered"):"❌ "+X("El cliente se va sin pagar","The customer leaves without paying")}</h2>
- <div class="stats"><div class="st"><b>${r.paid} €</b><span>${X("Cobrado","Charged")}</span></div><div class="st"><b>-${r.cost} €</b><span>${X("Piezas usadas (ya pagadas)","Parts used (already paid)")}</span></div>${r.dmg?`<div class="st"><b>-${r.dmg} €</b><span>${X("Daños","Damage")}</span></div>`:""}<div class="st"><b>${r.rep>=0?"+":""}${r.rep}</b><span>${X("Reputación","Reputation")}</span></div><div class="st"><b>${G.s.viol.length}</b><span>${X("Fallos de seguridad o técnica","Safety/technique slips")}</span></div></div>
- ${r.I.length?`<div class="guide">${X("Pendiente: ","Pending: ")}${esc(r.I.join("; "))}</div>`:""}
- <div class="guide"><b>${X("Lo que le pasaba","What was wrong")}</b><br>${esc(L(c.exp[0]))}</div>
- <button class="btn" data-a="next">🚪 ${X("Siguiente cliente","Next customer")}</button> <button class="btn sec" data-a="home">${X("Cerrar la tienda","Close the shop")}</button></div>`;
-}
-function modalHTML(){
- if(!modal)return"";
- if(modal.k==="shop")return shopModal();
- if(modal.k==="stock")return stockModal();
- if(modal.k==="credits"){const ks=Object.keys(PH);return `<div class="modal"><div class="card"><h2>${X("Créditos de imágenes","Image credits")}</h2>${ks.length?ks.map(k=>`<div class="lg">${esc(PH[k].a)} · ${esc(PH[k].l)}<br><small class="mut">${esc(PH[k].src||"")}</small></div>`).join(""):X("Ilustraciones vectoriales propias.","Original vector illustrations.")}<div class="acts"><button class="btn" data-a="close">OK</button></div></div></div>`}
- const s=G.s,sel=modal.sel,tot=LABOR+Object.keys(sel).filter(k=>sel[k]).reduce((a,k)=>a+CAT[k].p,0),lock=!!s.quote;
- return `<div class="modal"><div class="card"><h2>🧾 ${X("Presupuesto para ","Quote for ")}${esc(G.c.who.n)}</h2>
- <div class="qrow"><div class="ph"></div><span>${X("Diagnóstico y mano de obra","Diagnosis and labour")}</span><b>${LABOR} €</b></div>
- ${Object.keys(CAT).map(k=>`<label class="qrow">${PH[CAT[k].ph]?`<img src="${PH[CAT[k].ph].f}" alt="">`:`<div class="ph"></div>`}<span>${esc(L(CAT[k].n))}</span><b>${CAT[k].p} €</b><input type="checkbox" data-a="qsel" data-p="${k}" ${sel[k]?"checked":""} ${lock?"disabled":""}></label>`).join("")}
- <h2 style="text-align:right">Total: ${tot} €</h2>
- ${modal.reply?`<div class="bub c" style="max-width:100%"><b>📞 ${esc(G.c.who.n)}</b>${esc(L(modal.reply.t))}</div>`:""}
- <div class="acts">${lock?"":`<button class="btn" data-a="qsend">📞 ${X("Llamar y proponer","Call and propose")}</button>`}<button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div></div>`;
-}
-function shopModal(){
- const c=modal.cart,sub=Object.keys(c).reduce((a,k)=>a+c[k]*PROD[k].p,0),n=Object.values(c).reduce((a,b)=>a+b,0),ship=n?SHIP[modal.ship].p:0,tot=sub+ship;
- return `<div class="modal"><div class="card"><h2>🛒 TecnoPiezas Pro · ${X("tienda online para talleres","online trade store")}</h2><div class="mut" style="font-size:13px">${X("Caja de la tienda","Shop cash")}: <b>${S.money} €</b></div>
- ${Object.keys(PROD).map(k=>{const P=PROD[k];return `<div class="qrow">${PH[P.ph]?`<img src="${PH[P.ph].f}" alt="">`:`<div class="ph"></div>`}<span><b>${esc(L(P.n))}</b><br><small class="mut">${esc(L(P.d))}</small></span><b>${P.p} €</b><button class="chip" data-a="cart" data-p="${k}" data-id="-1">−</button><b>${c[k]||0}</b><button class="chip" data-a="cart" data-p="${k}" data-id="1">+</button></div>`}).join("")}
- <div style="margin-top:8px">${Object.keys(SHIP).map(k=>`<label class="qrow"><input type="radio" name="ship" data-a="ship" data-p="${k}" ${modal.ship===k?"checked":""}><span>${esc(L(SHIP[k].n))}${k==="normal"&&scr==="game"&&G&&G.ph==="bench"?`<br><small class="mut">${X("El cliente tendrá que esperar un día más.","The customer will have to wait one more day.")}</small>`:""}</span><b>${SHIP[k].p} €</b></label>`).join("")}</div>
- <h2 style="text-align:right">Total: ${tot} €</h2>${modal.msg?`<div class="guide">${esc(L(modal.msg))}</div>`:""}
- <div class="acts"><button class="btn" data-a="buy" ${!n||tot>S.money?"disabled":""}>💳 ${X("Pagar pedido","Pay order")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div>${tot>S.money?`<div class="mut" style="font-size:13px;margin-top:6px">${X("No hay dinero suficiente en caja.","Not enough cash.")}</div>`:""}</div></div>`;
-}
-function stockModal(){
- const ks=Object.keys(S.stock).filter(k=>S.stock[k]>0),inBench=scr==="game"&&G&&G.ph==="bench";
- return `<div class="modal"><div class="card"><h2>📦 ${X("Mi almacén","My stock")}</h2>${ks.length?ks.map(k=>`<div class="qrow">${PH[PROD[k].ph]?`<img src="${PH[PROD[k].ph].f}" alt="">`:`<div class="ph"></div>`}<span><b>${esc(L(PROD[k].n))}</b><br><small class="mut">${esc(L(PROD[k].d))}</small></span><b>×${S.stock[k]}${k==="paste"?" "+X("usos","uses"):""}</b>${inBench&&k!=="paste"?`<button class="btn sec sm" data-a="do" data-x="take" data-p="${k}">${X("A la mesa","To the mat")}</button>`:""}</div>`).join(""):`<div class="mut">${X("El almacén está vacío. Pide piezas por internet.","Your stock is empty. Order parts online.")}</div>`}
- <div class="acts"><button class="btn sec" data-a="shop">🛒 ${X("Pedir por internet","Order online")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div></div>`;
-}
-function buy(){
- const c=modal.cart,n=Object.values(c).reduce((a,b)=>a+b,0);if(!n)return;
- const tot=Object.keys(c).reduce((a,k)=>a+c[k]*PROD[k].p,0)+SHIP[modal.ship].p;if(tot>S.money)return;
- S.money-=tot;Object.keys(c).forEach(k=>{if(c[k])S.stock[k]=(S.stock[k]||0)+c[k]*(PROD[k].uses||1)});
- const inCase=scr==="game"&&G&&G.ph==="bench";
- if(inCase){if(modal.ship==="normal"){G.repAdj-=2;log("info","📦 Pedido estándar: llega mañana. El cliente tendrá que esperar un día más.","📦 Standard order: arrives tomorrow. The customer will wait one more day.")}else log("info","📦 Pedido urgente: el mensajero lo trae en una hora.","📦 Express order: the courier brings it within an hour.")}
- modal={k:"stock"};save();
-}
-function render(){
- document.documentElement.lang=S.lang;
- const body=scr==="game"&&G?hud()+(G.ph==="bench"?benchView():G.ph==="result"?resultView()+shopView():shopView()):home();
- $app.innerHTML=head()+body+modalHTML();
- const d=document.getElementById("dlg");if(d)d.scrollTop=d.scrollHeight;
+/* ---------- interfaz (HUD) ---------- */
+const stars=()=>{const n=Math.round(S.rep/20);return"★".repeat(n)+"☆".repeat(5-n)};
+let lastLog=0,hudSig="";
+function toast(k,t){const d=document.createElement("div");d.className="toast "+k;d.textContent=t;$("toasts").appendChild(d);const n=$("toasts").children;while(n.length>5)n[0].remove();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),700)},k==="ko"?8000:5500)}
+function pumpLog(){if(!G)return;const l=G.s.log;for(;lastLog<l.length;lastLog++){const e=l[lastLog];toast(e.k,L(e.t));(sfx[e.k]||sfx.info)()}}
+function hud(){
+ const pend=S.pend.filter(p=>p.at>Date.now()),ready=S.pend.length-pend.length;
+ const st=`<span class="pill gold">💶 ${S.money} €</span><span class="pill">${stars()} ${S.rep}</span>${G?`<span class="pill">👤 ${esc(G.c.who.n)}</span>`:""}${G&&G.s.strap?`<span class="pill teal">🧤 ESD</span>`:""}${G&&G.s.quote?`<span class="pill">🧾 ${G.s.quote.total} €</span>`:""}${pend.length?`<span class="pill">🚚 ${Math.ceil((pend[0].at-Date.now())/1000)} s</span>`:""}${ready?`<span class="pill teal">📦 ${X("Paquete en la puerta","Parcel at the door")}</span>`:""}`;
+ const gl=goal();const ob=gl?`<b>${S.guide&&G&&G.ph==="bench"?"🎓 Tutor":X("Objetivo","Objective")}</b>${esc(gl)}`:"";
+ let pr="";if(aim&&!UI){const list=acts(aim);const ds=descOf(aim);pr=`<div class="nm">${esc(nameOf(aim))}</div>${ds?`<div class="ds">${esc(ds)}</div>`:""}<div class="ac">${list.map((a,i)=>`<div class="${i===Math.min(sel,list.length-1)?"s":""}"><kbd>${i+1}</kbd>${esc(a.t)}</div>`).join("")}</div>`}
+ else if(hand&&!UI&&aimSurf)pr=`<div class="ac"><div class="s"><kbd>Clic</kbd>${X("Dejar aquí","Put down here")}</div></div>`;
+ const hl=hand?"✋ "+(hand.t==="pc"?L(NM.case):hand.t==="panel"?L(NAMES.panel):hand.t==="cooler"?X("Disipador","Heatsink"):INAME(handItem()||{kind:"?"}))+` · <kbd>Q</kbd>${X("soltar","drop")}`:"";
+ const sig=st+ob+pr+hl+(UI?1:0)+locked+dragMode;if(sig===hudSig)return;hudSig=sig;
+ $("stats").innerHTML=st;$("obj").innerHTML=ob;$("obj").classList.toggle("hide",!ob);$("prompt").innerHTML=pr;$("cross").classList.toggle("on",!!aim);
+ $("handl").innerHTML=hl;$("handl").classList.toggle("hide",!hl);
+ const cm=$("clickme");cm.classList.toggle("hide",!!UI||locked||dragMode);cm.textContent=X("Haz clic para jugar","Click to play");
+ $("keys").innerHTML=`<kbd>WASD</kbd>${X("andar","walk")}<kbd>${X("Ratón","Mouse")}</kbd>${X("mirar","look")}<kbd>Clic</kbd>/<kbd>E</kbd>${X("usar","use")}<kbd>1-4</kbd>${X("acciones","actions")}<kbd>R</kbd>${X("girar torre","turn tower")}<kbd>Q</kbd>${X("soltar","drop")}<kbd>${X("Clic dcho.","Right-click")}</kbd>zoom<kbd>Tab</kbd>${X("notas","notes")}<kbd>Esc</kbd>${X("pausa","pause")}`;
 }
 
-/* ============ eventos ============ */
-function act(a,el){
- const p=el.dataset.p;
+/* ---------- monitor del banco ---------- */
+let scrSig="";
+function drawMon(){const sc=G&&G.pcAt==="bench"?G.screen:null;const sig=JSON.stringify(sc)+S.lang+(G&&G.pcAt);if(sig===scrSig)return;scrSig=sig;const g=monCv.getContext("2d"),w=monCv.width,h=monCv.height;
+ g.fillStyle="#000";g.fillRect(0,0,w,h);
+ if(!sc){g.fillStyle="#1e3a8a";g.fillRect(w/2-150,h/2-28,300,56);g.fillStyle="#fff";g.font="bold 24px Arial";g.textAlign="center";g.fillText(G&&G.pcAt==="bench"?X("SIN SEÑAL","NO SIGNAL"):X("Sin equipo conectado","No machine connected"),w/2,h/2+8)}
+ else{const bios=/BIOS/.test(sc.t[0]);g.fillStyle=bios?"#1d3f9e":"#000";g.fillRect(0,0,w,h);g.textAlign="left";g.fillStyle=bios?"#ffd34d":"#7dd3fc";g.font="bold 26px monospace";g.fillText(L(sc.t),20,40);g.font="21px monospace";
+  let y=82;const wrap=(t)=>{const words=String(t).split(" ");let line="";for(const wd of words){if(g.measureText(line+wd).width>w-40){g.fillText(line,20,y);y+=28;line=""}line+=wd+" "}g.fillText(line,20,y);y+=30};
+  g.fillStyle="#e5e7eb";sc.lines.forEach(wrap);if(sc.beep){g.fillStyle="#fbbf24";wrap("🔊 "+sc.beep)}
+  if(sc.led!==undefined){g.fillStyle=sc.led?"#22c55e":"#555";g.fillText((sc.led?"● LED":"○ LED")+"   "+(sc.fan?X("ventiladores girando","fans spinning"):X("ventiladores parados","fans stopped")),20,h-20)}}
+ monTex.needsUpdate=true}
+
+/* ---------- pantallas superpuestas ---------- */
+function openUI(k,o={}){UI=Object.assign({k},o);if(k==="quote")modal={k:"quote",sel:G.s.quote?Object.fromEntries(G.s.quote.items.map(x=>[x,true])):{},reply:null};if(k==="shop")modal={k:"shop",cart:{},ship:"urgent"};if(document.pointerLockElement)document.exitPointerLock();for(const k2 in keys)keys[k2]=false;drawUI();return true}
+function closeUI(){UI=null;modal=null;drawUI();lockIn()}
+function lockIn(){if(dragMode)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{dragMode=true})}catch(e){dragMode=true}}
+const chatH=()=>G.chat.slice(-6).map(m=>`<div class="bub ${m.w}"><b>${m.w==="c"?esc(G.c.who.n):X("Tú","You")}</b>${esc(L(m.t))}</div>`).join("");
+const notesH=()=>`<div class="notes"><b>📝 ${X("Resguardo · notas","Work order · notes")} — ${esc(G.c.who.n)}</b>${G.notes.length?`<ul>${G.notes.map(n=>`<li>${esc(L(n))}</li>`).join("")}</ul>`:`<div>${X("Pregunta al cliente para anotar pistas.","Ask the customer to note clues.")}</div>`}</div>`;
+const CTL=()=>`<div class="ctl"><kbd>WASD</kbd><span>${X("Andar (Mayús: correr)","Walk (Shift: run)")}</span><kbd>${X("Ratón","Mouse")}</kbd><span>${X("Mirar","Look around")}</span><kbd>Clic / E</kbd><span>${X("Usar / coger / encajar / dejar","Use / pick up / fit / put down")}</span><kbd>1-4 · ${X("rueda","wheel")}</kbd><span>${X("Elegir acción","Choose action")}</span><kbd>R</kbd><span>${X("Girar la torre en la mesa","Turn the tower on the bench")}</span><kbd>Q</kbd><span>${X("Soltar lo que llevas","Drop what you carry")}</span><kbd>${X("Clic derecho","Right-click")}</kbd><span>${X("Acercar la vista (zoom)","Zoom in")}</span><kbd>Tab</kbd><span>${X("Resguardo y bitácora","Work order and log")}</span></div>`;
+function drawUI(){const ov=$("ov");$("hud").classList.toggle("hide",!UI?false:UI.k==="title");if(!UI){ov.innerHTML="";hudSig="";return}
+ const k=UI.k;let h="";
+ if(k==="title")h=`<div class="scrim"></div><div class="panel"><div class="logo">SMR TECH<small>${X("SIMULADOR DE TIENDA-TALLER","REPAIR SHOP SIMULATOR")}</small></div>
+  <div class="stats"><div class="st"><b>${S.money} €</b><span>${X("Caja","Cash")}</span></div><div class="st"><b style="color:#fcd34d">${stars()}</b><span>${X("Reputación","Reputation")} ${S.rep}/100</span></div><div class="st"><b>${S.fixed}</b><span>${X("Reparados","Repaired")}</span></div><div class="st"><b>${S.failed}</b><span>${X("Clientes perdidos","Lost customers")}</span></div></div>
+  <div class="subj"><button class="sj on" data-a="play"><span class="em">🔧</span><b>${X("Montaje y Mantenimiento","Assembly & Maintenance")}</b><span class="mut sm">${X("Abre la tienda","Open the shop")} ▶</span></button>${[["🌐",["Redes","Networks"]],["💽",["Sistemas Operativos","Operating Systems"]]].map(([e,n])=>`<div class="sj lock"><span class="em">${e}</span><b>${L(n)}</b><span class="mut sm">${X("Próximamente","Coming soon")}</span></div>`).join("")}</div>
+  <button class="btn" data-a="play">▶ ${X("JUGAR","PLAY")}</button><button class="btn sec" data-a="guide">🎓 Tutor: ${S.guide?"ON":"OFF"}</button><button class="btn sec" data-a="lang">🌐 ${S.lang==="es"?"Español":"English"}</button><button class="btn sec sm2" data-a="reset">${X("Borrar progreso","Reset progress")}</button>
+  ${CTL()}<div class="mut sm" style="margin-top:10px">${X("Necesita teclado y ratón. ¿Estás en el móvil? Usa la","Needs keyboard and mouse. On a phone? Use the")} <a href="2d.html" style="color:#fbbf24">${X("versión clásica 2D","classic 2D version")}</a>.</div></div>`;
+ else if(k==="pause")h=`<div class="scrim"></div><div class="panel"><h1>${X("Pausa","Paused")}</h1><button class="btn" data-a="resume">▶ ${X("Continuar","Resume")}</button><button class="btn sec" data-a="guide">🎓 Tutor: ${S.guide?"ON":"OFF"}</button><button class="btn sec" data-a="lang">🌐 ${S.lang==="es"?"Español":"English"}</button><button class="btn sec" data-a="menu">🏠 ${X("Menú principal","Main menu")}</button>${CTL()}</div>`;
+ else if(k==="notes")h=`<div class="scrim"></div><div class="panel">${G?notesH():`<div class="notes">${X("No hay ningún resguardo abierto.","No open work order.")}</div>`}${G?`<h2 style="margin-top:14px">${X("Bitácora","Log")}</h2><div style="background:#f4f6f8;color:#1f2937;border-radius:6px;padding:6px 10px">${G.s.log.slice(-12).reverse().map(l=>`<div class="lg ${l.k}">${esc(L(l.t))}</div>`).join("")||"—"}</div>`:""}<div style="margin-top:12px"><button class="btn" data-a="close">OK (Tab)</button></div></div>`;
+ else if(k==="talk"){let ch="";
+  if(G.ph==="talk")ch=G.c.qs.map((q,i)=>G.asked.includes(i)?"":`<button data-a="ask" data-i="${i}">🗣️ ${esc(L(q.q))}</button>`).join("")+`<button class="go" data-a="takein">📥 ${X("Recoger el equipo y hacer el resguardo","Take the PC and write the work order")}</button>`;
+  else if(G.ph==="pickup"&&G.pcAt!=="counter")ch=`<div class="tip">${X("El cliente espera su equipo. Desenchufa la torre en el taller y tráela al mostrador.","The customer is waiting for the machine. Unplug the tower in the workshop and bring it to the counter.")}</div>`;
+  else if(G.ph==="deliver")ch=G.exp.map(i=>`<button data-a="explain" data-i="${i}">💬 ${esc(L(G.c.exp[i]))}</button>`).join("");
+  h=`<div class="dlg"><span class="who">${esc(G.c.who.n)}</span><div class="chat" id="chat">${chatH()}</div><div class="ch">${ch}<button data-a="close">↩ ${X("Salir de la conversación","Leave the conversation")}</button></div></div>`}
+ else if(k==="quote"){const s=G.s,sel=modal.sel,tot=LABOR+Object.keys(sel).filter(x=>sel[x]).reduce((a,x)=>a+CAT[x].p,0),lock=!!s.quote;
+  h=`<div class="scrim"></div><div class="panel"><h2>📞 ${X("Presupuesto para ","Quote for ")}${esc(G.c.who.n)}</h2>${notesH()}
+  <div class="qrow"><span>${X("Diagnóstico y mano de obra","Diagnosis and labour")}</span><b>${LABOR} €</b></div>
+  ${Object.keys(CAT).map(x=>`<label class="qrow"><span>${esc(L(CAT[x].n))}</span><b>${CAT[x].p} €</b><input type="checkbox" data-a="qsel" data-p="${x}" ${sel[x]?"checked":""} ${lock?"disabled":""}></label>`).join("")}
+  <h2 style="text-align:right;margin-top:8px">Total: ${tot} €</h2>${modal.reply?`<div class="bub c" style="max-width:100%"><b>📞 ${esc(G.c.who.n)}</b>${esc(L(modal.reply.t))}</div>`:""}
+  <div style="margin-top:10px">${lock?"":`<button class="btn" data-a="qsend">📞 ${X("Llamar y proponer","Call and propose")}</button>`}<button class="btn sec" data-a="close">${X("Colgar","Hang up")}</button></div></div>`}
+ else if(k==="shop"){const c=modal.cart,sub=Object.keys(c).reduce((a,x)=>a+c[x]*PROD[x].p,0),n=Object.values(c).reduce((a,b)=>a+b,0),ship=n?SHIP[modal.ship].p:0,tot=sub+ship;const sw={ram:"#1d4ed8",psu:"#1f2937",ssd:"#111827",paste:"#9ca3af"};
+  h=`<div class="scrim"></div><div class="panel web"><div class="bar"><i></i><i></i><i></i><span class="url">tecnopiezas-pro · ${X("portal para talleres","trade portal")}</span><button class="chip" data-a="close">✕</button></div><div class="in"><div class="hd"><b>TecnoPiezas Pro</b><span class="mut">${X("Caja de la tienda","Shop cash")}: <b style="color:#111">${S.money} €</b></span></div>
+  ${Object.keys(PROD).map(x=>{const P0=PROD[x];return `<div class="qrow"><div class="ph" style="background:${sw[P0.kind]}"></div><span><b>${esc(L(P0.n))}</b><br><small class="mut">${esc(L(P0.d))} · ${X("en almacén","in stock")}: ${S.stock[x]||0}</small></span><b>${P0.p} €</b><button class="chip" data-a="cart" data-p="${x}" data-i="-1">−</button><b>${c[x]||0}</b><button class="chip" data-a="cart" data-p="${x}" data-i="1">+</button></div>`}).join("")}
+  <div style="margin-top:8px">${Object.keys(SHIP).map(x=>`<label class="qrow"><input type="radio" name="ship" data-a="ship" data-p="${x}" ${modal.ship===x?"checked":""}><span>${esc(L(SHIP[x].n))}${x==="normal"&&G&&G.ph==="bench"?`<br><small class="mut">${X("El cliente tendrá que esperar un día más.","The customer will have to wait one more day.")}</small>`:""}</span><b>${SHIP[x].p} €</b></label>`).join("")}</div>
+  <h2 style="text-align:right">Total: ${tot} €</h2>${tot>S.money?`<div class="mut">${X("No hay dinero suficiente en caja.","Not enough cash.")}</div>`:""}
+  <button class="btn" data-a="buy" ${!n||tot>S.money?"disabled":""}>💳 ${X("Pagar pedido","Pay order")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div>`}
+ else if(k==="result"){const r=G.res,c=G.c;h=`<div class="scrim"></div><div class="panel res ${r.fixed?"ok":"ko"}"><h1>${r.fixed?"✅ "+X("Reparación entregada","Repair delivered"):"❌ "+X("El cliente se va sin pagar","The customer leaves without paying")}</h1>${chatH()?`<div class="chat">${chatH()}</div>`:""}
+  <div class="stats"><div class="st"><b>${r.paid} €</b><span>${X("Cobrado","Charged")}</span></div><div class="st"><b>-${r.cost} €</b><span>${X("Piezas usadas (ya pagadas)","Parts used (already paid)")}</span></div>${r.dmg?`<div class="st"><b>-${r.dmg} €</b><span>${X("Daños","Damage")}</span></div>`:""}<div class="st"><b>${r.rep>=0?"+":""}${r.rep}</b><span>${X("Reputación","Reputation")}</span></div><div class="st"><b>${G.s.viol.length}</b><span>${X("Fallos de seguridad o técnica","Safety/technique slips")}</span></div></div>
+  ${r.I.length?`<div class="tip">${X("Pendiente: ","Pending: ")}${esc(r.I.join("; "))}</div>`:""}${G.s.viol.length?`<div class="tip">⚠️ ${G.s.viol.map(v=>({plug:X("manipular enchufado","handling it plugged in"),esd:X("sin pulsera ESD","no ESD strap"),drain:X("sin descargar condensadores","capacitors not drained"),pull:X("tirar de los cables","pulling wires"),blade:X("soplar sin sujetar aspas","blowing without holding blades"),psuopen:X("abrir la fuente","opening the PSU"),nocooler:X("encender sin disipador","powering on without heatsink")}[v[0]]||v[0])).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")}</div>`:""}
+  <div class="tip"><b>${X("Lo que le pasaba","What was wrong")}</b><br>${esc(L(c.exp[0]))}</div><button class="btn" data-a="finish">🚪 ${X("Despedir al cliente","See the customer off")}</button></div>`}
+ ov.innerHTML=h;const ch=$("chat");if(ch)ch.scrollTop=ch.scrollHeight;hudSig=""}
+function uiAct(a,el){const p=el.dataset.p,i=+el.dataset.i;au();
  switch(a){
+ case"play":if(!started){P.p.set(0,1.62,.3);P.yaw=Math.PI;P.pitch=-.05}UI=null;drawUI();$("hud").classList.remove("hide");started=true;lockIn();if(!G&&!nextAt)nextAt=performance.now()+1500;return;
+ case"resume":case"close":closeUI();return;
+ case"menu":UI={k:"title"};drawUI();return;
  case"guide":S.guide=!S.guide;save();break;
- case"lang":S.lang=S.lang==="es"?"en":"es";save();break;
- case"play":case"next":modal=null;nextCase();return;
- case"home":scr="home";modal=null;break;
- case"credits":modal={k:"credits"};break;
- case"close":modal=null;break;
- case"reset":if(confirm(X("¿Borrar todo el progreso?","Reset all progress?"))){const l=S.lang;S=Object.assign({},S0,{lang:l,seen:[],stock:{}});save()}break;
- case"ask":{const i=+el.dataset.i,qq=G.c.qs[i];G.asked.push(i);G.chat.push({w:"p",t:qq.q},{w:"c",t:qq.a});if(qq.n)G.notes.push(qq.n);break}
- case"takein":G.chat.push({w:"c",t:G.c.bye});G.ph="bench";log("info","Te llevas el equipo al taller y lo enchufas en el banco de pruebas, cerrado tal como llegó.","You take the PC to the workshop and plug it into the test bench, closed as it arrived.");break;
- case"view":G.s.view=p;break;
- case"sel":G.s.sel=p;break;
- case"do":if(G.ph==="bench")A(el.dataset.x,p,el.dataset.id);break;
- case"quote":modal={k:"quote",sel:G.s.quote?Object.fromEntries(G.s.quote.items.map(k=>[k,true])):{},reply:null};break;
+ case"lang":S.lang=S.lang==="es"?"en":"es";save();buildShelf();scrSig="";break;
+ case"reset":if(confirm(X("¿Borrar todo el progreso?","Reset all progress?"))){const l=S.lang;S=Object.assign({},S0,{lang:l,seen:[],stock:{},pend:[]});save();buildShelf();buildPkgs()}break;
+ case"ask":{const q=G.c.qs[i];G.asked.push(i);G.chat.push({w:"p",t:q.q},{w:"c",t:q.a});if(q.n)G.notes.push(q.n);break}
+ case"takein":G.chat.push({w:"c",t:G.c.bye});G.ph="bench";G.pcAt="counter";G.s.plugged=false;ver++;cust.at=false;setTimeout(()=>custLeave(),1800);log("info","Haces el resguardo. La torre queda en el mostrador: llévala a la mesa del taller.","You write the work order. The tower stays on the counter: take it to the workshop bench.");pumpLog();closeUI();return;
+ case"explain":explain(i);ver++;UI={k:"result"};break;
+ case"finish":finishCase();return;
  case"qsel":modal.sel[p]=el.checked;modal.reply=null;break;
- case"qsend":quoteSend();break;
- case"shop":modal={k:"shop",cart:{},ship:"urgent"};break;
- case"stock":modal={k:"stock"};break;
- case"cart":{const k=p;modal.cart[k]=Math.max(0,(modal.cart[k]||0)+(+el.dataset.id));break}
+ case"qsend":quoteSend();pumpLog();break;
+ case"cart":modal.cart[p]=Math.max(0,(modal.cart[p]||0)+i);break;
  case"ship":modal.ship=p;break;
- case"buy":buy();break;
- case"call":callCustomer();break;
- case"explain":explain(+el.dataset.i);break;
+ case"buy":{const c=modal.cart,n=Object.values(c).reduce((a,b)=>a+b,0);if(!n)break;const tot=Object.keys(c).reduce((a,x)=>a+c[x]*PROD[x].p,0)+SHIP[modal.ship].p;if(tot>S.money)break;
+  S.money-=tot;S.pend.push({c:Object.assign({},c),at:Date.now()+(modal.ship==="urgent"?20000:60000),u:modal.ship==="urgent"});
+  if(G&&G.ph==="bench"){if(modal.ship==="normal"){G.repAdj-=2;log("info","📦 Pedido estándar: llegará más tarde y el cliente tendrá que esperar un día más.","📦 Standard order: it'll arrive later and the customer will wait one more day.")}else log("info","📦 Pedido urgente: el mensajero lo deja en la puerta en un momento.","📦 Express order: the courier will leave it at the door shortly.")}
+  else toast("info","📦 "+X("Pedido realizado. Llegará a la puerta de la tienda.","Order placed. It'll arrive at the shop door."));save();pumpLog();closeUI();return}
  }
- render();
+ drawUI();
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||b.dataset.a==="qsel"||b.dataset.a==="ship")return;act(b.dataset.a,b)});
-document.addEventListener("change",e=>{const b=e.target.closest("[data-a=qsel],[data-a=ship]");if(b)act(b.dataset.a,b)});
-render();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||b.dataset.a==="qsel"||b.dataset.a==="ship")return;uiAct(b.dataset.a,b)});
+document.addEventListener("change",e=>{const b=e.target.closest("[data-a=qsel],[data-a=ship]");if(b)uiAct(b.dataset.a,b)});
+
+/* ---------- entrada ---------- */
+let started=false;
+document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===cv;if(!locked&&started&&!UI)openUI("pause");hudSig=""});
+document.addEventListener("pointerlockerror",()=>{dragMode=true;hudSig=""});
+let drag=null;
+cv.addEventListener("mousedown",e=>{au();if(UI)return;if(e.button===2){zoom=true;return}if(!locked&&!dragMode){lockIn();return}if(dragMode)drag={x:e.clientX,y:e.clientY,m:0};else if(e.button===0)primary()});
+window.addEventListener("mouseup",e=>{if(e.button===2){zoom=false;return}if(dragMode&&drag&&!UI){if(drag.m<6&&e.button===0)primary()}drag=null});
+window.addEventListener("mousemove",e=>{if(UI)return;let dx=0,dy=0;if(locked){dx=e.movementX;dy=e.movementY}else if(dragMode&&drag){dx=e.clientX-drag.x;dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY}else return;const k=zoom?.0011:.0022;P.yaw-=dx*k;P.pitch=Math.max(-1.45,Math.min(1.45,P.pitch-dy*k))});
+cv.addEventListener("contextmenu",e=>e.preventDefault());
+window.addEventListener("wheel",e=>{if(UI||!aim)return;const n=acts(aim).length;if(n)sel=(Math.min(sel,n-1)+(e.deltaY>0?1:n-1))%n;hudSig=""},{passive:true});
+window.addEventListener("keydown",e=>{if(e.code==="Tab"){e.preventDefault();if(!started)return;if(UI&&UI.k==="notes")closeUI();else if(!UI)openUI("notes");return}
+ if(UI){if(e.code==="Escape"&&UI.k!=="title"&&UI.k!=="result")closeUI();return}
+ if(!started)return;keys[e.code]=true;
+ if(e.code==="Escape"&&dragMode){openUI("pause");return}
+ if(e.code==="KeyE")primary();
+ if(e.code==="KeyQ")dropHere();
+ if(e.code==="KeyR"&&G&&G.pcAt==="bench")rotPC();
+ const d=/^Digit([1-9])$/.exec(e.code);if(d&&aim){doAct(+d[1]-1)}});
+window.addEventListener("keyup",e=>{keys[e.code]=false});
+window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false});
+
+/* ---------- bucle ---------- */
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener("resize",resize);
+let built=-1,lastT=performance.now(),pkgSig="",shelfSig="";
+function frame(t){requestAnimationFrame(frame);window.__T&&(__T.fps++);const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ if(started&&!UI){const sp=(keys.ShiftLeft||keys.ShiftRight?3.6:2.2)*dt;const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  if(f||r){const n=Math.hypot(f,r);P.p.x+=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*r)/n*sp;P.p.z+=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*r)/n*sp;collide(P.p)}}
+ if(!started){P.yaw=.55+Math.sin(t/5000)*.25;P.pitch=-.18;P.p.set(3.3,1.9,3.1)}
+ cam.position.copy(P.p);if(started&&(keys.KeyW||keys.KeyS||keys.KeyA||keys.KeyD)&&!UI)cam.position.y+=Math.sin(t/110)*.012;cam.rotation.set(P.pitch,P.yaw,0);
+ const fz=zoom?32:70;if(Math.abs(cam.fov-fz)>.1){cam.fov+=(fz-cam.fov)*Math.min(1,dt*12);cam.updateProjectionMatrix()}
+ if(built!==ver){built=ver;buildPC();buildLoose();handBuilt=null}
+ buildHand();
+ if(G&&G.pcAt!=="hand"&&G.pcAt!=="none"){const sp=SPOT[G.pcAt];pcRoot.position.copy(sp.p);const tr=G.pcAt==="bench"?ROT[G.rot]:-Math.PI/2+Math.PI;let d=tr-pcRoot.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));pcRoot.rotation.y+=d*Math.min(1,dt*10)}
+ for(const [o,on,sp] of spin)if(on())o.rotation.z+=dt*40*sp;
+ if(cust&&cust.path){const tgt=cust.path[cust.i];const o=cust.o;const dx=tgt.x-o.position.x,dz=tgt.z-o.position.z,d=Math.hypot(dx,dz);cust.t+=dt;
+  if(d<.05){cust.i++;if(cust.i>=cust.path.length){const cb=cust.cb;cust.path=null;o.rotation.y=Math.PI;["lL","lR","aL","aR"].forEach(k=>o.userData[k].rotation.x=0);cb&&cb()}}
+  else{const s=Math.min(d,1.15*dt);o.position.x+=dx/d*s;o.position.z+=dz/d*s;const ry=Math.atan2(dx,dz);let e=ry-o.rotation.y;e=Math.atan2(Math.sin(e),Math.cos(e));o.rotation.y+=e*Math.min(1,dt*8);const sw=Math.sin(cust.t*7)*.45;o.userData.lL.rotation.x=sw;o.userData.lR.rotation.x=-sw;o.userData.aL.rotation.x=-sw*.7;o.userData.aR.rotation.x=sw*.7}}
+ if(cust&&cust.at&&!cust.path){cust.o.lookAt(P.p.x,0,P.p.z)}
+ const near=cust&&Math.hypot(cust.o.position.x+3,cust.o.position.z-4)<1.6;door.position.x+=((near?-3.9:-3)-door.position.x)*Math.min(1,dt*5);
+ if(started&&!G&&nextAt&&t>nextAt){nextAt=0;spawnCase()}
+ const ps=S.pend.map(p=>p.at<=Date.now()).join();if(ps!==pkgSig){if(pkgSig&&ps.split("true").length>pkgSig.split("true").length){toast("big","📦 "+X("¡Ha llegado un paquete a la puerta!","A parcel has arrived at the door!"));ding()}pkgSig=ps;buildPkgs()}
+ const ss=JSON.stringify(S.stock)+S.lang;if(ss!==shelfSig){shelfSig=ss;buildShelf()}
+ if(started&&!UI)updAim();else aim=null;updGhost();
+ pumpLog();hud();drawMon();
+ R.render(scene,cam)}
+
+/* ---------- arranque ---------- */
+room();counter();bench();shelves();desk();resize();
+UI={k:"title"};drawUI();$("load").remove();requestAnimationFrame(frame);
+/* ganchos para pruebas automáticas */
+window.__T={fps:0,get custAt(){return !!(cust&&cust.at&&!cust.path)},get G(){return G},get S(){return S},get aim(){return aim},get hand(){return hand},A:(...a)=>{const r=A(...a);ver++;return r},acts:k=>acts(k).map(a=>a.t),
+ act:(k,i)=>{const l=acts(k);if(!l[i])return"none";const r=l[i].f();ver++;after();return r},ui:(a,o={})=>uiAct(a,{dataset:o,checked:o.checked}),start:()=>uiAct("play",{dataset:{}}),spawn:()=>{nextAt=0;spawnCase()},
+ tp:(x,z,yaw,pitch)=>{P.p.set(x,1.62,z);P.yaw=yaw;P.pitch=pitch},primary,dropHere,rotPC,setRot:r=>{G.rot=r},openUI,closeUI,
+ aimAt:(k)=>{const o=[];scene.traverse(c=>{if(c.userData.hs===k)o.push(c)});if(!o.length)return false;const bb=new THREE.Box3().setFromObject(o[o.length-1]);const c=bb.getCenter(V());cam.updateMatrixWorld();const d=c.clone().sub(P.p);P.yaw=Math.atan2(-d.x,-d.z);P.pitch=Math.atan2(d.y,Math.hypot(d.x,d.z));cam.position.copy(P.p);cam.rotation.set(P.pitch,P.yaw,0);cam.updateMatrixWorld();updAim();return aim},
+ frame:()=>{built=-1}};
 </script>
 </body>
 </html>
