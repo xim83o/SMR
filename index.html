@@ -72,9 +72,10 @@ small.cr{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}
 "use strict";
 /* ============ estado global ============ */
 const KEY="smr_shop_v3";
-const S0={lang:"es",guide:true,money:0,rep:20,fixed:0,failed:0,seen:[]};
+const S0={lang:"es",guide:true,money:150,rep:20,fixed:0,failed:0,seen:[],stock:{},v:4};
 let S=Object.assign({},S0);
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(!S.stock)S.stock={};if(S.v!==4){S.money+=150;S.v=4}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let scr="home",G=null,modal=null;
 const $app=document.getElementById("app");
@@ -90,16 +91,28 @@ const photo=k=>PH[k]?`<img class="photo" src="${PH[k].f}" alt=""><small class="c
 /* ============ catálogo ============ */
 const LABOR=30;
 const CAT={
- ram8:{n:["Módulo RAM DDR4 8 GB","DDR4 8 GB RAM module"],p:29,kind:"ram",ph:"ram"},
- psu650:{n:["Fuente ATX 650 W 80 Plus Bronze","650 W ATX PSU 80 Plus Bronze"],p:69,kind:"psu",ph:"psu"},
- ssd500:{n:["SSD SATA 500 GB","500 GB SATA SSD"],p:39,kind:"ssd",ph:"ssd"},
- fan:{n:["Ventilador de CPU 120 mm","120 mm CPU fan"],p:15,kind:null,ph:"cooler"},
- paste:{n:["Pasta térmica","Thermal paste"],p:6,kind:null,ph:"paste"},
+ ram8:{n:["Sustitución de módulo RAM DDR4 8 GB","DDR4 8 GB RAM module replacement"],p:45,kind:"ram",ph:"ram"},
+ psu650:{n:["Sustitución de fuente ATX 650 W","650 W ATX PSU replacement"],p:95,kind:"psu",ph:"psu"},
+ ssd500:{n:["Sustitución de SSD SATA 500 GB","500 GB SATA SSD replacement"],p:59,kind:"ssd",ph:"ssd"},
+ paste:{n:["Cambio de pasta térmica","Thermal paste renewal"],p:10,kind:null,ph:"paste"},
  clean:{n:["Limpieza interna a fondo","Deep internal cleaning"],p:15,kind:null,ph:"dust"}
 };
+/* tienda online de proveedores (precio de compra) */
+const PROD={
+ d4_8:{n:["Kingston DDR4 8 GB 3200 MHz","Kingston DDR4 8 GB 3200 MHz"],d:["DIMM 288 contactos · 1,2 V","288-pin DIMM · 1.2 V"],p:27,kind:"ram",o:{ddr:4,gb:8},ph:"ram"},
+ d4_16:{n:["Corsair Vengeance DDR4 16 GB 3200 MHz","Corsair Vengeance DDR4 16 GB 3200 MHz"],d:["DIMM 288 contactos · 1,2 V","288-pin DIMM · 1.2 V"],p:48,kind:"ram",o:{ddr:4,gb:16},ph:"ram"},
+ d5_8:{n:["Crucial DDR5 8 GB 4800 MHz","Crucial DDR5 8 GB 4800 MHz"],d:["DIMM 288 contactos · 1,1 V","288-pin DIMM · 1.1 V"],p:31,kind:"ram",o:{ddr:5,gb:8},ph:"ram"},
+ p450:{n:["Tacens Radix 450 W","Tacens Radix 450 W"],d:["ATX · sin certificación 80 Plus","ATX · no 80 Plus rating"],p:35,kind:"psu",o:{watts:450},ph:"psu"},
+ p650:{n:["Corsair CV650 650 W","Corsair CV650 650 W"],d:["ATX · 80 Plus Bronze","ATX · 80 Plus Bronze"],p:62,kind:"psu",o:{watts:650},ph:"psu"},
+ p850:{n:["Seasonic Focus GX 850 W","Seasonic Focus GX 850 W"],d:["ATX · 80 Plus Gold · modular","ATX · 80 Plus Gold · modular"],p:112,kind:"psu",o:{watts:850},ph:"psu"},
+ ssdS:{n:["Samsung 870 EVO 500 GB","Samsung 870 EVO 500 GB"],d:["SSD 2,5\" SATA III","2.5\" SATA III SSD"],p:45,kind:"ssd",o:{form:"sata"},ph:"ssd"},
+ ssdN:{n:["WD Blue SN580 500 GB","WD Blue SN580 500 GB"],d:["SSD M.2 2280 NVMe PCIe 4.0","M.2 2280 NVMe PCIe 4.0 SSD"],p:42,kind:"ssd",o:{form:"m2"},ph:"ssd"},
+ paste:{n:["Arctic MX-4 pasta térmica 4 g","Arctic MX-4 thermal paste 4 g"],d:["≈ 5 aplicaciones","≈ 5 applications"],p:7,kind:"paste",uses:5,ph:"paste"}
+};
+const SHIP={normal:{p:5,n:["Envío estándar (24 h)","Standard shipping (24 h)"]},urgent:{p:14,n:["Envío urgente (mensajero en 1 h)","Express (courier in 1 h)"]}};
 let _id=0;
-const item=(kind,o={})=>Object.assign({id:"i"+(++_id),kind,bad:false,gb:8,watts:650,draw:0,needsPower:false,isNew:false},o);
-const INAME=i=>{const n=X(" (nuevo)"," (new)");return i.kind==="ram"?X(`RAM DDR4 ${i.gb} GB`,`DDR4 RAM ${i.gb} GB`)+(i.isNew?n:""):i.kind==="psu"?X(`Fuente ${i.watts} W`,`${i.watts} W PSU`)+(i.isNew?n:""):i.kind==="gpu"?X("Tarjeta gráfica","Graphics card"):X("SSD SATA","SATA SSD")+(i.isNew?n:"")};
+const item=(kind,o={})=>Object.assign({id:"i"+(++_id),kind,bad:false,gb:8,ddr:4,form:"sata",watts:650,draw:0,needsPower:false,isNew:false},o);
+const INAME=i=>{if(i.prod)return L(PROD[i.prod].n)+X(" (nuevo)"," (new)");const n=X(" (nuevo)"," (new)");return i.kind==="ram"?X(`RAM DDR4 ${i.gb} GB`,`DDR4 RAM ${i.gb} GB`)+(i.isNew?n:""):i.kind==="psu"?X(`Fuente ${i.watts} W`,`${i.watts} W PSU`)+(i.isNew?n:""):i.kind==="gpu"?X("Tarjeta gráfica","Graphics card"):X("SSD SATA","SATA SSD")+(i.isNew?n:"")};
 
 /* ============ casos ============ */
 const CASES=[
@@ -226,6 +239,7 @@ function phys(inside){const s=G.s;
 }
 const blk=(es,en)=>{log("info","🚫 "+es,"🚫 "+en);return false};
 const q=(s,k)=>s.quote&&s.quote.items.includes(k);
+const qk=(s,kind)=>s.quote&&s.quote.items.some(k=>CAT[k].kind===kind);
 function A(x,p,id){
  const s=G.s;
  switch(x){
@@ -254,7 +268,7 @@ function A(x,p,id){
  /* --- RAM --- */
  case"clips":phys(true);s.clip[p]=s.clip[p]==="open"?"closed":"open";log("info",s.clip[p]==="open"?"Abres los clips de la ranura.":"Cierras los clips.",s.clip[p]==="open"?"You open the slot clips.":"You close the clips.");break;
  case"ramOut":phys(true);if(s.clip[p]!=="open")return blk("El módulo no sale: abre antes los clips de los extremos.","The module won't come out: open the end clips first.");s.bench.push(s.slot[p]);s.slot[p]=null;log("info","Extraes el módulo y lo dejas en la mesa antiestática.","You remove the module and place it on the anti-static mat.");break;
- case"ramIn":{phys(true);if(s.clip[p]!=="open")return blk("Abre primero los clips de la ranura.","Open the slot clips first.");const i=s.bench.findIndex(b=>b.id===id);s.slot[p]=s.bench.splice(i,1)[0];s.clip[p]="closed";log("ok","Alineas la muesca y presionas por ambos extremos: ¡clic! Los clips se cierran solos.","You align the notch and press both ends: click! The clips close.");break}
+ case"ramIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.ddr!==4)return blk("No entra: la muesca de un módulo DDR5 está en otra posición que la de una ranura DDR4. Pieza incompatible.","It won't fit: a DDR5 module's notch sits in a different place from a DDR4 slot. Incompatible part.");if(it.isNew&&!qk(s,"ram"))return blk("El cliente no ha aprobado un cambio de RAM en el presupuesto.","The customer hasn't approved a RAM replacement in the quote.");phys(true);if(s.clip[p]!=="open")return blk("Abre primero los clips de la ranura.","Open the slot clips first.");s.slot[p]=s.bench.splice(i,1)[0];s.clip[p]="closed";log("ok","Alineas la muesca y presionas por ambos extremos: ¡clic! Los clips se cierran solos.","You align the notch and press both ends: click! The clips close.");break}
  /* --- gráfica --- */
  case"gpuLatch":phys(true);s.gpuLatch=s.gpuLatch==="open"?"closed":"open";log("info",s.gpuLatch==="open"?"Presionas la pestaña de retención de la ranura PCIe.":"Sueltas la pestaña de la ranura.",s.gpuLatch==="open"?"You press the PCIe slot retention latch.":"You release the slot latch.");break;
  case"gpuOut":phys(true);if(s.gpuScrew)return blk("No sale: sigue atornillada al chasis (vista trasera).","It won't come out: still screwed to the chassis (rear view).");if(s.slot.gpu.needsPower&&s.conn.pcie!=="off")return blk("Desconecta antes su cable de alimentación PCIe.","Disconnect its PCIe power cable first.");if(s.gpuLatch!=="open")return blk("No sale: presiona la pestaña de retención de la ranura.","It won't come out: press the slot retention latch.");s.bench.push(s.slot.gpu);s.slot.gpu=null;s.conn.pcie="none";s.gpuLatch="closed";log("info","Extraes la gráfica sujetándola por los bordes.","You remove the card holding it by its edges.");break;
@@ -262,10 +276,10 @@ function A(x,p,id){
  /* --- SSD --- */
  case"ssdScrews":phys(true);s.ssdScrews=!s.ssdScrews;log("info",s.ssdScrews?"Atornillas el SSD a la bahía.":"Desatornillas el SSD de la bahía.",s.ssdScrews?"You screw the SSD into the bay.":"You unscrew the SSD from the bay.");break;
  case"ssdOut":phys(true);if(s.conn.sataD!=="off"||s.conn.sataP!=="off")return blk("Desconecta antes los cables SATA de datos y alimentación.","Disconnect the SATA data and power cables first.");if(s.ssdScrews)return blk("Está atornillado a la bahía.","It's screwed into the bay.");s.bench.push(s.slot.ssd);s.slot.ssd=null;log("info","Retiras el SSD.","You remove the SSD.");break;
- case"ssdIn":{phys(true);const i=s.bench.findIndex(b=>b.id===id);s.slot.ssd=s.bench.splice(i,1)[0];s.ssdScrews=false;log("ok","Colocas el SSD en la bahía.","You place the SSD in the bay.");break}
+ case"ssdIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.form==="m2")return blk("Es un SSD M.2 NVMe: va en la ranura M.2 de la placa, no en la bahía SATA de 2,5\". Esta placa no tiene M.2 libre: pieza equivocada.","It's an M.2 NVMe SSD: it goes in an M.2 slot, not the 2.5\" SATA bay. This board has no free M.2: wrong part.");if(it.isNew&&!qk(s,"ssd"))return blk("El cliente no ha aprobado un cambio de disco.","The customer hasn't approved a drive replacement.");phys(true);s.slot.ssd=s.bench.splice(i,1)[0];s.ssdScrews=false;log("ok","Colocas el SSD en la bahía.","You place the SSD in the bay.");break}
  /* --- fuente --- */
  case"psuOut":{phys(true);const on=["c24","eps","pcie","sataP"].filter(k=>s.conn[k]==="on"||s.conn[k]==="loose");if(on.length)return blk("Aún hay cables de la fuente conectados: "+on.map(k=>L(CONN[k].n)).join(", ")+".","PSU cables still connected: "+on.map(k=>L(CONN[k].n)).join(", ")+".");if(s.psuScrews)return blk("Quita antes los 4 tornillos traseros de la fuente (vista trasera).","Remove the PSU's 4 rear screws first (rear view).");s.bench.push(s.slot.psu);s.slot.psu=null;log("info","Sacas la fuente con todos sus cables.","You take out the PSU with all its cables.");break}
- case"psuIn":{phys(true);const i=s.bench.findIndex(b=>b.id===id);s.slot.psu=s.bench.splice(i,1)[0];s.psuScrews=false;["c24","eps","sataP"].forEach(k=>s.conn[k]="off");if(s.slot.gpu&&s.slot.gpu.needsPower)s.conn.pcie="off";log("ok","Colocas la fuente con el ventilador hacia abajo. Falta atornillarla y conectar sus cables.","You fit the PSU fan-down. Still to screw in and connect its cables.");break}
+ case"psuIn":{const i=s.bench.findIndex(b=>b.id===id),it=s.bench[i];if(it.isNew&&!qk(s,"psu"))return blk("El cliente no ha aprobado un cambio de fuente.","The customer hasn't approved a PSU replacement.");phys(true);s.slot.psu=s.bench.splice(i,1)[0];s.psuScrews=false;["c24","eps","sataP"].forEach(k=>s.conn[k]="off");if(s.slot.gpu&&s.slot.gpu.needsPower)s.conn.pcie="off";log("ok","Colocas la fuente con el ventilador hacia abajo. Falta atornillarla y conectar sus cables.","You fit the PSU fan-down. Still to screw in and connect its cables.");break}
  case"psuOpen":viol("psuopen",15,"¡Has intentado abrir la fuente! Sus condensadores guardan carga peligrosa aun desenchufada. Una fuente nunca se abre: se sustituye.","You tried to open the PSU! Its capacitors hold dangerous charge even unplugged. A PSU is never opened: it is replaced.");break;
  /* --- disipador --- */
  case"cleanOK":case"cleanBAD":if(!q(s,"clean"))return blk("La limpieza a fondo no está en un presupuesto aceptado.","Deep cleaning isn't in an accepted quote.");phys(true);s.cooler.dust=0;
@@ -275,7 +289,7 @@ function A(x,p,id){
  case"tighten":phys(true);s.cooler.tight=true;log("ok","Aprietas los tornillos en cruz hasta el tope.","You tighten the screws crosswise to the stop.");break;
  case"lift":phys(true);if(s.cooler.tight)return blk("Está atornillado: afloja antes los tornillos.","It's screwed down: loosen the screws first.");if(s.conn.fan!=="off")return blk("Desconecta antes el ventilador de CPU_FAN.","Disconnect the fan from CPU_FAN first.");s.cooler.mounted=false;log("info","Giras ligeramente el disipador y lo levantas.","You twist the heatsink slightly and lift it.");break;
  case"wipe":phys(true);s.cooler.paste="none";log("ok","Retiras la pasta vieja con alcohol isopropílico y un paño sin pelusa.","You wipe off the old paste with isopropyl alcohol and a lint-free cloth.");break;
- case"pasteOn":if(!q(s,"paste"))return blk("La pasta térmica no está en un presupuesto aceptado.","Thermal paste isn't in an accepted quote.");phys(true);if(s.cooler.paste!=="none")return blk("Limpia antes la pasta vieja: nunca se mezcla pasta nueva con vieja.","Wipe the old paste first: never mix new and old paste.");s.cooler.paste="fresh";log("ok","Aplicas una gota del tamaño de un guisante en el centro de la CPU.","You apply a pea-sized dot in the centre of the CPU.");break;
+ case"pasteOn":if(!q(s,"paste"))return blk("El cambio de pasta no está en un presupuesto aceptado.","Paste renewal isn't in an accepted quote.");if(!(S.stock.paste>0))return blk("No te queda pasta térmica en el almacén: pídela por internet.","You have no thermal paste in stock: order it online.");if(s.cooler.paste!=="none")return blk("Limpia antes la pasta vieja: nunca se mezcla pasta nueva con vieja.","Wipe the old paste first: never mix new and old paste.");phys(true);S.stock.paste--;save();s.cooler.paste="fresh";log("ok","Aplicas una gota del tamaño de un guisante en el centro de la CPU.","You apply a pea-sized dot in the centre of the CPU.");break;
  case"mount":phys(true);s.cooler.mounted=true;s.cooler.tight=false;log("info","Colocas el disipador recto, sin arrastrarlo. Falta apretar y conectar el ventilador.","You place the heatsink straight, without sliding it. Still to tighten and connect the fan.");break;
  /* --- herramientas --- */
  case"boot":{if(s.on){s.on=false;G.screen=null;log("info","Apagas el equipo.","You switch it off.");break}
@@ -288,7 +302,7 @@ function A(x,p,id){
  case"stress":{const r=s.last;if(!s.on||!r||r.reach!=="os"||r.crash)return blk("Necesitas el sistema arrancado y estable.","You need the system booted and stable.");
   const wk=weak(s),l=wk?[X("A los 3 minutos de carga: ¡reinicio!","After 3 minutes under load: restart!"),X(`Consumo estimado ${s.slot.gpu.draw+250} W > fuente ${s.slot.psu.watts} W`,`Estimated draw ${s.slot.gpu.draw+250} W > PSU ${s.slot.psu.watts} W`)]:[X("10 min de estrés superados: sin reinicios.","10 min stress test passed: no restarts."),`CPU ${temp(s)} °C`];
   if(wk)s.on=false;G.screen={t:["Prueba de estrés","Stress test"],led:!wk,lines:l};log("info","Lanzas una prueba de estrés.","You run a stress test.");break}
- case"take":{s.taken[p]=(s.taken[p]||0)+1;const C=CAT[p];s.bench.push(item(C.kind,{isNew:true,gb:8,watts:650}));log("info",`Coges del almacén: ${L(C.n)}.`,`You take from stock: ${L(C.n)}.`);break}
+ case"take":{if(!(S.stock[p]>0))return blk("No te queda esa pieza en el almacén.","You don't have that part in stock.");S.stock[p]--;save();const P=PROD[p];s.bench.push(item(P.kind,Object.assign({isNew:true,prod:p},P.o)));log("info",`Llevas a la mesa: ${L(P.n)}.`,`You bring to the mat: ${L(P.n)}.`);break}
  }
  return true;
 }
@@ -319,12 +333,13 @@ function explain(i){
  const s=G.s,c=G.c,I=issues(s),okExp=i===0,fixed=!I.length;
  G.chat.push({w:"p",t:c.exp[i]});
  const lessRam=c.id==="ram"&&ramList(s).reduce((a,x)=>a+x.gb,0)<16;
- const cost=s.quote.items.reduce((a,k)=>a+Math.round(CAT[k].p*.6),0);
+ const used=["r1","r2","r3","r4","psu","ssd"].map(k=>s.slot[k]).filter(i=>i&&i.prod),cost=used.reduce((a,i)=>a+PROD[i.prod].p,0);
+ s.bench.filter(i=>i.prod).forEach(i=>S.stock[i.prod]=(S.stock[i.prod]||0)+1);
  const vp=Math.min(15,s.viol.reduce((a,v)=>a+v[1],0)/2|0);
  const rep=G.repAdj+(fixed?10:-15)+(okExp?3:-3)-vp-(lessRam?5:0)-(s.damage?3:0);
  const paid=fixed?s.quote.total:0;
  G.chat.push({w:"c",t:!fixed?["Pues lo hemos probado aquí mismo y sigue fallando. No le pago esto; me lo llevo a otro sitio.","We just tried it here and it's still failing. I'm not paying for this; I'll take it elsewhere."]:lessRam?["Funciona… pero, oiga, ¿ahora tengo 8 GB? Yo le dije que necesitaba 16.","It works… but hey, now I only have 8 GB? I told you I needed 16."]:okExp?["¡Funciona! Y encima me lo ha explicado clarísimo. Muchas gracias, volveré.","It works! And you explained it so clearly. Thanks a lot, I'll be back."]:["Bueno, funciona… aunque no me ha quedado muy claro qué era.","Well, it works… though I'm not sure what it was."]});
- S.money+=paid-cost-s.damage;S.rep=Math.max(0,Math.min(100,S.rep+rep));if(fixed)S.fixed++;else S.failed++;
+ S.money+=paid-s.damage;S.rep=Math.max(0,Math.min(100,S.rep+rep));if(fixed)S.fixed++;else S.failed++;
  if(!S.seen.includes(c.id))S.seen.push(c.id);save();
  G.res={fixed,okExp,rep,paid,cost,dmg:s.damage,I,lessRam};G.ph="result";
 }
@@ -495,6 +510,7 @@ function tutor(){
  if(!s.last)return X("Primero reproduce el fallo: con el equipo cerrado y enchufado, pulsa «Encender» y observa LEDs, ventiladores, pitidos y pantalla.","First reproduce the fault: closed and plugged in, press «Power on» and watch LEDs, fans, beeps and screen.");
  if(s.on&&!s.panel)return X("Está encendido con la tapa abierta: apágalo y desenchúfalo antes de tocar nada.","It's on with the panel off: switch it off and unplug before touching anything.");
  if(!s.quote)return L(G.c.hint)+" "+X("Cuando sepas qué falla, da presupuesto (aunque solo sea mano de obra).","Once you know the fault, send a quote (even if it's only labour).");
+ if(G.c.need.some(k=>CAT[k].kind)&&!s.bench.some(i=>i.prod)&&!["r1","r2","r3","r4","psu","ssd"].some(k=>s.slot[k]&&s.slot[k].prod))return X("Necesitas una pieza nueva: mira tu almacén o pídela por internet (comprueba que sea compatible).","You need a new part: check your stock or order it online (make sure it's compatible).");
  if(issues(s).length){if(s.panel&&G.c.id!=="vid")return X("Para abrirlo: desenchúfalo, pulsa «Descargar», ponte la pulsera y quita los dos tornillos traseros de la tapa.","To open it: unplug, press «Drain», wear the strap and undo the two rear panel screws.");return L(G.c.hint)}
  if(!s.panel||!s.ts[0]||!s.ts[1])return X("¡Parece arreglado! Pon la tapa y sus tornillos. Después enciéndelo para comprobarlo.","Looks fixed! Fit the panel and its screws. Then power on to check.");
  return X("Comprueba que arranca y avisa al cliente para la entrega.","Check it boots and call the customer for pickup.");
@@ -508,6 +524,7 @@ function home(){
  <div class="stats"><div class="st"><b>${S.money} €</b><span>${X("Caja","Cash")}</span></div><div class="st"><b>${stars()}</b><span>${X("Reputación","Reputation")} ${S.rep}/100</span></div><div class="st"><b>${S.fixed}</b><span>${X("Reparados","Repaired")}</span></div><div class="st"><b>${S.failed}</b><span>${X("Clientes perdidos","Lost customers")}</span></div></div>
  <div class="grid"><button class="subj" data-a="play"><div class="em">🔧</div><b>${X("Montaje y Mantenimiento","Assembly & Maintenance")}</b><div class="mut" style="font-size:13px">${X("Abre tu tienda: atiende clientes, diagnostica, presupuesta, repara y entrega.","Open your shop: serve customers, diagnose, quote, repair and hand over.")}</div><div style="margin-top:8px"><span class="btn" style="padding:6px 12px">${X("Abrir la tienda","Open the shop")}</span></div></button>
  ${[["🌐",["Redes","Networks"]],["💽",["Sistemas Operativos","Operating Systems"]]].map(([e,n])=>`<div class="subj lock"><div class="em">${e}</div><b>${L(n)}</b><div class="mut" style="font-size:13px">${X("Próximamente","Coming soon")}</div></div>`).join("")}</div>
+ <div class="acts"><button class="btn sec sm" data-a="shop">🛒 ${X("Tienda online de piezas","Online parts store")}</button><button class="btn sec sm" data-a="stock">📦 ${X("Mi almacén","My stock")}</button></div>
  <div class="mut" style="font-size:13px;margin-top:10px">${X("Con más reputación llegan clientes con averías más difíciles.","Higher reputation brings harder repairs.")}</div>
  <button class="linkb" data-a="credits">${X("Créditos de imágenes","Image credits")}</button> · <button class="linkb" data-a="reset">${X("Borrar progreso","Reset progress")}</button></div>`;
 }
@@ -525,27 +542,29 @@ function benchView(){
  const mon=sc?`<div class="mon ${sc.led?"lit":""}"><div class="mt">${esc(L(sc.t))}${sc.beep?" · 🔊 "+esc(sc.beep):""}</div>${sc.lines.map(l=>`<div>${esc(l)}</div>`).join("")}${sc.led!==undefined?`<div class="leds">${sc.led?"🟢":"⚫"} LED · ${sc.fan?"🌀":"⏹️"} ${X("ventiladores","fans")}</div>`:""}</div>`:`<div class="mon"><div class="mt">${X("Monitor del taller","Workshop monitor")}</div>${X("Apagado","Off")}</div>`;
  const T=(x,t,on)=>`<button class="chip ${on?"on":""}" data-a="do" data-x="${x}">${t}</button>`;
  const bench=s.bench.map(i=>esc(INAME(i))).join(" · ")||"—";
- const stockable=s.quote?s.quote.items.filter(k=>CAT[k].kind):[];
  return `<div class="work"><div><div class="card"><div class="tabs"><button class="chip ${s.view==="back"?"on":""}" data-a="view" data-p="back">${X("Vista trasera","Rear view")}</button><button class="chip ${s.view==="int"?"on":""}" data-a="view" data-p="int">${X("Lateral / interior","Side / interior")}</button></div>
  <div class="pc">${s.view==="back"?backview():interior()}</div>
+ <div class="card" style="background:var(--card2);margin:8px 0 0">${partPanel()}</div>
  <div class="tb">${T("boot",s.on?"⏹️ "+X("Apagar","Power off"):"▶️ "+X("Encender","Power on"),s.on)}${T("drain","⚡ "+X("Descargar (botón, desenchufado)","Drain (button, unplugged)"),s.drained)}${T("strap","🧤 "+X("Pulsera ESD","ESD strap")+(s.strap?" ✔":""),s.strap)}${T("bios","⚙️ BIOS")}${T("tester","📟 "+X("Probador de fuentes","PSU tester"))}${T("stress","🔥 "+X("Prueba de estrés","Stress test"))}</div>
  <div class="mut" style="font-size:13px;margin-top:8px">🧰 ${X("Mesa antiestática","Anti-static mat")}: ${bench}</div>
- ${stockable.length?`<div class="acts">${stockable.map(k=>`<button class="btn sec sm" data-a="do" data-x="take" data-p="${k}" ${(s.taken[k]||0)>=1?"disabled":""}>📦 ${X("Coger del almacén: ","Take from stock: ")}${esc(L(CAT[k].n))}</button>`).join("")}</div>`:""}
+ <div class="acts"><button class="btn sec sm" data-a="shop">🛒 ${X("Pedir piezas por internet","Order parts online")}</button><button class="btn sec sm" data-a="stock">📦 ${X("Mi almacén","My stock")} (${Object.values(S.stock).reduce((a,b)=>a+b,0)})</button></div>
  </div>${notesHTML()}</div>
- <div>${S.guide?`<div class="guide"><b>🎓 Tutor</b><br>${esc(tutor())}</div>`:""}<div class="card">${mon}</div><div class="card">${partPanel()}</div>
+ <div>${S.guide?`<div class="guide"><b>🎓 Tutor</b><br>${esc(tutor())}</div>`:""}<div class="card">${mon}</div>
  <div class="card"><div class="acts" style="margin-top:0"><button class="btn sec" data-a="quote">🧾 ${X("Presupuesto","Quote")}${s.quote?" ✔ "+s.quote.total+" €":""}</button><button class="btn" data-a="call">📞 ${X("Avisar al cliente","Call the customer")}</button></div></div>
  <div class="card"><b>${X("Bitácora","Log")}</b>${s.log.slice(-8).reverse().map(l=>`<div class="lg ${l.k}">${esc(L(l.t))}</div>`).join("")}</div></div></div>`;
 }
 function resultView(){
  const r=G.res,c=G.c;
  return `<div class="card res ${r.fixed?"ok":"ko"}"><h2>${r.fixed?"✅ "+X("Reparación entregada","Repair delivered"):"❌ "+X("El cliente se va sin pagar","The customer leaves without paying")}</h2>
- <div class="stats"><div class="st"><b>${r.paid} €</b><span>${X("Cobrado","Charged")}</span></div><div class="st"><b>-${r.cost} €</b><span>${X("Coste de piezas","Parts cost")}</span></div>${r.dmg?`<div class="st"><b>-${r.dmg} €</b><span>${X("Daños","Damage")}</span></div>`:""}<div class="st"><b>${r.rep>=0?"+":""}${r.rep}</b><span>${X("Reputación","Reputation")}</span></div><div class="st"><b>${G.s.viol.length}</b><span>${X("Fallos de seguridad o técnica","Safety/technique slips")}</span></div></div>
+ <div class="stats"><div class="st"><b>${r.paid} €</b><span>${X("Cobrado","Charged")}</span></div><div class="st"><b>-${r.cost} €</b><span>${X("Piezas usadas (ya pagadas)","Parts used (already paid)")}</span></div>${r.dmg?`<div class="st"><b>-${r.dmg} €</b><span>${X("Daños","Damage")}</span></div>`:""}<div class="st"><b>${r.rep>=0?"+":""}${r.rep}</b><span>${X("Reputación","Reputation")}</span></div><div class="st"><b>${G.s.viol.length}</b><span>${X("Fallos de seguridad o técnica","Safety/technique slips")}</span></div></div>
  ${r.I.length?`<div class="guide">${X("Pendiente: ","Pending: ")}${esc(r.I.join("; "))}</div>`:""}
  <div class="guide"><b>${X("Lo que le pasaba","What was wrong")}</b><br>${esc(L(c.exp[0]))}</div>
  <button class="btn" data-a="next">🚪 ${X("Siguiente cliente","Next customer")}</button> <button class="btn sec" data-a="home">${X("Cerrar la tienda","Close the shop")}</button></div>`;
 }
 function modalHTML(){
  if(!modal)return"";
+ if(modal.k==="shop")return shopModal();
+ if(modal.k==="stock")return stockModal();
  if(modal.k==="credits"){const ks=Object.keys(PH);return `<div class="modal"><div class="card"><h2>${X("Créditos de imágenes","Image credits")}</h2>${ks.length?ks.map(k=>`<div class="lg">${esc(PH[k].a)} · ${esc(PH[k].l)}<br><small class="mut">${esc(PH[k].src||"")}</small></div>`).join(""):X("Ilustraciones vectoriales propias.","Original vector illustrations.")}<div class="acts"><button class="btn" data-a="close">OK</button></div></div></div>`}
  const s=G.s,sel=modal.sel,tot=LABOR+Object.keys(sel).filter(k=>sel[k]).reduce((a,k)=>a+CAT[k].p,0),lock=!!s.quote;
  return `<div class="modal"><div class="card"><h2>🧾 ${X("Presupuesto para ","Quote for ")}${esc(G.c.who.n)}</h2>
@@ -554,6 +573,27 @@ function modalHTML(){
  <h2 style="text-align:right">Total: ${tot} €</h2>
  ${modal.reply?`<div class="bub c" style="max-width:100%"><b>📞 ${esc(G.c.who.n)}</b>${esc(L(modal.reply.t))}</div>`:""}
  <div class="acts">${lock?"":`<button class="btn" data-a="qsend">📞 ${X("Llamar y proponer","Call and propose")}</button>`}<button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div></div>`;
+}
+function shopModal(){
+ const c=modal.cart,sub=Object.keys(c).reduce((a,k)=>a+c[k]*PROD[k].p,0),n=Object.values(c).reduce((a,b)=>a+b,0),ship=n?SHIP[modal.ship].p:0,tot=sub+ship;
+ return `<div class="modal"><div class="card"><h2>🛒 TecnoPiezas Pro · ${X("tienda online para talleres","online trade store")}</h2><div class="mut" style="font-size:13px">${X("Caja de la tienda","Shop cash")}: <b>${S.money} €</b></div>
+ ${Object.keys(PROD).map(k=>{const P=PROD[k];return `<div class="qrow">${PH[P.ph]?`<img src="${PH[P.ph].f}" alt="">`:`<div class="ph"></div>`}<span><b>${esc(L(P.n))}</b><br><small class="mut">${esc(L(P.d))}</small></span><b>${P.p} €</b><button class="chip" data-a="cart" data-p="${k}" data-id="-1">−</button><b>${c[k]||0}</b><button class="chip" data-a="cart" data-p="${k}" data-id="1">+</button></div>`}).join("")}
+ <div style="margin-top:8px">${Object.keys(SHIP).map(k=>`<label class="qrow"><input type="radio" name="ship" data-a="ship" data-p="${k}" ${modal.ship===k?"checked":""}><span>${esc(L(SHIP[k].n))}${k==="normal"&&scr==="game"&&G&&G.ph==="bench"?`<br><small class="mut">${X("El cliente tendrá que esperar un día más.","The customer will have to wait one more day.")}</small>`:""}</span><b>${SHIP[k].p} €</b></label>`).join("")}</div>
+ <h2 style="text-align:right">Total: ${tot} €</h2>${modal.msg?`<div class="guide">${esc(L(modal.msg))}</div>`:""}
+ <div class="acts"><button class="btn" data-a="buy" ${!n||tot>S.money?"disabled":""}>💳 ${X("Pagar pedido","Pay order")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div>${tot>S.money?`<div class="mut" style="font-size:13px;margin-top:6px">${X("No hay dinero suficiente en caja.","Not enough cash.")}</div>`:""}</div></div>`;
+}
+function stockModal(){
+ const ks=Object.keys(S.stock).filter(k=>S.stock[k]>0),inBench=scr==="game"&&G&&G.ph==="bench";
+ return `<div class="modal"><div class="card"><h2>📦 ${X("Mi almacén","My stock")}</h2>${ks.length?ks.map(k=>`<div class="qrow">${PH[PROD[k].ph]?`<img src="${PH[PROD[k].ph].f}" alt="">`:`<div class="ph"></div>`}<span><b>${esc(L(PROD[k].n))}</b><br><small class="mut">${esc(L(PROD[k].d))}</small></span><b>×${S.stock[k]}${k==="paste"?" "+X("usos","uses"):""}</b>${inBench&&k!=="paste"?`<button class="btn sec sm" data-a="do" data-x="take" data-p="${k}">${X("A la mesa","To the mat")}</button>`:""}</div>`).join(""):`<div class="mut">${X("El almacén está vacío. Pide piezas por internet.","Your stock is empty. Order parts online.")}</div>`}
+ <div class="acts"><button class="btn sec" data-a="shop">🛒 ${X("Pedir por internet","Order online")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div></div>`;
+}
+function buy(){
+ const c=modal.cart,n=Object.values(c).reduce((a,b)=>a+b,0);if(!n)return;
+ const tot=Object.keys(c).reduce((a,k)=>a+c[k]*PROD[k].p,0)+SHIP[modal.ship].p;if(tot>S.money)return;
+ S.money-=tot;Object.keys(c).forEach(k=>{if(c[k])S.stock[k]=(S.stock[k]||0)+c[k]*(PROD[k].uses||1)});
+ const inCase=scr==="game"&&G&&G.ph==="bench";
+ if(inCase){if(modal.ship==="normal"){G.repAdj-=2;log("info","📦 Pedido estándar: llega mañana. El cliente tendrá que esperar un día más.","📦 Standard order: arrives tomorrow. The customer will wait one more day.")}else log("info","📦 Pedido urgente: el mensajero lo trae en una hora.","📦 Express order: the courier brings it within an hour.")}
+ modal={k:"stock"};save();
 }
 function render(){
  document.documentElement.lang=S.lang;
@@ -572,7 +612,7 @@ function act(a,el){
  case"home":scr="home";modal=null;break;
  case"credits":modal={k:"credits"};break;
  case"close":modal=null;break;
- case"reset":if(confirm(X("¿Borrar todo el progreso?","Reset all progress?"))){const l=S.lang;S=Object.assign({},S0,{lang:l,seen:[]});save()}break;
+ case"reset":if(confirm(X("¿Borrar todo el progreso?","Reset all progress?"))){const l=S.lang;S=Object.assign({},S0,{lang:l,seen:[],stock:{}});save()}break;
  case"ask":{const i=+el.dataset.i,qq=G.c.qs[i];G.asked.push(i);G.chat.push({w:"p",t:qq.q},{w:"c",t:qq.a});if(qq.n)G.notes.push(qq.n);break}
  case"takein":G.chat.push({w:"c",t:G.c.bye});G.ph="bench";log("info","Te llevas el equipo al taller y lo enchufas en el banco de pruebas, cerrado tal como llegó.","You take the PC to the workshop and plug it into the test bench, closed as it arrived.");break;
  case"view":G.s.view=p;break;
@@ -581,13 +621,18 @@ function act(a,el){
  case"quote":modal={k:"quote",sel:G.s.quote?Object.fromEntries(G.s.quote.items.map(k=>[k,true])):{},reply:null};break;
  case"qsel":modal.sel[p]=el.checked;modal.reply=null;break;
  case"qsend":quoteSend();break;
+ case"shop":modal={k:"shop",cart:{},ship:"urgent"};break;
+ case"stock":modal={k:"stock"};break;
+ case"cart":{const k=p;modal.cart[k]=Math.max(0,(modal.cart[k]||0)+(+el.dataset.id));break}
+ case"ship":modal.ship=p;break;
+ case"buy":buy();break;
  case"call":callCustomer();break;
  case"explain":explain(+el.dataset.i);break;
  }
  render();
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||b.dataset.a==="qsel")return;act(b.dataset.a,b)});
-document.addEventListener("change",e=>{const b=e.target.closest("[data-a=qsel]");if(b)act("qsel",b)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||b.dataset.a==="qsel"||b.dataset.a==="ship")return;act(b.dataset.a,b)});
+document.addEventListener("change",e=>{const b=e.target.closest("[data-a=qsel],[data-a=ship]");if(b)act(b.dataset.a,b)});
 render();
 </script>
 </body>
