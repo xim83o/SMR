@@ -86,6 +86,7 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;margin-right:6px;border-ra
 <div id="hud" class="hide"><div id="stats"></div><div id="obj"></div><div id="cross"></div><div id="prompt"></div><div id="toasts"></div><div id="handl" class="hide"></div><div id="clickme" class="hide"></div><div id="keys"></div></div>
 <div id="ov"></div>
 <div id="load">Cargando el taller… / Loading the workshop…</div>
+<script>window.__ERRS=[];addEventListener("error",e=>{__ERRS.push(String(e.message||e)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno);__ERRS.length>30&&__ERRS.shift()});addEventListener("unhandledrejection",e=>__ERRS.push("promise: "+String(e.reason&&e.reason.message||e.reason)));(()=>{const ce=console.error;console.error=(...a)=>{__ERRS.push(a.map(String).join(" ").slice(0,300));__ERRS.length>30&&__ERRS.shift();ce.apply(console,a)}})();</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
@@ -847,7 +848,7 @@ function hud(){
  $("stats").innerHTML=st;$("obj").innerHTML=ob;$("obj").classList.toggle("hide",!ob);$("prompt").innerHTML=pr;$("cross").classList.toggle("on",!!aim);
  $("handl").innerHTML=hl;$("handl").classList.toggle("hide",!hl);
  const cm=$("clickme");cm.classList.toggle("hide",!!UI||locked||dragMode);cm.textContent=X("Haz clic para jugar","Click to play");
- $("keys").innerHTML=`<kbd>WASD</kbd>${X("andar","walk")}<kbd>${X("Ratón","Mouse")}</kbd>${X("mirar","look")}<kbd>Clic</kbd>/<kbd>E</kbd>${X("usar","use")}<kbd>1-4</kbd>${X("acciones","actions")}<kbd>R</kbd>${X("girar torre","turn tower")}<kbd>Q</kbd>${X("soltar","drop")}<kbd>${X("Clic dcho.","Right-click")}</kbd>zoom<kbd>Tab</kbd>${X("notas","notes")}<kbd>Esc</kbd>${X("pausa","pause")}`;
+ $("keys").innerHTML=`<kbd>WASD</kbd>${X("andar","walk")}<kbd>${X("Ratón","Mouse")}</kbd>${X("mirar","look")}<kbd>Clic</kbd>/<kbd>E</kbd>${X("usar","use")}<kbd>1-4</kbd>${X("acciones","actions")}<kbd>R</kbd>${X("girar torre","turn tower")}<kbd>Q</kbd>${X("soltar","drop")}<kbd>${X("Clic dcho.","Right-click")}</kbd>zoom<kbd>Tab</kbd>${X("notas","notes")}<kbd>Esc</kbd>${X("pausa","pause")}<kbd>F2</kbd>${X("foto de error","bug photo")}`;
 }
 
 /* ---------- monitor del banco ---------- */
@@ -867,7 +868,7 @@ function closeUI(){UI=null;modal=null;drawUI();lockIn()}
 function lockIn(){if(dragMode)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{dragMode=true})}catch(e){dragMode=true}}
 const chatH=()=>G.chat.slice(-6).map(m=>`<div class="bub ${m.w}"><b>${m.w==="c"?esc(G.c.who.n):X("Tú","You")}</b>${esc(L(m.t))}</div>`).join("");
 const notesH=()=>`<div class="notes"><b>📝 ${X("Resguardo · notas","Work order · notes")} — ${esc(G.c.who.n)}</b>${G.notes.length?`<ul>${G.notes.map(n=>`<li>${esc(L(n))}</li>`).join("")}</ul>`:`<div>${X("Pregunta al cliente para anotar pistas.","Ask the customer to note clues.")}</div>`}</div>`;
-const CTL=()=>`<div class="ctl"><kbd>WASD</kbd><span>${X("Andar (Mayús: correr)","Walk (Shift: run)")}</span><kbd>${X("Ratón","Mouse")}</kbd><span>${X("Mirar","Look around")}</span><kbd>Clic / E</kbd><span>${X("Usar / coger / encajar / dejar","Use / pick up / fit / put down")}</span><kbd>1-4 · ${X("rueda","wheel")}</kbd><span>${X("Elegir acción","Choose action")}</span><kbd>R</kbd><span>${X("Girar la torre en la mesa","Turn the tower on the bench")}</span><kbd>Q</kbd><span>${X("Soltar lo que llevas","Drop what you carry")}</span><kbd>${X("Clic derecho","Right-click")}</kbd><span>${X("Acercar la vista (zoom)","Zoom in")}</span><kbd>Tab</kbd><span>${X("Resguardo y bitácora","Work order and log")}</span></div>`;
+const CTL=()=>`<div class="ctl"><kbd>WASD</kbd><span>${X("Andar (Mayús: correr)","Walk (Shift: run)")}</span><kbd>${X("Ratón","Mouse")}</kbd><span>${X("Mirar","Look around")}</span><kbd>Clic / E</kbd><span>${X("Usar / coger / encajar / dejar","Use / pick up / fit / put down")}</span><kbd>1-4 · ${X("rueda","wheel")}</kbd><span>${X("Elegir acción","Choose action")}</span><kbd>R</kbd><span>${X("Girar la torre en la mesa","Turn the tower on the bench")}</span><kbd>Q</kbd><span>${X("Soltar lo que llevas","Drop what you carry")}</span><kbd>${X("Clic derecho","Right-click")}</kbd><span>${X("Acercar la vista (zoom)","Zoom in")}</span><kbd>Tab</kbd><span>${X("Resguardo y bitácora","Work order and log")}</span><kbd>F2</kbd><span>${X("Foto de un error para Claude","Bug photo for Claude")}</span></div>`;
 function drawUI(){const ov=$("ov");$("hud").classList.toggle("hide",!UI?false:UI.k==="title");if(!UI){ov.innerHTML="";hudSig="";return}
  const k=UI.k;let h="";
  if(k==="title")h=`<div class="scrim"></div><div class="panel"><div class="logo">SMR TECH<small>${X("SIMULADOR DE TIENDA-TALLER","REPAIR SHOP SIMULATOR")}</small></div>
@@ -894,6 +895,7 @@ function drawUI(){const ov=$("ov");$("hud").classList.toggle("hide",!UI?false:UI
   <div style="margin-top:8px">${Object.keys(SHIP).map(x=>`<label class="qrow"><input type="radio" name="ship" data-a="ship" data-p="${x}" ${modal.ship===x?"checked":""}><span>${esc(L(SHIP[x].n))}${x==="normal"&&G&&G.ph==="bench"?`<br><small class="mut">${X("El cliente tendrá que esperar un día más.","The customer will have to wait one more day.")}</small>`:""}</span><b>${SHIP[x].p} €</b></label>`).join("")}</div>
   <h2 style="text-align:right">Total: ${tot} €</h2>${tot>S.money?`<div class="mut">${X("No hay dinero suficiente en caja.","Not enough cash.")}</div>`:""}
   <button class="btn" data-a="buy" ${!n||tot>S.money?"disabled":""}>💳 ${X("Pagar pedido","Pay order")}</button><button class="btn sec" data-a="close">${X("Cerrar","Close")}</button></div></div>`}
+ else if(k==="report")h=`<div class="scrim"></div><div class="panel"><h2>📸 ${X("Informe de error","Bug report")}</h2><img src="${UI.img}" alt="" style="width:100%;border-radius:6px;border:1px solid #ffffff30"><textarea id="repTxt" rows="4" maxlength="1500" placeholder="${X("Escribe aquí qué ha fallado o qué esperabas que pasara…","Write here what went wrong or what you expected…")}" style="width:100%;margin-top:10px;background:#0b0f14;color:#eef2f6;border:1px solid #ffffff30;border-radius:6px;padding:9px;font:15px inherit;font-family:inherit;resize:vertical"></textarea><div class="mut sm">${X("Se envía también: el estado del juego y ","Also sent: the game state and ")}${UI.st.errs.length} ${X("errores técnicos.","technical errors.")}</div><div id="repMsg" class="sm" style="color:#fbbf24;min-height:18px;margin:6px 0"></div><button class="btn" id="repSend" data-a="repsend">📤 ${X("Enviar","Send")}</button><button class="btn sec" data-a="close">${X("Cancelar","Cancel")}</button></div>`;
  else if(k==="result"){const r=G.res,c=G.c;h=`<div class="scrim"></div><div class="panel res ${r.fixed?"ok":"ko"}"><h1>${r.fixed?"✅ "+X("Reparación entregada","Repair delivered"):"❌ "+X("El cliente se va sin pagar","The customer leaves without paying")}</h1>${chatH()?`<div class="chat">${chatH()}</div>`:""}
   <div class="stats"><div class="st"><b>${r.paid} €</b><span>${X("Cobrado","Charged")}</span></div><div class="st"><b>-${r.cost} €</b><span>${X("Piezas usadas (ya pagadas)","Parts used (already paid)")}</span></div>${r.dmg?`<div class="st"><b>-${r.dmg} €</b><span>${X("Daños","Damage")}</span></div>`:""}<div class="st"><b>${r.rep>=0?"+":""}${r.rep}</b><span>${X("Reputación","Reputation")}</span></div><div class="st"><b>${G.s.viol.length}</b><span>${X("Fallos de seguridad o técnica","Safety/technique slips")}</span></div></div>
   ${r.I.length?`<div class="tip">${X("Pendiente: ","Pending: ")}${esc(r.I.join("; "))}</div>`:""}${G.s.viol.length?`<div class="tip">⚠️ ${G.s.viol.map(v=>({plug:X("manipular enchufado","handling it plugged in"),esd:X("sin pulsera ESD","no ESD strap"),drain:X("sin descargar condensadores","capacitors not drained"),pull:X("tirar de los cables","pulling wires"),blade:X("soplar sin sujetar aspas","blowing without holding blades"),psuopen:X("abrir la fuente","opening the PSU"),nocooler:X("encender sin disipador","powering on without heatsink")}[v[0]]||v[0])).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")}</div>`:""}
@@ -911,6 +913,7 @@ function uiAct(a,el){const p=el.dataset.p,i=+el.dataset.i;au();
  case"takein":G.chat.push({w:"c",t:G.c.bye});G.ph="bench";G.pcAt="counter";G.s.plugged=false;ver++;cust.at=false;setTimeout(()=>custLeave(),1800);log("info","Haces el resguardo. La torre queda en el mostrador: llévala a la mesa del taller.","You write the work order. The tower stays on the counter: take it to the workshop bench.");pumpLog();closeUI();return;
  case"explain":explain(i);ver++;UI={k:"result"};break;
  case"finish":finishCase();return;
+ case"repsend":sendReport();return;
  case"qsel":modal.sel[p]=el.checked;modal.reply=null;break;
  case"qsend":quoteSend();pumpLog();break;
  case"cart":modal.cart[p]=Math.max(0,(modal.cart[p]||0)+i);break;
@@ -935,7 +938,8 @@ window.addEventListener("mouseup",e=>{if(e.button===2){zoom=false;return}if(drag
 window.addEventListener("mousemove",e=>{if(UI)return;let dx=0,dy=0;if(locked){dx=e.movementX;dy=e.movementY}else if(dragMode&&drag){dx=e.clientX-drag.x;dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY}else return;const k=zoom?.0011:.0022;P.yaw-=dx*k;P.pitch=Math.max(-1.45,Math.min(1.45,P.pitch-dy*k))});
 cv.addEventListener("contextmenu",e=>e.preventDefault());
 window.addEventListener("wheel",e=>{if(UI||!aim)return;const n=acts(aim).length;if(n)sel=(Math.min(sel,n-1)+(e.deltaY>0?1:n-1))%n;hudSig=""},{passive:true});
-window.addEventListener("keydown",e=>{if(e.code==="Tab"){e.preventDefault();if(!started)return;if(UI&&UI.k==="notes")closeUI();else if(!UI)openUI("notes");return}
+window.addEventListener("keydown",e=>{if(e.code==="F2"){e.preventDefault();openReport();return}
+ if(e.code==="Tab"){e.preventDefault();if(!started)return;if(UI&&UI.k==="notes")closeUI();else if(!UI)openUI("notes");return}
  if(UI){if(e.code==="Escape"&&UI.k!=="title"&&UI.k!=="result")closeUI();return}
  if(!started)return;keys[e.code]=true;
  if(e.code==="Escape"&&dragMode){openUI("pause");return}
@@ -976,11 +980,40 @@ function frame(t){requestAnimationFrame(frame);window.__T&&(__T.fps++);const dt=
 room();counter();bench();shelves();desk();resize();
 UI={k:"title"};drawUI();$("load").remove();requestAnimationFrame(frame);
 /* ganchos para pruebas automáticas */
-window.__T={fps:0,get custAt(){return !!(cust&&cust.at&&!cust.path)},get G(){return G},get S(){return S},get aim(){return aim},get hand(){return hand},A:(...a)=>{const r=A(...a);ver++;return r},acts:k=>acts(k).map(a=>a.t),
+window.__T={fps:0,openReport,sendReport,get custAt(){return !!(cust&&cust.at&&!cust.path)},get G(){return G},get S(){return S},get aim(){return aim},get hand(){return hand},A:(...a)=>{const r=A(...a);ver++;return r},acts:k=>acts(k).map(a=>a.t),
  act:(k,i)=>{const l=acts(k);if(!l[i])return"none";const r=l[i].f();ver++;after();return r},ui:(a,o={})=>uiAct(a,{dataset:o,checked:o.checked}),start:()=>uiAct("play",{dataset:{}}),spawn:()=>{nextAt=0;spawnCase()},
  tp:(x,z,yaw,pitch)=>{P.p.set(x,1.62,z);P.yaw=yaw;P.pitch=pitch},primary,dropHere,rotPC,setRot:r=>{G.rot=r},openUI,closeUI,
  aimAt:(k)=>{const o=[];scene.traverse(c=>{if(c.userData.hs===k)o.push(c)});if(!o.length)return false;const bb=new THREE.Box3().setFromObject(o[o.length-1]);const c=bb.getCenter(V());cam.updateMatrixWorld();const d=c.clone().sub(P.p);P.yaw=Math.atan2(-d.x,-d.z);P.pitch=Math.atan2(d.y,Math.hypot(d.x,d.z));cam.position.copy(P.p);cam.rotation.set(P.pitch,P.yaw,0);cam.updateMatrixWorld();updAim();return aim},
  frame:()=>{built=-1}};
+
+/* ---------- informes de error con foto (F2) ---------- */
+function snapState(){const s=G&&G.s;return{when:new Date().toISOString(),ua:navigator.userAgent,scr:innerWidth+"x"+innerHeight,lang:S.lang,money:S.money,rep:S.rep,stock:S.stock,pend:S.pend.length,ui:UI&&UI.k,locked,dragMode,pos:[P.p.x,P.p.z,P.yaw,P.pitch].map(v=>+v.toFixed(2)),aim,hand,errs:(window.__ERRS||[]).slice(-15),
+ game:G?{case:G.c.id,ph:G.ph,pcAt:G.pcAt,rot:G.rot,quote:s.quote,plugged:s.plugged,on:s.on,strap:s.strap,drained:s.drained,panel:s.panel,ts:s.ts,conn:s.conn,clip:s.clip,cooler:s.cooler,gpuScrew:s.gpuScrew,gpuLatch:s.gpuLatch,psuScrews:s.psuScrews,ssdScrews:s.ssdScrews,video:s.video,
+  slot:Object.fromEntries(Object.entries(s.slot).map(([k,v])=>[k,v&&{kind:v.kind,prod:v.prod,bad:v.bad,gb:v.gb,watts:v.watts}])),bench:s.bench.map(i=>i.prod||i.kind),viol:s.viol,last:s.last,log:s.log.slice(-10).map(l=>l.t[0])}:null}}
+function capture(){R.render(scene,cam);const w=Math.min(1280,cv.width),h=Math.round(cv.height*w/cv.width),sc=w/innerWidth;const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(cv,0,0,w,h);
+ const wrap=(t,x,y,mw,lh)=>{let line="";for(const wd of t.split(/\s+/)){if(line&&g.measureText(line+wd).width>mw){g.fillText(line,x,y);y+=lh;line=""}line+=wd+" "}g.fillText(line,x,y)};
+ document.querySelectorAll("#stats .pill,#obj:not(.hide),#prompt .nm,#prompt .ds,#prompt .ac div,.toast,#handl:not(.hide)").forEach(el=>{const r=el.getBoundingClientRect();const tx=(el.innerText||el.textContent).replace(/\s*\n\s*/g," · ").trim();if(!r.width||!tx)return;const fs=parseFloat(getComputedStyle(el).fontSize)*sc;g.fillStyle=el.matches(".toast.ko")?"rgba(60,10,10,.85)":"rgba(11,15,20,.8)";g.fillRect(r.x*sc,r.y*sc,r.width*sc,r.height*sc);g.fillStyle=el.matches("#prompt .ac div.s")?"#fde68a":"#eef2f6";g.font=`600 ${fs}px Segoe UI,Arial`;g.textBaseline="top";wrap(tx,r.x*sc+6*sc,r.y*sc+5*sc,r.width*sc-12*sc,fs*1.3)});
+ g.strokeStyle="#fbbf24";g.lineWidth=2;g.beginPath();g.arc(w/2,h/2,6*sc,0,TAU);g.stroke();
+ return c.toDataURL("image/jpeg",.85)}
+const cuse=n=>{const cl=window.claude;return cl&&cl.use?Promise.race([Promise.resolve(cl.use(n)),new Promise(r=>setTimeout(()=>r(null),10000))]).catch(()=>null):Promise.resolve(null)};
+const toBlob=d=>{const [h,b]=d.split(",");const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:h.slice(5).split(";")[0]})};
+function openReport(){if(!started||(UI&&UI.k!=="pause"))return;const img=capture(),st=snapState();openUI("report",{img,st,id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});
+ UI.up=cuse("assets").then(as=>as?as.upload(toBlob(img)):null).catch(e=>({err:e&&(e.code||e.message)||"?"}));setTimeout(()=>{const t=$("repTxt");t&&t.focus()},50)}
+function repText(R0,t,up){const g=R0.st.game;let s=`🐞 INFORME DE ERROR (F2) · ${R0.id}\nComentario: ${t.slice(0,1500)}\nFoto: ${up&&up.url?up.url+" (asset "+up.id+")":"no se pudo subir"+(up&&up.err?" ("+up.err+")":"")}\nDatos completos: db reports/${R0.id}\n`;
+ s+=g?`Caso: ${g.case} · fase: ${g.ph} · torre: ${g.pcAt} · giro: ${g.rot} · mano: ${JSON.stringify(R0.st.hand)} · apunta: ${R0.st.aim}\n`:"Sin cliente en curso\n";
+ s+=`Pos: ${R0.st.pos.join(", ")} · ${R0.st.scr} · ${R0.st.lang}\nErrores técnicos: ${R0.st.errs.length?R0.st.errs.slice(-3).join(" | "):"ninguno"}`;
+ while(new TextEncoder().encode(s).length>3900)s=s.slice(0,-50);return s.replace(/[\u0000-\u0008\u000b-\u001f]/g," ")}
+async function sendReport(){const R0=UI;if(!R0||R0.k!=="report"||R0.busy)return;const ta=$("repTxt"),t=(ta.value||"").trim(),msg=s=>{const m=$("repMsg");if(m)m.textContent=s};
+ if(!t){msg(X("Escribe debajo qué ha fallado.","Write below what went wrong."));return}
+ R0.busy=true;$("repSend").disabled=true;msg(X("Enviando…","Sending…"));const errs=[];let sent=false,saved=false;
+ const up=await R0.up;if(up&&up.err)errs.push("foto: "+up.err);
+ try{const cm=await cuse("comments");if(cm){const ok=await cm.canSendToClaude();if(ok==="available"){const anchor=await cm.anchorFor(cv);await cm.sendToClaude({anchor,text:repText(R0,t,up)});sent=true}else errs.push("claude: "+ok)}}catch(e){errs.push("claude: "+(e&&(e.code||e.message)))}
+ try{const db=await cuse("db");if(db){await db.doc("reports/"+R0.id).set({t:R0.st.when,txt:t.slice(0,4000),asset:up&&up.id||null,url:up&&up.url||null,state:JSON.stringify(R0.st).slice(0,60000),sent,status:"nuevo"});saved=true}}catch(e){errs.push("db: "+(e&&(e.code||e.message)))}
+ if(sent||saved){toast("ok","📸 "+(sent?X("Informe enviado a Claude. ¡Gracias!","Report sent to Claude. Thanks!"):X("Informe guardado. Dile a Claude en el chat «mira los informes».","Report saved. Tell Claude in the chat «check the reports».")));if(UI===R0)closeUI();return}
+ if(!errs.length)errs.push(X("solo funciona abriendo el juego desde claude.ai","only works when the game is opened from claude.ai"));
+ const a=document.createElement("a");a.href=R0.img;a.download="error-smr-"+R0.id+".jpg";document.body.appendChild(a);a.click();a.remove();
+ const b=document.createElement("a");b.href=URL.createObjectURL(new Blob([repText(R0,t,null)+"\n\n"+JSON.stringify(R0.st,null,1)],{type:"text/plain"}));b.download="error-smr-"+R0.id+".txt";document.body.appendChild(b);b.click();b.remove();
+ msg(X("No se pudo enviar desde aquí ("+errs.join("; ")+"). He descargado la foto y el informe: adjúntalos en el chat con Claude.","Couldn't send from here ("+errs.join("; ")+"). The photo and report were downloaded: attach them in the chat with Claude."));R0.busy=false;$("repSend").disabled=false}
 </script>
 </body>
 </html>
