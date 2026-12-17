@@ -1,2 +1,3 @@
 cd /tmp/claude-0/s/623413772532/scratchpad/g3 && cat head.html models.js logic.js world.js shop.js radio.js guide.js street.js lmdata.js lm.js game.js > /home/user/SMR/index.html && printf '</script>\n</body>\n</html>\n' >> /home/user/SMR/index.html && python3 -c "
 s=open('/home/user/SMR/index.html').read();a=s.index('<script type=\"module\">')+22;b=s.index('</script>',a);open('chk.mjs','w').write(s[a:b].replace('import ','//import ',2))" && node --check chk.mjs && echo SYNTAX_OK
+mkdir -p /home/user/SMR/docs && sed '0,/^const REPON=true;$/s//const REPON=false;/' /home/user/SMR/index.html > /home/user/SMR/docs/index.html && grep -c "^const REPON=false;" /home/user/SMR/docs/index.html && touch /home/user/SMR/docs/.nojekyll
