@@ -1,0 +1,12 @@
+{
+ "scale": {
+  "LM_floor": 1.36495,
+  "LM_ceil": 6.52193,
+  "LM_wallB": 2.07898,
+  "LM_wallL": 0.73776,
+  "LM_wallR": 0.68376
+ },
+ "k": 2.2,
+ "samples": 1024,
+ "device": "OPTIX"
+}
