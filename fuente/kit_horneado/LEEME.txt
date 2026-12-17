@@ -1,0 +1,30 @@
+SMR Tech - Kit de horneado de iluminación (lightmaps)
+=====================================================
+
+Qué hace: calcula con tu tarjeta RTX (Blender Cycles + OptiX) cómo rebota la luz
+en el suelo, el techo y las paredes del taller, y lo guarda en 5 imágenes.
+Después yo las meto en el juego (en calidad "baja" se desactivan solas).
+
+OPCIÓN A - Tú mismo (2 minutos de tu tiempo):
+ 1. Descomprime esta carpeta, por ejemplo en Documentos\SMR_blender
+ 2. Abre "Símbolo del sistema" (cmd) dentro de esa carpeta y ejecuta
+    (cambia 4.2 por tu versión de Blender):
+
+    "C:\Program Files\Blender Foundation\Blender 4.2\blender.exe" -b -P hornear.py -- 1024 1
+
+ 3. Espera a que ponga ">> TERMINADO". Tardará unos 3-10 minutos.
+ 4. Comprime la carpeta "lm" que se ha creado y súbela al chat de Claude.
+
+OPCIÓN B - Con una sesión de Claude Code en tu PC:
+ Abre Claude Code en esta carpeta y pégale esto:
+
+   En esta carpeta hay un kit de horneado (hornear.py, escena.glb, luces.json).
+   Busca dónde está instalado blender.exe en este PC y ejecuta:
+   blender -b -P hornear.py -- 1024 1
+   Comprueba que sale ">> Dispositivo: OPTIX" (o CUDA) y ">> TERMINADO",
+   y después comprime la carpeta lm en lm.zip. No modifiques nada más.
+
+ Luego sube lm.zip al chat de la sesión en la nube.
+
+Si en el paso 2 pone "Dispositivo: NONE", Blender no está usando la gráfica:
+en Blender > Editar > Preferencias > Sistema > Cycles, elige OptiX y marca tu RTX.
