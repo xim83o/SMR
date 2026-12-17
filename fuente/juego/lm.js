@@ -23,8 +23,8 @@ async function bakeExport(){
 window.__bakeExport=bakeExport;
 // Carga de lightmaps horneados: lm/<nombre>.png + lm/lm.json {scale:{LM_floor:2.3,...}}
 let LM=null;
-async function lmLoad(){try{const r=await fetch("lm/lm.json");if(!r.ok)return;LM=await r.json();LM.tex={};const ld=new THREE.TextureLoader();
-  await Promise.all(Object.keys(LM.scale).map(n=>new Promise(res=>ld.load("lm/"+n+".png",t=>{t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.channel=0;LM.tex[n]=t;res()},undefined,()=>res()))));lmApply()}catch(e){LM=null}}
+async function lmLoad(){try{if(typeof LMDATA==="undefined")return;LM={scale:LMDATA.scale,k:LMDATA.k,tex:{}};const ld=new THREE.TextureLoader();
+  await Promise.all(Object.keys(LM.scale).map(n=>new Promise(res=>ld.load(LMDATA.img[n],t=>{t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.channel=0;LM.tex[n]=t;res()},undefined,()=>res()))));lmApply()}catch(e){LM=null}}
 function lmApply(){if(!LM)return;const on=(S.gfx||"auto")!=="low"&&S.lm!==0;
  for(const n in LM.tex){const o=scene.getObjectByName(n);if(!o)continue;if(!o.userData.mat0)o.userData.mat0=o.material;
   if(on){const m0=o.userData.mat0;if(!o.userData.matLM)o.userData.matLM=new THREE.MeshBasicMaterial({map:m0.map,color:m0.color,lightMap:LM.tex[n],lightMapIntensity:LM.scale[n]*Math.max(LM.k||1,2.6)});o.material=o.userData.matLM}else o.material=o.userData.mat0}}

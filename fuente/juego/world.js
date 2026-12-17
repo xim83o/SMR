@@ -7,7 +7,7 @@ const JOY={f:0,r:0,run:false};
 let G=null,modal=null,ver=1,UI=null,hand=null;
 const TXC={};const tc=(k,f)=>TXC[k]||(TXC[k]=f());
 if(!S.pend)S.pend=[];
-const NM=Object.assign({},NAMES,{power:["Botón de encendido","Power button"],case:["Torre del cliente","Customer's tower"],monitor:["Monitor del banco de pruebas","Test-bench monitor"],tester:["Probador de fuentes ATX","ATX PSU tester"],stripsw:["Interruptor de la regleta","Power strip switch"],strap:["Pulsera antiestática","Anti-static wrist strap"],phone:["Teléfono del taller","Workshop phone"],book:["Manual del técnico","Technician's handbook"],radio:["Radio del taller","Workshop radio"],orderpc:["Ordenador de pedidos","Ordering computer"],shelf:["Estantería del almacén","Stock shelf"],pkg:["Paquete de TecnoPiezas Pro","TecnoPiezas Pro parcel"],panelSlot:["Lateral abierto de la torre","Open side of the tower"]});
+const NM=Object.assign({},NAMES,{power:["Botón de encendido","Power button"],case:["Torre del cliente","Customer's tower"],monitor:["Monitor del banco de pruebas","Test-bench monitor"],tester:["Probador de fuentes ATX","ATX PSU tester"],stripsw:["Interruptor de la regleta","Power strip switch"],strap:["Pulsera antiestática","Anti-static wrist strap"],phone:["Teléfono del taller","Workshop phone"],vend:["Máquina de bebidas","Drinks machine"],book:["Manual del técnico","Technician's handbook"],radio:["Radio del taller","Workshop radio"],orderpc:["Ordenador de pedidos","Ordering computer"],shelf:["Estantería del almacén","Stock shelf"],pkg:["Paquete de TecnoPiezas Pro","TecnoPiezas Pro parcel"],panelSlot:["Lateral abierto de la torre","Open side of the tower"]});
 const cv=document.getElementById("cv");
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -163,7 +163,7 @@ function bench(){
  // teléfono
  const pg=new THREE.Group();pg.position.set(-1.38,.9,-3.68);pg.rotation.y=.3;scene.add(pg);{const m=gm("f_phone");if(m){pg.add(m);m.traverse(o=>{if(o.isMesh)o.castShadow=true})}else{box(.18,.05,.2,M.dark,0,.025,0,pg)}}tag(pg,"phone");hbox(.22,.1,.22,0,.05,0,pg,"phone");
  // flexo
- const spl=new THREE.SpotLight(0xfff3dd,7,3,.8,.6,1.5);spl.position.set(-.77,1.36,-3.63);spl.target.position.set(-.3,1.05,-3.45);scene.add(spl,spl.target);const fill=new THREE.PointLight(0xe8eeff,2.2,1.6,1.5);fill.position.set(-.45,1.35,-3.0);scene.add(fill);
+ const spl=new THREE.SpotLight(0xfff3dd,4,3,.8,.7,1.5);spl.position.set(-.77,1.36,-3.63);spl.target.position.set(-.3,1.05,-3.45);scene.add(spl,spl.target);const fill=new THREE.PointLight(0xe8eeff,2.2,1.6,1.5);fill.position.set(-.45,1.35,-3.0);scene.add(fill);
  COL.push([-1.65,-4,1.65,-3.15]);
 }
 function ctexMat(){return std(0xffffff,.8,0,{map:ctex(512,192,(g,w,h)=>{g.fillStyle="#d6cfc0";g.fillRect(0,0,w,h);g.fillStyle="#a39a88";for(let y=8;y<h;y+=16)for(let x=8;x<w;x+=16){g.beginPath();g.arc(x,y,2.5,0,TAU);g.fill()}})})}

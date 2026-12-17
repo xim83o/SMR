@@ -19,6 +19,7 @@ function acts(k){
  const sh=(a)=>{const key=k+":"+ver;G.sh=G.sh||{};if(!(key in G.sh))G.sh[key]=Math.random()<.5;return G.sh[key]?a.reverse():a};
  if(k==="cust"){if(G&&cust&&cust.at)B(X("Hablar con ","Talk to ")+G.c.who.n,()=>{if(G.ph==="pickup"&&G.pcAt==="counter"){G.ph="deliver";G.exp=shuf([0,1,2])}openUI("talk")});return o}
  if(0){B(X("Hablar con ","Talk to ")+G.c.who.n,()=>openUI("talk"));return o}
+ if(k==="vend"){B(X("Comprar una Neo-Cola (1 €)","Buy a Neo-Cola (1 €)"),()=>{if(S.money<1)return say("No tienes ni 1 €.","You don't even have 1 €.");S.money-=1;save();tone(300,.08,"square",.05);tone(180,.25,"triangle",.08,.35);toast("ok","🥤 "+X("Clonc. Te tomas una Neo-Cola bien fría (−1 €).","Clunk. You drink an ice-cold Neo-Cola (−1 €).")); return true});return o}
  if(k==="radio"){radioActs(B);return o}
  if(k==="book"){B(X("Leer el manual del técnico","Read the technician's handbook"),()=>guideAct("book"));return o}
  if(k==="orderpc"){B(X("Usar: tienda online de piezas","Use: online parts store"),()=>openUI("shop"));return o}

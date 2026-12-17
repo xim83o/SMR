@@ -38,7 +38,7 @@ function carM(c1,c2){const g=new THREE.Group();const body=new THREE.Mesh(new Rou
  for(const z of[-.8,.8]){const t=box(1.6,.12,.25,std(0x111,.5,.6),0,-.2,z,g,false)}return g}
 function lamp(x,z,col){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cyl(.07,5,std(0x22252e,.4,.8),0,2.5,0,g,10);box(1.3,.12,.18,std(0x22252e,.4,.8),-.55,4.95,0,g,false);
  box(.9,.05,.14,glowM(col),-.75,4.87,0,g,false);const p=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),addM(col,.18));p.rotation.x=-Math.PI/2;p.position.set(-.75,.02,0);g.add(p);COL.push([x-.12,z-.12,x+.12,z+.12]);return g}
-function vending(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(.9,1.9,.7,std(0xd1d5db,.35,.5),0,.95,0,g);
+function vending(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);setTimeout(()=>{tag(g,"vend");hbox(1,2,.8,0,1,0,g,"vend")});box(.9,1.9,.7,std(0xd1d5db,.35,.5),0,.95,0,g);
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.75,1.2),new THREE.MeshBasicMaterial({map:ctex(128,200,(c,w,h)=>{c.fillStyle="#0b1020";c.fillRect(0,0,w,h);const cl=["#ef4444","#22d3ee","#a3e635","#f59e0b"];for(let r=0;r<5;r++)for(let k=0;k<4;k++){c.fillStyle=cl[(r+k)%4];c.fillRect(10+k*28,12+r*36,18,26)}}),toneMapped:false}));f.position.set(0,1.2,.352);g.add(f);
  neon(["NEO·COLA"],"#ef4444",.8,.25,0,1.75,.356,0,g,256,80,"bold 54px Arial");COL.push([x-.48,z-.38,x+.48,z+.38])}
 function barrier(x){const g=new THREE.Group();g.position.set(x,0,8.4);scene.add(g);for(const z of[-4,-2,0,2,4]){box(.15,1.1,.15,std(0xfacc15,.5),0,.55,z,g)}
@@ -75,7 +75,7 @@ function street(){
  // mobiliario urbano
  lamp(9.5,7.0,0x22d3ee);lamp(-9.5,7.0,0xff3fa4);lamp(1.5,7.0,0xa855f7);vending(-5.85,4.65);
  const bench=new THREE.Group();bench.position.set(3.2,0,4.55);scene.add(bench);box(1.6,.06,.45,std(0x30333d,.4,.7),0,.45,0,bench);box(1.6,.4,.05,std(0x30333d,.4,.7),0,.7,-.2,bench);for(const x of[-.7,.7])box(.06,.45,.4,std(0x1a1c22,.4,.8),x,.22,0,bench);COL.push([2.35,4.3,4.05,4.8]);
- barrier(OUT.x0-.3);barrier(OUT.x1+.3);
+ barrier(OUT.x0-.3);barrier(OUT.x1+.3);bld(-36,-30,3,15.2,28,71,0x1c1a28);bld(30,36,3,15.2,26,83,0x1a1d28);
  // cables colgando entre fachadas
  for(const [x,h] of[[-7,6.5],[4,7.5],[11,6]]){const pts=[];for(let i=0;i<=20;i++){const u=i/20;pts.push(new THREE.Vector3(x+u*1.5,h-Math.sin(u*Math.PI)*1.2,4.1+u*11))}scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x0a0a0a})))}
  // luces exteriores (pocas: cada luz cuesta rendimiento)
