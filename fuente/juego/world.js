@@ -7,7 +7,7 @@ const JOY={f:0,r:0,run:false};
 let G=null,modal=null,ver=1,UI=null,hand=null;
 const TXC={};const tc=(k,f)=>TXC[k]||(TXC[k]=f());
 if(!S.pend)S.pend=[];
-const NM=Object.assign({},NAMES,{power:["Botón de encendido","Power button"],case:["Torre del cliente","Customer's tower"],monitor:["Monitor del banco de pruebas","Test-bench monitor"],tester:["Probador de fuentes ATX","ATX PSU tester"],stripsw:["Interruptor de la regleta","Power strip switch"],strap:["Pulsera antiestática","Anti-static wrist strap"],phone:["Teléfono del taller","Workshop phone"],vend:["Máquina de bebidas","Drinks machine"],book:["Manual del técnico","Technician's handbook"],radio:["Radio del taller","Workshop radio"],orderpc:["Ordenador de pedidos","Ordering computer"],shelf:["Estantería del almacén","Stock shelf"],pkg:["Paquete de TecnoPiezas Pro","TecnoPiezas Pro parcel"],panelSlot:["Lateral abierto de la torre","Open side of the tower"]});
+const NM=Object.assign({},NAMES,{power:["Botón de encendido","Power button"],case:["Torre del cliente","Customer's tower"],monitor:["Monitor del banco de pruebas","Test-bench monitor"],tester:["Probador de fuentes ATX","ATX PSU tester"],stripsw:["Interruptor de la regleta","Power strip switch"],strap:["Pulsera antiestática","Anti-static wrist strap"],phone:["Teléfono del taller","Workshop phone"],vend:["Máquina de bebidas","Drinks machine"],bin:["Papelera","Bin"],litter:["Lata tirada","Dropped can"],book:["Manual del técnico","Technician's handbook"],radio:["Radio del taller","Workshop radio"],orderpc:["Ordenador de pedidos","Ordering computer"],shelf:["Estantería del almacén","Stock shelf"],pkg:["Paquete de TecnoPiezas Pro","TecnoPiezas Pro parcel"],panelSlot:["Lateral abierto de la torre","Open side of the tower"]});
 const cv=document.getElementById("cv");
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -90,7 +90,7 @@ function room(){
  prop("f_plant",4.4,0,3.4);COL.push([4.2,3.2,4.6,3.6]);
  prop("f_plant2",-4.55,0,3.45,.6);COL.push([-4.75,3.25,-4.35,3.65]);
  prop("f_plant",-4.6,0,-3.6,1.2);COL.push([-4.8,-3.8,-4.4,-3.4]);
- prop("f_bin",-2.15,0,1.25);COL.push([-2.33,1.07,-1.97,1.43]);
+ prop("f_bin",-2.15,0,1.25);hbox(.4,.6,.4,-2.15,.3,1.25,scene,"bin");COL.push([-2.33,1.07,-1.97,1.43]);
  prop("f_chair",3.7,0,2.3,-Math.PI/2);COL.push([3.45,2.05,3.95,2.55]);
  decor();
 }

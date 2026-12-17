@@ -1,3 +1,5 @@
+let canT=0,litterG=null;
+function canM(full){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.033,.033,.115,20),std(0xc81e1e,.35,.4,{map:ctex(128,64,(c,w,h)=>{c.fillStyle="#c81e1e";c.fillRect(0,0,w,h);c.fillStyle="#fff";c.font="bold 20px Arial";c.fillText("NEO",8,30);c.font="bold 14px Arial";c.fillText("COLA",12,48);c.fillStyle="#22d3ee";c.fillRect(0,54,w,4)})}));g.add(b);for(const y of[.0575,-.0575]){const r=new THREE.Mesh(new THREE.CylinderGeometry(.03,.031,.008,20),std(0xd4d4d8,.25,1));r.position.y=y+(y>0?.004:-.004);g.add(r)}const tab=box(.012,.002,.02,std(0xd4d4d8,.3,1),0,.066,.01,g,false);if(!full)tab.rotation.x=-.9;return g}
 
 /* =====================================================================
    JUEGO · interacción, interfaz y flujo
@@ -19,7 +21,9 @@ function acts(k){
  const sh=(a)=>{const key=k+":"+ver;G.sh=G.sh||{};if(!(key in G.sh))G.sh[key]=Math.random()<.5;return G.sh[key]?a.reverse():a};
  if(k==="cust"){if(G&&cust&&cust.at)B(X("Hablar con ","Talk to ")+G.c.who.n,()=>{if(G.ph==="pickup"&&G.pcAt==="counter"){G.ph="deliver";G.exp=shuf([0,1,2])}openUI("talk")});return o}
  if(0){B(X("Hablar con ","Talk to ")+G.c.who.n,()=>openUI("talk"));return o}
- if(k==="vend"){B(X("Comprar una Neo-Cola (1 €)","Buy a Neo-Cola (1 €)"),()=>{if(S.money<1)return say("No tienes ni 1 €.","You don't even have 1 €.");S.money-=1;save();tone(300,.08,"square",.05);tone(180,.25,"triangle",.08,.35);toast("ok","🥤 "+X("Clonc. Te tomas una Neo-Cola bien fría (−1 €).","Clunk. You drink an ice-cold Neo-Cola (−1 €).")); return true});return o}
+ if(k==="vend"){B(X("Comprar una Neo-Cola (1 €)","Buy a Neo-Cola (1 €)"),()=>{if(S.money<1)return say("No tienes ni 1 €.","You don't even have 1 €.");if(hand)return busy();S.money-=1;save();hand={t:"can",full:true};ver++;tone(300,.08,"square",.05);tone(180,.25,"triangle",.08,.35);toast("ok","🥤 "+X("Clonc. Sale una Neo-Cola bien fría (−1 €). Haz clic para bebértela.","Clunk. An ice-cold Neo-Cola drops out (−1 €). Click to drink it.")); return true});return o}
+ if(k==="bin"){if(hand&&hand.t==="can")B(X("Tirar la lata a la papelera","Throw the can in the bin"),()=>{const f=hand.full;hand=null;ver++;tone(900,.05,"triangle",.05);tone(600,.08,"triangle",.05,.06);toast("ok","♻ "+X(f?"Tiras la lata llena… ¡qué desperdicio!":"Lata a la papelera. ¡Bien hecho!",f?"You bin a full can… what a waste!":"Can in the bin. Well done!"));return true},true);else B(X("Papelera","Bin"),()=>say("Está vacía.","It's empty."));return o}
+ if(k==="litter"){B(X("Recoger la lata del suelo","Pick up the can"),()=>{if(hand)return busy();litterG&&scene.remove(litterG);litterG=null;hand={t:"can",full:false};ver++;sfx.pick();return true});return o}
  if(k==="radio"){radioActs(B);return o}
  if(k==="book"){B(X("Leer el manual del técnico","Read the technician's handbook"),()=>guideAct("book"));return o}
  if(k==="orderpc"){B(X("Usar: tienda online de piezas","Use: online parts store"),()=>openUI("shop"));return o}
@@ -101,6 +105,7 @@ function buildHand(){const key=hand?JSON.stringify(hand)+ver:"";if(key===handBui
  if(pcRoot.parent===handG&&(!hand||hand.t!=="pc")){handG.remove(pcRoot);scene.add(pcRoot)}
  for(const c of[...handG.children])if(c!==pcRoot)handG.remove(c);
  if(!hand)return;
+ if(hand.t==="can"){const c=canM(hand.full);c.name="can";c.position.set(.2,-.24,-.5);c.rotation.set(.1,0,-.1);c.traverse(o=>{if(o.isMesh){o.castShadow=false;o.renderOrder=5}});handG.add(c);return}
  if(hand.t==="pc"){handG.add(pcRoot);pcRoot.position.set(.02,-.5,-.62);pcRoot.rotation.set(0,-Math.PI/2+.25,0);return}
  if(hand.t==="tool"){const m=toolM(hand.k);const w=new THREE.Group();w.add(m);const c={screwdriver:[.1,-.1,-.25,.9,0,.5],air:[.13,-.2,-.32,.2,-.3,0],alcohol:[.13,-.2,-.32,.1,-.3,0],paste:[.1,-.08,-.22,1.1,0,.4]}[hand.k];w.position.set(c[0],c[1],c[2]);w.rotation.set(c[3],c[4],c[5]);w.traverse(o=>{if(o.isMesh){o.castShadow=false;o.renderOrder=5}});handG.add(w);return}
  if(hand.t==="cable"){const m=gm(PLUGN[hand.k]||"phdmi")||box(.02,.02,.03,M.black,0,0,0);const w=new THREE.Group();w.add(m);m.scale.setScalar(1.6);w.position.set(.1,-.09,-.22);w.rotation.set(.4,-.6,0);w.traverse(o=>{if(o.isMesh){o.castShadow=false;o.renderOrder=5}});handG.add(w);return}
@@ -128,12 +133,13 @@ function doAct(i){if(!aim)return;const list=acts(aim);const a=list[i];if(!a)retu
 function after(before){if(G&&G.s.last&&G.s.last!==lastBoot){lastBoot=G.s.last;const r=lastBoot;if(r.beep)beeps(3,/larg|long/.test(r.beep));else if(r.led)tone(1000,.12,"square",.04)}save()}
 let lastBoot=null;
 function primary(){au();
+ if(hand&&hand.t==="can"&&aim!=="bin"){if(canT>0)return;if(hand.full){canT=1.7;tone(140,.12,"sine",.06,.5);tone(120,.12,"sine",.06,.8);tone(140,.12,"sine",.06,1.1);setTimeout(()=>{if(hand&&hand.t==="can"){hand.full=false;ver++;toast("ok","🥤 "+X("Ahhh… Lata vacía: tírala a la papelera del mostrador.","Ahhh… Empty can: throw it in the bin by the counter."))}},1700)}else say("La lata está vacía: tírala a la papelera.","The can is empty: throw it in the bin.");return}
  if(hand&&hand.t==="pc"){if(aimSurf)dropPC(aimSurf.k);else blk("Mira a la mesa del taller o al mostrador para dejar la torre.","Look at the workshop bench or the counter to put the tower down.");ver++;return}
  if(aim){const list=acts(aim);if(hand){const ins=list.find(a=>a.ins);if(ins){ins.f();ver++;after();return}}if(list.length){doAct(Math.min(sel,list.length-1));return}}
  if(hand&&aimSurf)dropAt(aimSurf);
 }
 function dropAt(sf){if(!hand||hand.t==="pc")return;if(hand.t==="cable"||hand.t==="tool"){if(hand.t==="tool")toast("info","↩ "+X("Devuelves la herramienta a su sitio.","You put the tool back."));hand=null;ver++;sfx.drop();return}const key=hand.t==="item"?hand.id:hand.t;if(sf.n&&sf.n.y<.5)return;G.loose[key]={p:sf.p.clone(),ry:P.yaw+Math.PI};hand=null;ver++;sfx.drop()}
-function dropHere(){if(!hand)return;if(hand.t==="cable"||hand.t==="tool"){if(hand.t==="tool")toast("info","↩ "+X("Devuelves la herramienta a su sitio.","You put the tool back."));hand=null;ver++;sfx.drop();return}if(hand.t==="pc"){if(aimSurf)dropPC(aimSurf.k);else blk("Mira a la mesa del taller o al mostrador.","Look at the bench or the counter.");ver++;return}
+function dropHere(){if(!hand)return;if(hand.t==="can"){if(litterG)scene.remove(litterG);litterG=canM(false);litterG.rotation.z=Math.PI/2;litterG.position.set(P.p.x-Math.sin(P.yaw)*.6,.035,P.p.z-Math.cos(P.yaw)*.6);litterG.traverse(o=>o.userData.hs="litter");scene.add(litterG);hand=null;ver++;tone(700,.05,"triangle",.05);S.rep=Math.max(0,S.rep-2);save();toast("ko","🗑 "+X("Tiras la lata al suelo. Los clientes lo ven: −2 de reputación.","You drop the can on the floor. Customers notice: −2 reputation."));return}if(hand.t==="cable"||hand.t==="tool"){if(hand.t==="tool")toast("info","↩ "+X("Devuelves la herramienta a su sitio.","You put the tool back."));hand=null;ver++;sfx.drop();return}if(hand.t==="pc"){if(aimSurf)dropPC(aimSurf.k);else blk("Mira a la mesa del taller o al mostrador.","Look at the bench or the counter.");ver++;return}
  if(aimSurf)return dropAt(aimSurf);const key=hand.t==="item"?hand.id:hand.t;const p=P.p.clone().add(V(-Math.sin(P.yaw)*.5,0,-Math.cos(P.yaw)*.5));p.y=0;G.loose[key]={p,ry:P.yaw};hand=null;ver++;sfx.drop()}
 
 /* ---------- flujo de clientes ---------- */
@@ -210,7 +216,7 @@ function hud(){
  const gl=goal();const ob=gl?`<b>${S.guide&&G&&G.ph==="bench"?"🎓 Tutor":X("Objetivo","Objective")}</b>${esc(gl)}`:"";
  let pr="";if(aim&&!UI){const list=acts(aim);const ds=descOf(aim);pr=`<div class="nm">${esc(nameOf(aim))}</div>${ds?`<div class="ds">${esc(ds)}</div>`:""}<div class="ac">${list.map((a,i)=>`<div data-i="${i}" class="${i===Math.min(sel,list.length-1)?"s":""}">${i===Math.min(sel,list.length-1)?"▶ ":""}${esc(a.t)}</div>`).join("")}</div>`}
  else if(hand&&!UI&&aimSurf)pr=`<div class="ac"><div class="s"><kbd>Clic</kbd>${X("Dejar aquí","Put down here")}</div></div>`;
- const hl=hand?"✋ "+(hand.t==="pc"?L(NM.case)+" · "+X("pesa: vas más despacio","heavy: you walk slower"):hand.t==="panel"?L(NAMES.panel):hand.t==="cooler"?X("Disipador","Heatsink"):hand.t==="cpu"?X("Procesador","Processor"):hand.t==="cable"?L(CONN[hand.k].n):hand.t==="tool"?L(TOOLNM[hand.k]).replace(/^./,c=>c.toUpperCase()):INAME(handItem()||{kind:"?"}))+` · <kbd>Q</kbd>${X("soltar","drop")}`:"";
+ const hl=hand?"✋ "+(hand.t==="can"?(hand.full?X("Neo-Cola · clic: beber","Neo-Cola · click: drink"):X("Lata vacía · a la papelera","Empty can · to the bin")):hand.t==="pc"?L(NM.case)+" · "+X("pesa: vas más despacio","heavy: you walk slower"):hand.t==="panel"?L(NAMES.panel):hand.t==="cooler"?X("Disipador","Heatsink"):hand.t==="cpu"?X("Procesador","Processor"):hand.t==="cable"?L(CONN[hand.k].n):hand.t==="tool"?L(TOOLNM[hand.k]).replace(/^./,c=>c.toUpperCase()):INAME(handItem()||{kind:"?"}))+` · <kbd>Q</kbd>${X("soltar","drop")}`:"";
  const sig=st+ob+pr+hl+(UI?1:0)+locked+dragMode+(hand?hand.t:"")+(G?G.pcAt:"");if(sig===hudSig)return;hudSig=sig;
  $("stats").innerHTML=st;$("obj").innerHTML=ob;$("obj").classList.toggle("hide",!ob);$("prompt").innerHTML=pr;$("cross").classList.toggle("on",!!aim);
  $("handl").innerHTML=hl;$("handl").classList.toggle("hide",!hl);
@@ -324,7 +330,7 @@ function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspe
 addEventListener("resize",resize);
 let built=-1,lastT=performance.now(),pkgSig="",shelfSig="";
 let handSig="";
-function frame(t){requestAnimationFrame(frame);window.__T&&(__T.fps++);const dt=Math.min(.05,(t-lastT)/1000);lastT=t;radioTick();streetTick(dt,t);
+function frame(t){requestAnimationFrame(frame);window.__T&&(__T.fps++);const dt=Math.min(.05,(t-lastT)/1000);lastT=t;radioTick();if(canT>0){canT-=dt;const c=handG.getObjectByName("can");if(c){const u=Math.sin(Math.min(1,(1.7-canT)/1.7)*Math.PI);c.position.set(.2-.18*u,-.24+.2*u,-.5+.22*u);c.rotation.set(.1+1.9*u,0,-.1)}}streetTick(dt,t);
  if(started&&!UI){const heavy=hand&&hand.t==="pc";const sp=(heavy?1.15:(keys.ShiftLeft||keys.ShiftRight)?3.6:2.2)*(crouch()?.55:1)*dt;const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+JOY.f,r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+JOY.r;
   if(f||r){const n=Math.max(1,Math.hypot(f,r))/(JOY.run?1.6:1);P.p.x+=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*r)/n*sp;P.p.z+=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*r)/n*sp;collide(P.p)}}
  if(started&&UI&&UI.k==="tour")tourCam(dt);
@@ -426,7 +432,7 @@ const GFX={low:{pr:.75,sh:0},mid:{pr:1,sh:1024},high:{pr:1.5,sh:2048},ultra:{pr:
 function GFXN(){return {auto:"Auto",low:X("Bajo","Low"),mid:X("Medio","Medium"),high:X("Alto","High"),ultra:"Ultra"}[S.gfx||"auto"]}
 const QL={pr:TOUCH?Math.min(devicePixelRatio,1.5):Math.min(devicePixelRatio,1.75),lvl:0};
 function setShadows(sz){scene.traverse(o=>{if(o.isLight&&o.shadow&&o.userData.cs===undefined)o.userData.cs=o.castShadow;if(o.isLight&&o.shadow&&o.userData.cs){const on=sz>0;if(o.castShadow!==on)o.castShadow=on;if(on&&o.shadow.mapSize.x!==sz){o.shadow.mapSize.set(sz,sz);if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null}}}})}
-function applyGfx(){const q=S.gfx||"auto";if(q==="auto"){QL.lvl=0;QL.pr=TOUCH?Math.min(devicePixelRatio,1.5):Math.min(devicePixelRatio,1.75);R.setPixelRatio(QL.pr);setShadows(TOUCH?1024:2048)}else{const c=GFX[q];R.setPixelRatio(q==="ultra"?2:q==="low"?.75:Math.min(devicePixelRatio,c.pr));setShadows(c.sh)}resize();if(rainL)rainMake();lmApply()}
+function applyGfx(){const q=S.gfx||"auto";if(q==="auto"){QL.lvl=0;QL.pr=TOUCH?Math.min(devicePixelRatio,1.5):Math.min(devicePixelRatio,1.75);R.setPixelRatio(QL.pr);setShadows(TOUCH?1024:2048)}else{const c=GFX[q];R.setPixelRatio(q==="ultra"?2:q==="low"?.75:Math.min(devicePixelRatio,c.pr));setShadows(c.sh)}R.toneMappingExposure=.82;resize();if(rainL)rainMake();lmApply()}
 applyGfx();
 (function qloop(){let fr=0,t0=performance.now();const tick=()=>{fr++;const t=performance.now();if(t-t0>2500){const fps=fr*1000/(t-t0);fr=0;t0=t;
   if((S.gfx||"auto")==="auto"&&started&&!UI&&!document.hidden){const tgt=TOUCH?38:28;

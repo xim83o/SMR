@@ -25,13 +25,13 @@ window.__bakeExport=bakeExport;
 let LM=null;
 async function lmLoad(){try{if(typeof LMDATA==="undefined")return;LM={scale:LMDATA.scale,k:LMDATA.k,tex:{}};const ld=new THREE.TextureLoader();
   await Promise.all(Object.keys(LM.scale).map(n=>new Promise(res=>ld.load(LMDATA.img[n],t=>{t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;t.channel=0;LM.tex[n]=t;res()},undefined,()=>res()))));lmApply()}catch(e){LM=null}}
-function lmApply(){if(!LM)return;const on=(S.gfx||"auto")!=="low"&&S.lm!==0;
+function lmApply(){if(!LM)return;const on=S.lm!==0;
  for(const n in LM.tex){const o=scene.getObjectByName(n);if(!o)continue;if(!o.userData.mat0)o.userData.mat0=o.material;
   if(on){const m0=o.userData.mat0;if(!o.userData.matLM)o.userData.matLM=new THREE.MeshBasicMaterial({map:m0.map,color:m0.color,lightMap:LM.tex[n],lightMapIntensity:LM.scale[n]*Math.max(LM.k||1,2.6)});o.material=o.userData.matLM}else o.material=o.userData.mat0}}
 
 /* postprocesado: bloom de neones (solo calidad alta/ultra) */
 let FX=null;
 function fxOn(){const q=S.gfx||"auto";return q==="high"||q==="ultra"||(q==="auto"&&!TOUCH&&QL.lvl===0&&S.fx!==0)}
-function fxSetup(){if(FX)return FX;const c=new EffectComposer(R);c.addPass(new RenderPass(scene,cam));const b=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.6,.5,1.6);c.addPass(b);c.addPass(new OutputPass());FX={c,b};fxSize();return FX}
+function fxSetup(){if(FX)return FX;const c=new EffectComposer(R);c.addPass(new RenderPass(scene,cam));const b=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.4,.45,2.0);c.addPass(b);c.addPass(new OutputPass());FX={c,b};fxSize();return FX}
 function fxSize(){if(!FX)return;FX.c.setPixelRatio(R.getPixelRatio());FX.c.setSize(innerWidth,innerHeight)}
 function renderFrame(){if(fxOn()){fxSetup().c.render()}else R.render(scene,cam)}
