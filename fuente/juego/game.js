@@ -43,11 +43,11 @@ function acts(k){
  if(k==="power"){B(s.on?X("Apagar","Switch off"):X("Pulsar el botón de encendido","Press the power button"),D("boot"));B(X("Mantener pulsado (descargar condensadores)","Hold it down (drain capacitors)"),D("drain"));return o}
  // ranuras vacías con una pieza en la mano
  const hk=handKind();
- if(hk&&SLOTK[hk]&&SLOTK[hk](k)){const it=handItem();
-  if(hk==="ram")B(X("Insertar el módulo en ","Insert the module into ")+L(NAMES[k]),()=>{if(A("ramIn",k,it.id)){hand=null;return true}},true);
-  if(hk==="gpu")B(X("Insertar la gráfica en la PCIe x16","Seat the card in the PCIe x16"),()=>{if(A("gpuIn",k,it.id)){hand=null;return true}},true);
+ if(hk&&SLOTK[hk]&&SLOTK[hk](k)){const it=handItem();const tl=ELT()&&["ram","gpu","psu"].includes(hk)&&!rtilt()?(TOUCH?X(" (antes gírala con el botón Girar)"," (first turn it with the Turn button)"):X(" (antes gírala con R para inclinarla)"," (first turn it with R to tilt it)")):"";
+  if(hk==="ram")B(X("Insertar el módulo en ","Insert the module into ")+L(NAMES[k])+tl,()=>{if(A("ramIn",k,it.id)){hand=null;return true}},true);
+  if(hk==="gpu")B(X("Insertar la gráfica en la PCIe x16","Seat the card in the PCIe x16")+tl,()=>{if(A("gpuIn",k,it.id)){hand=null;return true}},true);
   if(hk==="ssd")B(X("Colocar el disco en la bahía","Place the drive in the bay"),()=>{if(A("ssdIn",k,it.id)){hand=null;return true}},true);
-  if(hk==="psu")B(X("Colocar la fuente","Fit the PSU"),()=>{if(A("psuIn",k,it.id)){hand=null;return true}},true);
+  if(hk==="psu")B(X("Colocar la fuente","Fit the PSU")+tl,()=>{if(A("psuIn",k,it.id)){hand=null;return true}},true);
   if(hk==="cooler")B(X("Colocar el disipador recto","Place the heatsink straight"),()=>{if(A("mount")){hand=null;return true}},true);
   if(hk==="cpu")B(X("Colocar el procesador (gíralo con R para alinear el triángulo)","Place the processor (turn it with R to align the triangle)"),()=>{if(A("cpuIn",rq()||(ELT()&&!rtilt())?"bad":"good")){hand=null;return true}},true);
   if(hk==="panel")B(X("Poner la tapa y deslizarla","Fit and slide the panel"),()=>{if(A("panel")){hand=null;return true}},true);
